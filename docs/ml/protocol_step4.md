@@ -120,3 +120,15 @@ As in Step 3 §10: new results folder `ml/results/step4_v1/`, never overwritten;
 [6] Y. S. Resheff *et al.*, "How to treat mixed behavior segments in supervised machine learning of behavioural modes from inertial measurement data," *Mov. Ecol.*, vol. 12, no. 1, 2024, doi: 10.1186/s40462-024-00485-7.
 
 [7] Protocol and results of Step 3: `docs/ml/protocol_step3.md`, `ml/results/step3_v1/`, `docs/ml/model_registry.md` (card S3-v1).
+
+## Amendment 1 — clarifications before any run (2026-11-29)
+
+Written before any step-4 run, after the protocol was frozen at commit `3bf1c91`. It settles points the protocol left open; it changes no factor, metric, comparison or decision rule. Every step-4 run records the protocol version it used ("Amendment 1" from here on).
+
+1. **Adjacent scored pairs (§4).** A pair is two windows at consecutive positions of one sequence, both scored. An unscored valid window between two scored windows ends the pair: in A B U C (U unscored), (A, B) is a pair and (B, C) is not. This is the reading of the feasibility recount (`step4_recount.py`), which gave 3 of 305 (Ito) and 32 of 3,149 (Versluijs) switching pairs in 2-class.
+2. **Tie in the choice of M2 (§7 step 4).** If both options are adopted, the combination fails the rule, and the two options have exactly the same mean T2 gain, the rule is undefined: this is reported as "tie: rule undefined" and no M2 is trained or saved.
+3. **Sensitivity analysis 1 (§8)** (quantisation off) is run in the 2-class scheme only: the reference and the configuration chosen for M2 (one configuration if they are the same).
+4. **Sensitivity analysis 2 (§8)** (forward–backward instead of Viterbi) is run for both 2-class HMM configurations: (normalisation off, HMM) and (normalisation on, HMM).
+5. **Bland–Altman limits (§6):** mean bias ± 1.96 × the standard deviation of the per-animal-day differences, with ddof = 1.
+6. **Daily time budget (§6)** is reported for the four main 2-class configurations (quantisation on) only, not for the configurations of §8.
+7. **One forest per (scheme, normalisation, quantisation).** Smoothing does not change the training data, so for each fold and seed one Random Forest is trained per (scheme, normalisation, quantisation), and its class probabilities are used for smoothing off (argmax), Viterbi and forward–backward. A forest with the same seed on the same training data is the same forest, so this is equivalent to training one per configuration.
