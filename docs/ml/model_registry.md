@@ -1,5 +1,5 @@
 # ML model registry
-Last updated: 2026-10-25 (Versluijs and Morales-Vargas dataset facts; Step B shared pipeline; Step 3 card S3-v1). Previous: 2026-10-11 (Steps A, B, C; mapping v2, predictions, matched comparison; M2 pending note; device filter boundary)
+Last updated: 2026-12-02 (M2 note redefined, decision 2026-10-26). Previous: 2026-10-25 (Versluijs and Morales-Vargas dataset facts; Step B shared pipeline; Step 3 card S3-v1); Previous: 2026-10-11 (Steps A, B, C; mapping v2, predictions, matched comparison; M2 pending note; device filter boundary)
 
 One "model card" per model or evaluation run. M0 is the deployed model; every
 Step 2 run gets an ID (R1, R2, …), a results folder under
@@ -62,6 +62,9 @@ this mapping = R12 (M0's preprocessing).
 **M2 candidate: pending.** M2 = device-matched preprocessing +
 `active_inactive_v2` (evaluated as R13, which stays **experimental**). It is
 not declared a candidate until two decisions are taken:
+
+Superseded on 2026-10-26 — see the dated note below.
+
 - **(a) orientation-independent features** (vector magnitude, VeDBA), to be
   tested as an ablation. The literature is mixed: Versluijs et al. 2023 found
   no gain from orientation-independent features (same fitting protocol in
@@ -74,6 +77,16 @@ not declared a candidate until two decisions are taken:
 R13 < R12 (−0.010 mean balanced accuracy) comes from the window sets, not the
 preprocessing: on the same windows the two differ by 0.0004 (C2, matched
 comparison below).
+
+**M2 candidate — redefined (decision 2026-10-26).**
+- The two open questions of the 2026-10-11 note are answered: Step 3 found no
+  consistent effect of the MSA (orientation-independent) features (card S3-v1);
+  clipping to [−2.048, 2.032] g is now part of the shared pipeline.
+- M2 is now the 2-class model chosen by the step-4 decision rule and trained on
+  Ito + Versluijs (`docs/ml/protocol_step4.md`, §7 step 5). Morales-Vargas is
+  excluded until its authors grant permission.
+- "Active" in M2 includes grazing, unlike M0 (grazing = Resting).
+- M0 stays deployed. The step-4 card will be added after the full run.
 
 ### Label mapping `active_inactive_v1` (Active / Inactive) — superseded by v2
 
