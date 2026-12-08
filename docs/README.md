@@ -9,7 +9,7 @@ the reference documents win. Current state and test totals: the latest
 
 | File | Contents |
 |---|---|
-| [work_status_2026-10-11.md](work_status_2026-10-11.md) | Single current state: test totals, done / open (updated 2026-10-25) |
+| [work_status_2026-10-11.md](work_status_2026-10-11.md) | Single current state: test totals, done / open (updated 2026-12-08) |
 | [work_status_2026-10-04.md](work_status_2026-10-04.md) | Superseded work status, kept for history |
 
 ## Machine learning
@@ -17,6 +17,7 @@ the reference documents win. Current state and test totals: the latest
 | File | Contents |
 |---|---|
 | [ml/protocol_step3.md](ml/protocol_step3.md) | Step 3 protocol, pre-registered and frozen, with Amendment 1 |
+| [ml/protocol_step4.md](ml/protocol_step4.md) | Step 4 protocol (per-recording-day normalisation, HMM smoothing), pre-registered and frozen, with Amendment 1; not run yet |
 | [ml/model_registry.md](ml/model_registry.md) | Datasets, file hashes, label mappings, one card per model or run (M0, R1–R16, Step B, S3-v1) |
 | [`../backend/ml/results/step3_v1/`](../backend/ml/results/step3_v1/) | Step 3 results: aggregated metrics, confusion matrices, bootstrap intervals, decision rule (per-window predictions stay in the git-ignored `backend/ml/results_private/`) |
 | [research/review_2026_10_10.md](research/review_2026_10_10.md) | Literature review (2020–2026): African sensor studies, public datasets, evaluation protocols |

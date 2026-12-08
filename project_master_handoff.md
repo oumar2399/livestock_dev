@@ -490,9 +490,26 @@ Résultat : la **sortie 2 classes (active / repos) se transfère avec une perte 
 
 ### 🔜 Suite
 
-1. rejeu des fenêtres d’endurance du 2026-10-06 sur le modèle (T3, descriptif uniquement) ;
-2. choix d’un modèle 2 classes déployable ;
-3. décision sur l’alignement côté firmware.
+1. étape 4 (§5.6) : dry run, puis exécution complète ;
+2. M2 choisi par la règle de l’étape 4 (`docs/ml/protocol_step4.md` §7) et sa carte dans le registre ;
+3. rejeu des fenêtres d’endurance du 2026-10-06 (T3, descriptif uniquement) ;
+4. décision de déployer M2 ou non (M0 reste déployé d’ici là) ;
+5. décision sur l’alignement côté firmware.
+
+## 5.6 Normalisation et lissage temporel (étape 4)
+
+### 🟡 EN COURS — protocole figé et code commité, aucune exécution
+
+Étape 4 sur Ito et Versluijs uniquement (Morales-Vargas exclu : événements annotés, pas de journées continues, licence en attente). Deux corrections côté serveur, sans changement de firmware, testées sur des fenêtres « grille device » (fenêtres fixes de 15 s comme sur le collier, y compris celles qui chevauchent un changement de comportement) :
+
+- **normalisation par jour d’enregistrement** : z-score des 12 features par animal et par jour, sans utiliser les labels ;
+- **lissage HMM** à un paramètre (probabilité de rester dans la même classe, estimée sur les données d’entraînement de chaque fold), décodage Viterbi ; forward–backward en analyse de sensibilité.
+
+Mêmes niveaux d’évaluation que l’étape 3 (T1 LOAO, T2 dans les deux directions), règle de décision fixée à l’avance : une option n’est retenue que si son gain en T2 est positif dans les deux directions et si son intervalle exclut 0 dans les deux. La configuration retenue devient le candidat **M2** (2 classes, redéfini le 2026-10-26 : entraîné sur Ito + Versluijs). Secondaires descriptifs : erreur de budget temps journalier, correction EM des proportions (RQ6).
+
+Protocole `docs/ml/protocol_step4.md` figé à `3bf1c91`, Amendement 1 à `6a8da11` ; code `backend/ml/step4/` et tests commités à `028861c`. Total de tests de l’étape 4 non enregistré [to verify]. Pas encore de dossier `backend/ml/results/step4_v1/`.
+
+Les chiffres de l’étape 4 ne sont pas directement comparables à ceux de l’étape 3 (autres fenêtres).
 
 ---
 
@@ -1833,8 +1850,10 @@ Aucune nouvelle grosse feature avant :
 
 - formaliser métriques ;
 - protocole domain shift : ✅ étape 3 pré-enregistrée réalisée (2026-10-24, §5.5) ;
+- étape 4 (normalisation, lissage HMM ; §5.6) : dry run puis exécution complète ;
+- M2 choisi par la règle de l’étape 4, carte dans le registre ;
 - rejeu device (T3) des fenêtres d’endurance du 2026-10-06 ;
-- choix d’un modèle 2 classes déployable ;
+- décision de déployer M2 ou non (M0 reste déployé d’ici là) ;
 - séparation technique / biologique ;
 - méthode de qualité des données ;
 - limites.
@@ -1870,7 +1889,7 @@ Aucune nouvelle grosse feature avant :
 | matériel CI | ouvert | 868 MHz + conformité ARTCI |
 | multi-device | limité : Core2 v1.0 et M5StickC (modèle [to verify]) = même IMU, hôtes différents (§3.1) | test « même capteur, device différent » ; plan firmware cœur commun + fichier de carte |
 | dataset cible | conditionnel | terrain / partenariat ; d’ici là, multi-dataset public + 3 niveaux d’évaluation (P-SCI-07 ; niveaux 1 et 2 réalisés, §5.5) |
-| modèle 2 classes déployable | ouvert (étape 3 réalisée, M0 toujours déployé) | choisir la configuration qui remplacerait M0, après le rejeu device (T3) |
+| modèle 2 classes déployable | ouvert (étape 3 réalisée ; étape 4 commitée, non exécutée ; M0 toujours déployé) | M2 = configuration choisie par la règle de l’étape 4 (§5.6) ; décider de remplacer M0 ou non après le rejeu device (T3) |
 | alignement gravité sur le device | ouvert (amélioration du transfert hors ligne, §5.5) | décider d’une modification du firmware ou non |
 | enregistrement sur notre device | proposé | court enregistrement labellisé sur bovins au Japon, à discuter avec le superviseur |
 | business model | hypothèse | entretiens et coût réel |
@@ -1969,4 +1988,4 @@ https://doi.org/10.1016/j.atech.2022.100091
 ---
 
 *Livestock Monitoring IoT — Master Handoff de référence*  
-*Révision : 2026-10-11*
+*Révision : 2026-12-08*

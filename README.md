@@ -14,7 +14,9 @@ behaviour model: does a classifier trained on public datasets (Japan, Norway,
 Chile) stay reliable on other herds, other breeds and other collars? No
 labelled accelerometer data exist for West African breeds, so we first measure
 how much performance is lost from one dataset to another, before any fieldwork.
-The full protocol is frozen in `docs/ml/protocol_step3.md`.
+The full protocol is frozen in `docs/ml/protocol_step3.md`; the next step
+(per-animal normalisation and temporal smoothing) is frozen in
+`docs/ml/protocol_step4.md`.
 
 The system supports herders and vets; it does not diagnose. An alert flags a
 change in behaviour, and the decision stays with a person.
@@ -22,10 +24,13 @@ change in behaviour, and the decision stays with a person.
 ## How it works
 
 The test collar is an M5Stack (ESP32, MicroPython). Its accelerometer (MPU6886,
-±4 g range, low-pass filter at about 5 Hz) is read at 10 Hz. Every 15 s the
-device summarises its 150 samples into 12 values (mean, std, min and max per
-axis) plus two activity values, and sends a 45-byte binary v2 packet over
-Wi-Fi/HTTP, authenticated with `X-Device-Secret`.
+±4 g range, low-pass filter at about 5 Hz) is read at 10 Hz. Each 15 s window
+(150 samples) is summarised into 12 values (mean, std, min and max per axis)
+plus two activity values and sent as a 45-byte binary v2 packet over
+Wi-Fi/HTTP, authenticated with `X-Device-Secret`. Measuring, GPS parsing and
+sending run one after the other, so a packet leaves about every 21 s (mean
+cycle of the 2-hour endurance run) and the windows are not contiguous:
+sampling frequency is not transmission frequency.
 
 The FastAPI backend (PostgreSQL, TimescaleDB, PostGIS) receives these packets,
 classifies each window with the deployed model (M0, a Random Forest), and keeps
@@ -50,6 +55,11 @@ output (active / resting) transfers from one dataset to another (balanced
 accuracy 0.82–0.89 on a dataset never seen in training), the 3-class output
 (moving / grazing / resting) does not; the deployed model is unchanged.
 
+In progress: step 4 (`backend/ml/step4/`, protocol `docs/ml/protocol_step4.md`)
+tests per-recording-day normalisation and HMM smoothing on Ito and Versluijs;
+code committed, not run yet. Its decision rule picks the 2-class candidate M2;
+M0 stays deployed.
+
 Not done yet, and not to be presented as done: LoRaWAN (planned on EU868), push
 notifications, offline mode in the app, buffering on the collar when the
 network drops, and any validation on real cattle. The deployed model was
@@ -66,10 +76,12 @@ trained on Japanese cows only.
 | [m5stack/README.md § Bancs et historique](m5stack/README.md#bancs-et-historique) | Guide to the device test benches |
 | `docs/ml/model_registry.md` | Datasets, file hashes, and one card per training run |
 | `docs/ml/protocol_step3.md` | Pre-registered evaluation protocol and its amendments |
+| `docs/ml/protocol_step4.md` | Step 4 protocol (normalisation, smoothing) and its amendments |
 | [m5stack/README.md](m5stack/README.md) | Firmware: the four deployable modules and how to transfer them |
 | `m5stack/tests/` | Device test benches (not a second implementation) |
 | `backend/app/` | API, ingestion, production ML, business logic |
 | `backend/ml/step2/`, `backend/ml/step3/` | Dataset loading, harmonisation, windowing, evaluation |
+| `backend/ml/step4/` | Step 4: device-grid windows, normalisation, HMM smoothing, decision rules |
 | `backend/ml/results/` | Aggregated analysis results (versioned) |
 | `backend/tests/` | PC tests; some need PostgreSQL |
 | `backend/scripts/` | PC tools run by hand; never imported by the app |

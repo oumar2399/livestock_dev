@@ -885,6 +885,7 @@ features A (12) ou B (12 + MSA) · RF 200 arbres · T1 LOAO / T2 leave-one-datas
 |---|---|---|
 | `backend/ml/step2/` | chargeurs, prétraitement aligné sur le device, harmonisation, fenêtrage commun, résumés | oui |
 | `backend/ml/step3/` | évaluation inter-datasets selon `docs/ml/protocol_step3.md` (alignement, features, tiers, métriques, bootstrap, règle de décision) | oui |
+| `backend/ml/step4/` | étape 4 selon `docs/ml/protocol_step4.md` : fenêtres grille device, normalisation par jour d’enregistrement, lissage HMM, budget temps et EM, règles de décision et choix de M2 (non exécutée au 2026-12-08) | oui |
 | `backend/ml/data/` | datasets bruts et fichiers de hachage | non (ignoré par git) |
 | `backend/ml/results/` | résultats d’analyse agrégés uniquement (comptes, métriques, matrices de confusion) | oui |
 | `backend/ml/results_private/` | prédictions par fenêtre (nécessaires pour recalculer les bootstraps) | non (ignoré par git) |
@@ -1510,4 +1511,4 @@ https://doi.org/10.1016/j.compag.2021.106610
 ---
 
 *Livestock Monitoring IoT — Architecture de référence*  
-*Révision : 2026-10-11*
+*Révision : 2026-12-08*

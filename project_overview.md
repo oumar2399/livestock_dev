@@ -1,5 +1,5 @@
 # Livestock Monitoring IoT — Project Overview
-Last updated: 2026-10-25
+Last updated: 2026-12-08
 
 Short version of the two reference documents, meant to be browsed day to day.
 For full detail, open the reference files:
@@ -55,7 +55,7 @@ device → LoRaWAN 868–870 MHz (EU868 plan) → gateway → ChirpStack → LoR
 | Firmware | ✅ | `m5stack/main.py`; cycle 21.2 s (mean over 2 h, endurance 2026-10-06, `docs/validation_endurance_2026-10-06.md`); WDT; v3 archive off by default (`UNTIMED_ARCHIVE_ENABLED=False`); unreadable battery sent as 255 = unknown (stored NULL, LCD `BAT ?`, mobile "Unknown") | handoff §3.2 |
 | Telemetry v2 | ✅ | 45 B, reliable UTC required, GPS may be absent; JSON path refuses timestamps > 300 s ahead (422, same rule as binary) | handoff §4.1 |
 | Telemetry v3 | 🟡 | 58 B, no reliable UTC → separate `untimed_telemetry`; off by default (backend `BINARY_V3_ENABLED=false`); power-loss persistence not validated | handoff §4.2 |
-| ML model | ✅ | M0 still deployed: RF, Active/Resting, 15 s only loaded; 5 s rejected (422). Step 3 cross-dataset evaluation done (evaluation only, M0 unchanged; §4 below) | handoff §5.2, §5.5 |
+| ML model | ✅ | M0 still deployed: RF, Active/Resting, 15 s only loaded; 5 s rejected (422). Step 3 cross-dataset evaluation done (evaluation only, M0 unchanged; §4 below). Step 4 (per-recording-day normalisation, HMM smoothing): protocol frozen with Amendment 1, code committed (`028861c`), not run yet | handoff §5.2, §5.5, §5.6 |
 | Multi-farm RBAC | ✅ | `admin` platform role; `owner/farmer/vet` per farm; JWT carries no farms; mobile uses the selected farm's role (B5); last selected farm remembered per user, admin starts with no farm, invitations confirmed with the target farm name; nobody changes their own farm role (403, admin excepted). Phase 3 roles: owner = all farm rights incl. members; farmer = operational (herd, devices, geofences, alerts, feedback, observation notes for the vet), no member management; vet = view + full veterinary write, no alert handling or feedback. Farms are created by the admin only; public registration closed (`PUBLIC_REGISTRATION_ENABLED`, default off); first admin with `scripts/create_admin.py` | arch §11 |
 | Geofencing | ✅ | `ST_Covers`; fix ≥ 4 satellites, ≤ 25 km/h, ≤ 300 s old; danger = immediate, resolved by humans only; pasture exit = 2 fixes ≤ 120 s apart, auto-resolved on return; one notification per fix (danger wins over pasture exit); mobile alert card shows "Last detected inside" / "No longer detected inside" | handoff §8.2 |
 | Location / history | ✅ | gaps > 30 min segmented; quality `reliable/degraded`; loss-period points removed from the track; telemetry attributed to the animal holding the collar at reception time; map draws no dashed "uncertain" style; animal status and collar status shown as separate labelled fields, map marker follows the collar status, a lost collar is a separate "Collar <id> — lost" marker | handoff §8.3 |
@@ -166,7 +166,7 @@ Safe gap wording: *"No public IMU dataset matching the targeted West African cat
 | CI radio hardware | 868 MHz + ARTCI compliance before purchase |
 | Target dataset | depends on field partnership; own labelled data in Côte d'Ivoire later = final test set |
 | Own-device recording | possible short labelled recording on real cattle in Japan, to discuss with the supervisor |
-| Deployable 2-class model | choose which 2-class configuration replaces M0, if any, after the device replay (Step 3 results, registry card S3-v1) |
+| Deployable 2-class model | M2 = the 2-class configuration chosen by the step-4 rule (`docs/ml/protocol_step4.md` §7, M2 redefined 2026-10-26); decide whether it replaces M0 only after the device replay (T3) |
 | Gravity alignment on the device | firmware change needed to align before computing features; decide whether to do it |
 
 ---
@@ -179,7 +179,8 @@ Feature freeze: no new large features.
 2. **System validation:** battery autonomy, network-cut resilience of the new HTTP client, field conditions, multi-device. (Done: 2 h endurance and on-device qualification of the new client, 2026-10-06.)
 3. **Science:** metrics, domain-shift protocol (multi-dataset), technical vs biological separation (handoff P-SCI-06/07).
    - **Done:** Step 2 (200-tree LOAO, device-matched preprocessing, per-class and per-animal metrics) and Step 3 (three public datasets, shared pipeline, leave-one-animal-out and leave-one-dataset-out, MSA features and gravity alignment tested; §4).
-   - **Next:** device replay of the endurance windows of 2026-10-06 (protocol T3, descriptive only); choice of a deployable 2-class model; gravity alignment would need a firmware change.
+   - **In progress:** Step 4 (per-recording-day normalisation and HMM smoothing, Ito + Versluijs): protocol and code committed, not run yet.
+   - **Next, in order:** step 4 dry run; step 4 full run; M2 chosen by the step-4 rule and its registry card; device replay of the endurance windows of 2026-10-06 (protocol T3, descriptive only); decision on deploying M2 (M0 stays deployed until then). Gravity alignment would need a firmware change.
    - **Data:** MmCows not used yet; ask the authors of the Nellore (Sci Rep 2022) and Brahman-cross (Sensors 2024) studies for their data; Morales-Vargas results not published until its authors agree; own labelled data in Côte d'Ivoire later as the final test set; possible short labelled recording on real cattle in Japan, to discuss with the supervisor.
 4. **LoRaWAN:** compact contract, adapter, legal radio bench, airtime/autonomy.
 5. **Business:** structured interviews (later, outside thesis core).
@@ -211,9 +212,10 @@ Feature freeze: no new large features.
 | Current work status (single state: test totals, done / open) | `docs/work_status_2026-10-11.md` |
 | ML model registry (model cards, Step 2 runs, Step 3 card S3-v1, commands) | `docs/ml/model_registry.md` |
 | Step 3 protocol (frozen) and its amendments | `docs/ml/protocol_step3.md` |
+| Step 4 protocol (frozen) and its amendments | `docs/ml/protocol_step4.md` |
 | Literature review (Oct 2026): African sensor studies, public datasets, evaluation protocols | `docs/research/review_2026_10_10.md` |
 | Article strategy and datasets | `scientific_article_development_dossier_livestock_monitoring.docx` |
 | Test evidence | `docs/validation_*` |
 | Old full versions | `docs/archive/` |
 
-*Overview kept in step with `project_master_handoff.md` and `project_architecture.md` (both revised 2026-10-25); current state and test totals: `docs/work_status_2026-10-11.md`. If they disagree, the reference files win.*
+*Overview kept in step with `project_master_handoff.md` and `project_architecture.md` (both revised 2026-12-08); current state and test totals: `docs/work_status_2026-10-11.md`. If they disagree, the reference files win.*

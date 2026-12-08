@@ -1,9 +1,22 @@
-# Work status — 2026-10-11 (updated 2026-10-25)
+# Work status — 2026-10-11 (updated 2026-12-08)
 
 Single current state. Replaces `docs/work_status_2026-10-04.md` (kept for history).
 Rules for a new session: see `CLAUDE.md` (git read-only, never `.env`,
 `device_config.py`, `livestock_dev`, `livestock_bench`; tests only through the test
 guard on a disposable database).
+
+## Update 2026-12-08 — ML step 4 (not run yet)
+
+| Commit | Date (+0900) | Content | Tests |
+|---|---|---|---|
+| `3bf1c91` | 2026-10-28 09:45 | Step 4 protocol, frozen (`docs/ml/protocol_step4.md`): per-recording-day normalisation and HMM smoothing, Ito + Versluijs only | — |
+| `6a8da11` | 2026-11-29 22:33 | Step 4 protocol Amendment 1 (clarifications before any run) | — |
+| `028861c` | 2026-12-02 23:25 | Step 4 evaluation code (`backend/ml/step4/`) and tests (`backend/tests/test_ml_step4_*.py`); registry note "M2 candidate — redefined (decision 2026-10-26)" | total not recorded [to verify]: no run with commit, command and date in the repository |
+
+Step 4 has not been run: no `backend/ml/results/step4_v1/` folder. Next: dry run
+(`venv/Scripts/python.exe -m ml.step4.run --dry-run` from `backend/`), whose counts
+must match the feasibility recount (2-class switching pairs: 3 of 305 in Ito, 32 of
+3,149 in Versluijs, protocol §9), then the full run.
 
 ## Update 2026-10-25 — ML Step B and Step 3
 
@@ -71,12 +84,16 @@ historical; see the superseded work status and `docs/acceptance_results_2026-10-
 - A few minor UX improvements noted during the manual re-test, not urgent.
 
 **ML**
-- Next (Step 3 follow-up): device replay of the endurance windows of 2026-10-06
-  (protocol T3, descriptive only); choice of a deployable 2-class model; gravity
-  alignment would need a firmware change.
-- M2 candidate (device-matched + `active_inactive_v2`) still pending; Step 3 has
-  since tested MSA features (feature set B), and ±2 g clipping is now part of the
-  shared harmonisation.
+- Next, in order: step 4 dry run; step 4 full run; M2 chosen by the step-4 rule
+  (`docs/ml/protocol_step4.md` §7) and its registry card; device replay of the
+  endurance windows of 2026-10-06 (protocol T3, descriptive only); decision on
+  deploying M2 (M0 stays deployed until then). Gravity alignment would need a
+  firmware change.
+- M2 redefined on 2026-10-26: the 2-class model chosen by the step-4 rule, trained
+  on Ito + Versluijs (registry note "M2 candidate — redefined"). The earlier M2
+  (device-matched + `active_inactive_v2`) is superseded; its two open questions
+  were answered by Step 3 (MSA features: no consistent effect) and by the shared
+  harmonisation (clipping to [−2.048, 2.032] g).
 - Morales-Vargas: results not publishable until its authors agree. MmCows not
   used; data requests to the Nellore (Sci Rep 2022) and Brahman-cross (Sensors
   2024) authors.
