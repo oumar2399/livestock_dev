@@ -972,7 +972,7 @@ In every `bootstrap_intervals.csv`: line 2 = T1 Ito, 3 = T1 Versluijs,
   changed path was most likely the run's own temporary output folder
   `backend/ml/results/.step4_v1.tmp-*`, which exists when `git_state()` is
   called (`step4/run.py:478`, `step2/run.py:197–198`) — inference, the path
-  itself is not recorded. Results not yet committed.
+  itself is not recorded. Results committed at `69509fd`.
 - **Run:** 2026-12-08 17:01:15–17:17:17 +0900, 16 min (load 65 s, windowing
   15 s, main loop 747 s, quantisation-off sensitivity 133 s, M2 1 s)
   (R/config.json:2–3, 426–430); `python -m ml.step4.run` from `backend/`
