@@ -1,0 +1,5 @@
+config,config_role,tier,dataset,n_animals,balanced_accuracy,ci_low,ci_high,n_resamples,n_discarded,unreliable,exploratory
+2class_normday_hmm_qon,descriptive_combination,T1,japanese_black,6,0.863735294117647,0.7351419343872173,0.938020786447088,1000,0,False,False
+2class_normday_hmm_qon,descriptive_combination,T1,versluijs,37,0.8774281819765715,0.8295725973366929,0.9222266912929915,1000,0,False,False
+2class_normday_hmm_qon,descriptive_combination,T2,japanese_black,6,0.8258235294117646,0.7140480242011723,0.8960600519297481,1000,0,False,False
+2class_normday_hmm_qon,descriptive_combination,T2,versluijs,37,0.7624441870872749,0.6861029703416163,0.8197953272490873,1000,0,False,False

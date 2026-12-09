@@ -1,0 +1,2 @@
+evaluated,config,min_balanced_accuracy,min_ci_low,any_interval_unreliable,passes,verdict
+True,3class_normoff_smoothoff_qon,0.75,0.7,False,False,stays internal

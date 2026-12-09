@@ -1,0 +1,5 @@
+config,config_role,tier,dataset,n_animals,balanced_accuracy,ci_low,ci_high,n_resamples,n_discarded,unreliable,exploratory
+2class_normday_smoothoff_qon,comparison,T1,japanese_black,6,0.905691176470588,0.8026769987732316,0.9602859297561502,1000,0,False,False
+2class_normday_smoothoff_qon,comparison,T1,versluijs,37,0.8387382487251303,0.7896485025751838,0.8814541594047133,1000,0,False,False
+2class_normday_smoothoff_qon,comparison,T2,japanese_black,6,0.8382205882352942,0.7788444444444445,0.9000909090909092,1000,0,False,False
+2class_normday_smoothoff_qon,comparison,T2,versluijs,37,0.7209630591601014,0.6580559114822209,0.7741377182014896,1000,0,False,False

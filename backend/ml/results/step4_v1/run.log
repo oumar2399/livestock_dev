@@ -1,0 +1,51 @@
+2026-12-08 17:01:15,567 [INFO] ml.train_v2: Loading cow1.csv …
+2026-12-08 17:01:15,786 [INFO] ml.train_v2:   →  311,876 rows
+2026-12-08 17:01:15,799 [INFO] ml.train_v2: Loading cow2.csv …
+2026-12-08 17:01:15,990 [INFO] ml.train_v2:   →  269,772 rows
+2026-12-08 17:01:15,990 [INFO] ml.train_v2: Loading cow3.csv …
+2026-12-08 17:01:16,195 [INFO] ml.train_v2:   →  269,903 rows
+2026-12-08 17:01:16,195 [INFO] ml.train_v2: Loading cow4.csv …
+2026-12-08 17:01:16,374 [INFO] ml.train_v2:   →  224,912 rows
+2026-12-08 17:01:16,374 [INFO] ml.train_v2: Loading cow5.csv …
+2026-12-08 17:01:16,483 [INFO] ml.train_v2:   →  134,904 rows
+2026-12-08 17:01:16,483 [INFO] ml.train_v2: Loading cow6.csv …
+2026-12-08 17:01:16,627 [INFO] ml.train_v2:   →  179,857 rows
+2026-12-08 17:01:16,653 [INFO] ml.train_v2: Total raw rows: 1,391,224
+
+2026-12-08 17:01:16,730 [INFO] ml.train_v2: Data quality: 1,391,224 rows kept, 0 dropped (0.00% of raw data).
+2026-12-08 17:01:28,642 [INFO] ml.train_v2: Loading cow1.csv …
+2026-12-08 17:01:28,867 [INFO] ml.train_v2:   →  311,876 rows
+2026-12-08 17:01:28,867 [INFO] ml.train_v2: Loading cow2.csv …
+2026-12-08 17:01:29,051 [INFO] ml.train_v2:   →  269,772 rows
+2026-12-08 17:01:29,051 [INFO] ml.train_v2: Loading cow3.csv …
+2026-12-08 17:01:29,215 [INFO] ml.train_v2:   →  269,903 rows
+2026-12-08 17:01:29,215 [INFO] ml.train_v2: Loading cow4.csv …
+2026-12-08 17:01:29,392 [INFO] ml.train_v2:   →  224,912 rows
+2026-12-08 17:01:29,392 [INFO] ml.train_v2: Loading cow5.csv …
+2026-12-08 17:01:29,486 [INFO] ml.train_v2:   →  134,904 rows
+2026-12-08 17:01:29,486 [INFO] ml.train_v2: Loading cow6.csv …
+2026-12-08 17:01:29,616 [INFO] ml.train_v2:   →  179,857 rows
+2026-12-08 17:01:29,636 [INFO] ml.train_v2: Total raw rows: 1,391,224
+
+2026-12-08 17:01:35,872 [INFO] ml.step4.pipeline: japanese_black: 556065 samples loaded in 20 s
+2026-12-08 17:02:20,928 [INFO] ml.step4.pipeline: versluijs: 6395193 samples loaded in 45 s
+2026-12-08 17:02:22,034 [INFO] ml.step4.pipeline: japanese_black (quantise=True): 3697 window positions in 1 s
+2026-12-08 17:02:35,083 [INFO] ml.step4.pipeline: versluijs (quantise=True): 44627 window positions in 13 s
+2026-12-08 17:04:30,451 [INFO] ml.step4.run: class_2 norm=off: 45 folds x 5 seeds trained in 114 s
+2026-12-08 17:04:42,036 [INFO] ml.step4.run: 2class_normoff_smoothoff_qon: evaluated
+2026-12-08 17:04:49,306 [INFO] ml.step4.run: 2class_normoff_hmm_qon: evaluated
+2026-12-08 17:06:37,863 [INFO] ml.step4.run: 2class_normoff_hmmfb_qon: evaluated
+2026-12-08 17:08:37,860 [INFO] ml.step4.run: class_2 norm=day: 45 folds x 5 seeds trained in 120 s
+2026-12-08 17:08:49,699 [INFO] ml.step4.run: 2class_normday_smoothoff_qon: evaluated
+2026-12-08 17:08:56,886 [INFO] ml.step4.run: 2class_normday_hmm_qon: evaluated
+2026-12-08 17:10:29,681 [INFO] ml.step4.run: 2class_normday_hmmfb_qon: evaluated
+2026-12-08 17:12:24,215 [INFO] ml.step4.run: class_3 norm=off: 45 folds x 5 seeds trained in 115 s
+2026-12-08 17:12:36,871 [INFO] ml.step4.run: 3class_normoff_smoothoff_qon: evaluated
+2026-12-08 17:12:43,660 [INFO] ml.step4.run: 3class_normoff_hmm_qon: evaluated
+2026-12-08 17:14:43,144 [INFO] ml.step4.run: class_3 norm=day: 45 folds x 5 seeds trained in 119 s
+2026-12-08 17:14:56,201 [INFO] ml.step4.run: 3class_normday_smoothoff_qon: evaluated
+2026-12-08 17:15:03,415 [INFO] ml.step4.run: 3class_normday_hmm_qon: evaluated
+2026-12-08 17:15:04,657 [INFO] ml.step4.pipeline: japanese_black (quantise=False): 3697 window positions in 1 s
+2026-12-08 17:15:16,678 [INFO] ml.step4.pipeline: versluijs (quantise=False): 44627 window positions in 12 s
+2026-12-08 17:17:16,599 [INFO] ml.step4.run: 2class_normoff_smoothoff_qoff: evaluated
+2026-12-08 17:17:17,407 [INFO] ml.step4.run: M2 (2class_normoff_smoothoff_qon) trained on 4660 windows

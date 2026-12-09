@@ -1,0 +1,3 @@
+dataset,animals,animal_days,stretches,window_positions,windows_valid,windows_too_few,windows_collision,sequences,sequence_length_median,single_window_sequences,class_2_unscored_valid,class_2_scored_active,class_2_scored_resting,class_3_unscored_valid,class_3_scored_grazing,class_3_scored_moving,class_3_scored_resting
+japanese_black,6,6,36,3697,3683,14,0,47,87.0,0,3198,85,400,3212,23,48,400
+versluijs,38,83,417,44627,41098,3529,0,3487,3.0,1040,36923,1578,2597,36986,1022,493,2597

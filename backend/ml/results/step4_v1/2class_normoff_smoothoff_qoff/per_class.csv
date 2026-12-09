@@ -1,0 +1,9 @@
+config,config_role,tier,dataset,class,support,exploratory,recall_mean,recall_min,recall_max,precision_mean,precision_min,precision_max
+2class_normoff_smoothoff_qoff,sensitivity_1_quantisation_off,T1,japanese_black,active,85,False,0.9411764705882353,0.9294117647058824,0.9529411764705882,0.8164151508775955,0.797979797979798,0.826530612244898
+2class_normoff_smoothoff_qoff,sensitivity_1_quantisation_off,T1,japanese_black,resting,400,False,0.9550000000000001,0.95,0.9575,0.9870786954969251,0.9844559585492227,0.9896640826873385
+2class_normoff_smoothoff_qoff,sensitivity_1_quantisation_off,T1,versluijs,active,1578,False,0.9072243346007605,0.9049429657794676,0.9093789607097592,0.8754892788028685,0.875,0.8765281173594132
+2class_normoff_smoothoff_qoff,sensitivity_1_quantisation_off,T1,versluijs,resting,2597,False,0.9216018482864843,0.9210627647285329,0.9222179437812861,0.9423590374554116,0.9410145497443964,0.9435897435897436
+2class_normoff_smoothoff_qoff,sensitivity_1_quantisation_off,T2,japanese_black,active,85,False,0.2776470588235294,0.23529411764705882,0.3058823529411765,0.931017304534546,0.896551724137931,0.96
+2class_normoff_smoothoff_qoff,sensitivity_1_quantisation_off,T2,japanese_black,resting,400,False,0.9955,0.9925,0.9975,0.8664247851134632,0.8599137931034483,0.8706140350877193
+2class_normoff_smoothoff_qoff,sensitivity_1_quantisation_off,T2,versluijs,active,1578,False,0.932065906210393,0.9252217997465145,0.9385297845373891,0.6767553120759512,0.6319414550150667,0.7326683291770574
+2class_normoff_smoothoff_qoff,sensitivity_1_quantisation_off,T2,versluijs,resting,2597,False,0.7257604928763958,0.6707739699653447,0.7936080092414324,0.9460764558399635,0.9406047516198704,0.9497695852534562

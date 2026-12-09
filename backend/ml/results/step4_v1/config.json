@@ -1,0 +1,440 @@
+{
+  "started": "2026-12-08T17:01:15+09:00",
+  "finished": "2026-12-08T17:17:17+09:00",
+  "command": "python -m ml.step4.run",
+  "protocol": {
+    "path": "docs/ml/protocol_step4.md",
+    "version": "Amendment 1",
+    "last_commit": "6a8da1129b668d4202f29d7da77523fef69fadd0",
+    "git_blob": "6158b391d9b0ffb185d3a2ace9a2f53584f7da12",
+    "sha256": "aaaf057c85a1170ee62c9b934a7bc5d76c41f9b4cf5efcc297cd1e4fa634bc08"
+  },
+  "git": {
+    "commit": "54528ae358fe2372f5994fd1827a510fe65ee3b4",
+    "dirty": true,
+    "n_changed_paths": 1
+  },
+  "code_sha256": {
+    "step4/__init__.py": "dc8b158b7f0f09e73016d90de528d8b8a8d7997c7478a35518163b5ad155a7bb",
+    "step4/grid.py": "9bdb8ff2cd3a6918ed34da6406805f1e8013eefac3be702575094ab4d1e9ef69",
+    "step4/normalise.py": "2999e9bae7af64f929bbc10ea3e5ce046d81011ce494949392d39a0a690f16d7",
+    "step4/hmm.py": "a70334dcbba124a11f131c2e44af3db604af97d89e18a987ff1871cb615bfe84",
+    "step4/secondary.py": "561a72ed4a7953a99acdce8b6b658d1a1a684ac0cbbd385a2ef37dfac6dcbbe9",
+    "step4/rules.py": "37703614aaef2193bd8db8b9c82a4ff835bbf929c081ec4e3bd0743e24a4abf2",
+    "step4/pipeline.py": "3841c2e7fe87fd6e5d7779399ffc80a8916c71e2858480955297dc8cbbc1de98",
+    "step4/run.py": "37b5625932b6e2c6ad9f293be23135a5b0936ad9c83b8ec4563115c086d88501",
+    "step3/__init__.py": "4d35eae0dde1006e27cdd9f3bf0469e33107b99d250146d64edad10a9e3d426c",
+    "step3/align.py": "0ee20831200dc88ca840129d4d477fa332becba1f2335b4a472ff6edbd0b7d28",
+    "step3/features.py": "07b40724eb6658fa8724025ae52482691771db0e3a3575a5caf479d61810e34f",
+    "step3/pipeline.py": "4295f2d9ae5380a222fdf5cf88aa4a390f5c0604cc5f98171f8d897df3a953a8",
+    "step3/tiers.py": "8f148e3f010c72646b25959a412d2ca447b83130d1d902f386303040f316ea09",
+    "step3/metrics.py": "db54cb339571aacb37fd4f661b1bcb4a14632740b437b5d2debc3bec262ffc05",
+    "step3/run.py": "1921198ac7e36106cfafaa88029ecde9f5e10e978e76f48a664aa0398c2d2485",
+    "step2/segments.py": "b558006beceee7a95662c51de63782663ab00226229fdfc8628a431c45195ce6",
+    "step2/harmonise.py": "68c16e41aea03abf4a1cee03b105e70460f4c1d3bc61c1fae4eeafd04737dda9",
+    "step2/external_datasets.py": "dda001be4c00ffabeddf868e2663be9fc30f31da4600ab7b6634e4e084c33636",
+    "step2/ito_shared.py": "a21b4c3306a73104eec17950793f23626529bcd4fcc256290d4bc48a976eed7a",
+    "step2/windows.py": "233745e7dac07e91a7f2e4bb83b4ffc8d8d2d3e5157a6c30f95030ee538d110b",
+    "step2/evaluate.py": "a2098f74314b8c18f1bee400a623210ebe23565f59dbdc4e068471e0f77e8052",
+    "step2/preprocess.py": "c958d1f41390bff236e7b32d07c26e2ba538c54308ccca891dc9d377314ac723",
+    "step2/datasets.py": "1623b543a43d8e9e1f9f6ae2d6cba9983d8e4562fd20a61ec621adfb2b92ebbd",
+    "step2/run.py": "ac27af96897e4be2e13e7372921594ef62d57c006d8e35ac59ce46eeadbdb614",
+    "train_v2.py": "d443c825bee57d6f54cb1856eaba954434846975d551c07e51508e8caf682bba"
+  },
+  "data": {
+    "japanese_black": {
+      "files": 6,
+      "sha256": [
+        {
+          "dataset": "japanese_black",
+          "file": "cow1.csv",
+          "bytes": 16274857,
+          "sha256": "92cbb5a1691e16397358a1cefd3225c818843f7b6ecdfe97382afc2ea90e46e5"
+        },
+        {
+          "dataset": "japanese_black",
+          "file": "cow2.csv",
+          "bytes": 14230432,
+          "sha256": "4a7808e88939445fdb933928c3234cecab38cd2c2e08fa93832282f8abed83b7"
+        },
+        {
+          "dataset": "japanese_black",
+          "file": "cow3.csv",
+          "bytes": 14178907,
+          "sha256": "ec78f8e4574ac8e506273b3b7d5619fd8796ff0b0ab94900f867dc478d922036"
+        },
+        {
+          "dataset": "japanese_black",
+          "file": "cow4.csv",
+          "bytes": 11728280,
+          "sha256": "3f433b9ebb90aada5ca885898136bcdba2d0861ef9ee7bc53de71cea695c7ad4"
+        },
+        {
+          "dataset": "japanese_black",
+          "file": "cow5.csv",
+          "bytes": 7104203,
+          "sha256": "a4e6df9a5d2a0782397e1b9f298dea5ae8bbb594fee95d04e613dfae72ca9e9c"
+        },
+        {
+          "dataset": "japanese_black",
+          "file": "cow6.csv",
+          "bytes": 9536358,
+          "sha256": "55484465db6ab6ade47ae6862ff0bcaa8c174229bb5ab153d8577e5bbd42c306"
+        }
+      ],
+      "hash_check": {
+        "source": "docs/ml/model_registry.md",
+        "status": "all files match (bytes and SHA-256)"
+      },
+      "preprocess": {
+        "function": "preprocess.device_lp_point_10hz",
+        "arguments": {
+          "timezone": "Asia/Tokyo",
+          "native_hz": 25,
+          "cutoff_hz": 5.1,
+          "order": 1
+        },
+        "description": {
+          "method": "device_lp_point",
+          "filter": {
+            "type": "Butterworth low-pass, order 1, causal (scipy.signal.sosfilt)",
+            "cutoff_hz": 5.1,
+            "design": "scipy.signal.butter at fs = 25 Hz (bilinear, pre-warped: -3 dB at the cutoff)",
+            "initial_state": "steady state at the first sample of each block",
+            "approximation": "The exact MPU6886 DLPF response is not known. This filter only matches its documented 3 dB bandwidth (5.1 Hz for A_DLPF_CFG=6 [to verify] against the datasheet). Order 1 is chosen because the documented noise bandwidth / 3 dB ratio (7.8 / 5.1 = 1.53) is close to a first-order filter (pi/2 = 1.57), not a 2nd-order Butterworth (1.11). The chip filters a ~1 kHz signal; content above the dataset's Nyquist frequency cannot be reproduced. Raw samples are treated as evenly spaced."
+          },
+          "point_sampling": {
+            "grid_ms": 100,
+            "rule": "nearest raw sample to each 100 ms tick (value and native label); no averaging",
+            "max_offset_ms": 20,
+            "missed_tick": "ends the block (the firmware drops a window with a sample > 20 ms late)"
+          },
+          "gap_ms": 300,
+          "target_hz": 10
+        }
+      }
+    },
+    "versluijs": {
+      "files": 1,
+      "sha256": [
+        {
+          "dataset": "versluijs",
+          "file": "versluijs/annotated_acc_data.txt",
+          "bytes": 771962870,
+          "sha256": "9c13376f5585fb1160a2e88d7dd71a78a06c4c06b15cf9dfae5c21545fa32be5"
+        }
+      ]
+    }
+  },
+  "settings": {
+    "configurations": [
+      {
+        "name": "2class_normoff_smoothoff_qon",
+        "scheme": "class_2",
+        "normalisation": "off",
+        "smoothing": "off",
+        "quantise": true,
+        "role": "reference"
+      },
+      {
+        "name": "2class_normoff_hmm_qon",
+        "scheme": "class_2",
+        "normalisation": "off",
+        "smoothing": "viterbi",
+        "quantise": true,
+        "role": "comparison"
+      },
+      {
+        "name": "2class_normday_smoothoff_qon",
+        "scheme": "class_2",
+        "normalisation": "day",
+        "smoothing": "off",
+        "quantise": true,
+        "role": "comparison"
+      },
+      {
+        "name": "2class_normday_hmm_qon",
+        "scheme": "class_2",
+        "normalisation": "day",
+        "smoothing": "viterbi",
+        "quantise": true,
+        "role": "descriptive_combination"
+      },
+      {
+        "name": "3class_normoff_smoothoff_qon",
+        "scheme": "class_3",
+        "normalisation": "off",
+        "smoothing": "off",
+        "quantise": true,
+        "role": "reference"
+      },
+      {
+        "name": "3class_normoff_hmm_qon",
+        "scheme": "class_3",
+        "normalisation": "off",
+        "smoothing": "viterbi",
+        "quantise": true,
+        "role": "comparison"
+      },
+      {
+        "name": "3class_normday_smoothoff_qon",
+        "scheme": "class_3",
+        "normalisation": "day",
+        "smoothing": "off",
+        "quantise": true,
+        "role": "comparison"
+      },
+      {
+        "name": "3class_normday_hmm_qon",
+        "scheme": "class_3",
+        "normalisation": "day",
+        "smoothing": "viterbi",
+        "quantise": true,
+        "role": "descriptive_combination"
+      },
+      {
+        "name": "2class_normoff_hmmfb_qon",
+        "scheme": "class_2",
+        "normalisation": "off",
+        "smoothing": "forward_backward",
+        "quantise": true,
+        "role": "sensitivity_2_forward_backward"
+      },
+      {
+        "name": "2class_normday_hmmfb_qon",
+        "scheme": "class_2",
+        "normalisation": "day",
+        "smoothing": "forward_backward",
+        "quantise": true,
+        "role": "sensitivity_2_forward_backward"
+      },
+      {
+        "name": "2class_normoff_smoothoff_qoff",
+        "scheme": "class_2",
+        "normalisation": "off",
+        "smoothing": "off",
+        "quantise": false,
+        "role": "sensitivity_1_quantisation_off"
+      }
+    ],
+    "comparisons": {
+      "normalisation": {
+        "new": {
+          "normalisation": "day",
+          "smoothing": "off"
+        },
+        "reference": {
+          "normalisation": "off",
+          "smoothing": "off"
+        }
+      },
+      "smoothing": {
+        "new": {
+          "normalisation": "off",
+          "smoothing": "viterbi"
+        },
+        "reference": {
+          "normalisation": "off",
+          "smoothing": "off"
+        }
+      },
+      "combination": {
+        "new": {
+          "normalisation": "day",
+          "smoothing": "viterbi"
+        },
+        "reference": {
+          "normalisation": "off",
+          "smoothing": "off"
+        }
+      }
+    },
+    "features": [
+      "accel_x_mean",
+      "accel_x_std",
+      "accel_x_min",
+      "accel_x_max",
+      "accel_y_mean",
+      "accel_y_std",
+      "accel_y_min",
+      "accel_y_max",
+      "accel_z_mean",
+      "accel_z_std",
+      "accel_z_min",
+      "accel_z_max"
+    ],
+    "forest": {
+      "n_estimators": 200,
+      "max_depth": 20,
+      "min_samples_leaf": 5,
+      "max_features": "sqrt",
+      "class_weight": "balanced",
+      "random_state": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "n_jobs": -1
+    },
+    "forest_reuse": "one forest per (scheme, normalisation, quantisation), fold and seed (Amendment 1 item 7)",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "tiers": {
+      "T1": "leave one animal out within each dataset (animals with a scored window)",
+      "T2": "leave one dataset out: train on the other dataset"
+    },
+    "bootstrap": {
+      "n_resamples": 1000,
+      "rng": "numpy default_rng(0) per (scheme, tier, dataset)",
+      "unit": "held-out animal",
+      "percentiles": [
+        2.5,
+        97.5
+      ],
+      "paired": true,
+      "discard": "resample without a window of some class (step-3 Amendment 1 item 1)",
+      "unreliable_if_discarded_share_above": 0.05
+    },
+    "harmonise": {
+      "quantise_on": {
+        "axes": [
+          "ax",
+          "ay",
+          "az"
+        ],
+        "unit": "g",
+        "clip_g": [
+          -2.048,
+          2.032
+        ],
+        "quantise": true,
+        "step_g": 0.016,
+        "rounding": "nearest multiple of step_g, ties to even (numpy rint); the collar's exact rounding is [to verify]"
+      },
+      "quantise_off": {
+        "axes": [
+          "ax",
+          "ay",
+          "az"
+        ],
+        "unit": "g",
+        "clip_g": [
+          -2.048,
+          2.032
+        ],
+        "quantise": false,
+        "step_g": null,
+        "rounding": "none (clip only)"
+      }
+    },
+    "windows": {
+      "stretch": "samples of one animal-day (labelled or not), split at time steps > 1000 ms",
+      "slot": "floor((t_rel_ms - stretch start) / 100 + 0.5): nearest 100 ms slot, halves rounded up",
+      "window_slots": 150,
+      "window": "fixed, non-overlapping, from the first slot of the stretch, fully inside the stretch, whatever the behaviour",
+      "invalid": "two samples in one slot (collision, counted) or fewer than 142 samples",
+      "min_samples": 142,
+      "features": "windows.window_features on all samples present, every valid window",
+      "scored": "one class of the scheme covers >= 4/5 of the samples present (unused samples count in the denominator); not the step-2 rule",
+      "sequence": "consecutive valid windows of one stretch; ends at stretch end, animal-day end, and any invalid or missing window",
+      "schemes": {
+        "class_2": {
+          "moving": "active",
+          "grazing": "active",
+          "drinking": "active",
+          "resting": "resting"
+        },
+        "class_3": {
+          "moving": "moving",
+          "grazing": "grazing",
+          "drinking": "",
+          "resting": "resting"
+        }
+      }
+    },
+    "normalisation": {
+      "group": [
+        "dataset",
+        "animal_id",
+        "day"
+      ],
+      "statistics": "mean and std (ddof = 0) over all valid windows of the animal-day, scored or not; labels never read",
+      "day": "the dataset's day: Asia/Tokyo local date for Ito, the date column for Versluijs",
+      "min_std": 1e-09,
+      "below_min_std": "feature set to 0 for that animal-day, counted"
+    },
+    "smoothing": {
+      "states": "classes of the scheme (sorted)",
+      "pairs": "two windows at consecutive positions of one sequence, both scored (Amendment 1 item 1)",
+      "stay_probability": "(n_stay + 1) / (n_stay + n_switch + 2), from the training data of each fold",
+      "switch_probability": "(1 - p) / (K - 1)",
+      "initial": "uniform",
+      "emissions": "Random Forest probabilities floored at 1e-06, renormalised, as scaled likelihoods",
+      "decoding": "Viterbi per sequence in log space; sensitivity 2: forward-backward posterior argmax",
+      "ties": "first class in sorted order"
+    },
+    "secondary": {
+      "time_budget": {
+        "min_scored_windows": 40,
+        "unit": "percentage points",
+        "order": "per seed, then mean over seeds per animal-day",
+        "limits_of_agreement": "bias +/- 1.96 x SD, SD with ddof = 1 (Amendment 1 item 5)",
+        "configurations": "the four main 2-class configurations (Amendment 1 item 6)"
+      },
+      "rq6_em": {
+        "training_prior": "uniform",
+        "starting_prior": "uniform",
+        "tolerance": 1e-06,
+        "max_iterations": 1000,
+        "input": "raw Random Forest probabilities of the held-out scored windows, per seed; shares then averaged over seeds"
+      }
+    },
+    "decision_rule": {
+      "two_directions": "improvement in transfer only if the difference is positive in both directions and its interval excludes 0 in both (protocol section 7)",
+      "applied_to": [
+        "normalisation T2",
+        "smoothing T2",
+        "smoothing T1",
+        "combination T2"
+      ],
+      "m2_smoothing_t2_floor": -0.02,
+      "display_3class": {
+        "min_balanced_accuracy": 0.75,
+        "min_ci_low": 0.7
+      },
+      "tie": "rule undefined, no M2 (Amendment 1 item 2)"
+    }
+  },
+  "notes": [
+    "Morales-Vargas is not used in step 4 (protocol section 2).",
+    "Device-grid windows (protocol section 3): step-4 numbers are not directly comparable to step-3 numbers.",
+    "Ito (japanese_black) T1 in the 3-class scheme is exploratory (protocol section 5); every output row carries an `exploratory` flag.",
+    "One Random Forest per (scheme, normalisation, quantisation), fold and seed; its probabilities are used for smoothing off (argmax = predict), Viterbi and forward-backward (Amendment 1 item 7).",
+    "The two-direction rule is reported for both schemes; only the 2-class verdicts enter the choice of M2 (protocol section 7). An `unreliable` interval is reported as such; the rule itself is unchanged.",
+    "Daily time budget: four main 2-class configurations only (Amendment 1 item 6); Ito has few animal-days, so its limits of agreement are indicative only.",
+    "Random Forest probabilities are not calibrated; their use as equal-prior scaled likelihoods (HMM) and as a uniform training prior (EM) is an approximation [to verify] (protocol sections 4, 6, 9).",
+    "Recording days are partial: normalisation uses the available recording of each animal-day."
+  ],
+  "timings": {
+    "load_s": 65,
+    "windows_s": 15,
+    "main_s": 747,
+    "sensitivity_quantisation_off_s": 133,
+    "m2_s": 1
+  },
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.8.0"
+  },
+  "outputs": "aggregated results only; per-window predictions, probabilities and M2 in ml/results_private/<name>/ (git-ignored)"
+}

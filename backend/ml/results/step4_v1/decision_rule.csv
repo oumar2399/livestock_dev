@@ -1,0 +1,9 @@
+scheme,comparison,tier,new,reference,directions,point_japanese_black,point_versluijs,n_directions,n_positive,n_interval_excludes_0,any_interval_unreliable,verdict,used_for_m2,role,exploratory
+class_2,normalisation,T2,2class_normday_smoothoff_qon,2class_normoff_smoothoff_qon,"japanese_black,versluijs",0.19904411764705898,-0.11626289083679964,2,1,2,False,no consistent effect,True,effect vs reference,False
+class_2,smoothing,T2,2class_normoff_hmm_qon,2class_normoff_smoothoff_qon,"japanese_black,versluijs",-0.0863088235294116,0.010533578522161413,2,1,1,False,no consistent effect,True,effect vs reference,False
+class_2,smoothing,T1,2class_normoff_hmm_qon,2class_normoff_smoothoff_qon,"japanese_black,versluijs",-0.056117647058823605,0.021020696103967174,2,1,2,False,no consistent effect,True,effect vs reference,False
+class_2,combination,T2,2class_normday_hmm_qon,2class_normoff_smoothoff_qon,"japanese_black,versluijs",0.1866470588235294,-0.07478176290962613,2,1,2,False,no consistent effect,True,combination vs reference: used only in M2 step 4,False
+class_3,normalisation,T2,3class_normday_smoothoff_qon,3class_normoff_smoothoff_qon,"japanese_black,versluijs",-0.018630434782608618,-0.06826464884221983,2,0,1,False,no consistent effect,False,effect vs reference,False
+class_3,smoothing,T2,3class_normoff_hmm_qon,3class_normoff_smoothoff_qon,"japanese_black,versluijs",-0.09527777777777768,0.032007489674241496,2,1,1,False,no consistent effect,False,effect vs reference,False
+class_3,smoothing,T1,3class_normoff_hmm_qon,3class_normoff_smoothoff_qon,"japanese_black,versluijs",-0.2662487922705312,0.004989913006940405,2,1,1,False,no consistent effect,False,effect vs reference,True
+class_3,combination,T2,3class_normday_hmm_qon,3class_normoff_smoothoff_qon,"japanese_black,versluijs",-0.035499999999999865,-0.05167230446870785,2,0,1,False,no consistent effect,False,combination vs reference: used only in M2 step 4,False

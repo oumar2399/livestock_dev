@@ -1,0 +1,5 @@
+config,config_role,tier,dataset,n_animals,balanced_accuracy,ci_low,ci_high,n_resamples,n_discarded,unreliable,exploratory
+2class_normoff_smoothoff_qoff,sensitivity_1_quantisation_off,T1,japanese_black,6,0.9480882352941176,0.9060442188132288,0.9755638223668914,1000,0,False,False
+2class_normoff_smoothoff_qoff,sensitivity_1_quantisation_off,T1,versluijs,37,0.9144130914436224,0.8810787989098993,0.9373738049263508,1000,0,False,False
+2class_normoff_smoothoff_qoff,sensitivity_1_quantisation_off,T2,japanese_black,6,0.6365735294117647,0.5881691175905134,0.6934819364411166,1000,0,False,False
+2class_normoff_smoothoff_qoff,sensitivity_1_quantisation_off,T2,versluijs,37,0.8289131995433945,0.7840360380500195,0.8696615191954684,1000,0,False,False

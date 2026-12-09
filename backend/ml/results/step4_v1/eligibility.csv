@@ -1,0 +1,9 @@
+scheme,tier,dataset,folds,animals_evaluated,exploratory,held_out_active,t2_training_active,held_out_resting,t2_training_resting,animal_days_ge_40_scored,held_out_grazing,t2_training_grazing,held_out_moving,t2_training_moving
+class_2,T1,japanese_black,6,6,False,85.0,,400,,5.0,,,,
+class_2,T1,versluijs,37,37,False,1578.0,,2597,,28.0,,,,
+class_2,T2,japanese_black,1,6,False,85.0,1578.0,400,2597.0,5.0,,,,
+class_2,T2,versluijs,1,37,False,1578.0,85.0,2597,400.0,28.0,,,,
+class_3,T1,japanese_black,6,6,True,,,400,,,23.0,,48.0,
+class_3,T1,versluijs,37,37,False,,,2597,,,1022.0,,493.0,
+class_3,T2,japanese_black,1,6,False,,,400,2597.0,,23.0,1022.0,48.0,493.0
+class_3,T2,versluijs,1,37,False,,,2597,400.0,,1022.0,23.0,493.0,48.0

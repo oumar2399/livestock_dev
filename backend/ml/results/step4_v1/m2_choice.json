@@ -1,0 +1,88 @@
+{
+  "scheme": "class_2",
+  "steps": {
+    "step_1": "start from the reference: 2-class, feature set A, no alignment",
+    "step_2": {
+      "normalisation_T2": {
+        "n_directions": 2,
+        "n_positive": 1,
+        "n_interval_excludes_0": 2,
+        "any_interval_unreliable": false,
+        "verdict": "no consistent effect"
+      },
+      "adopted": false
+    },
+    "step_3": {
+      "smoothing_T2": {
+        "n_directions": 2,
+        "n_positive": 1,
+        "n_interval_excludes_0": 1,
+        "any_interval_unreliable": false,
+        "verdict": "no consistent effect"
+      },
+      "smoothing_T1": {
+        "n_directions": 2,
+        "n_positive": 1,
+        "n_interval_excludes_0": 2,
+        "any_interval_unreliable": false,
+        "verdict": "no consistent effect"
+      },
+      "smoothing_T2_min_point": -0.0863088235294116,
+      "T2_floor": -0.02,
+      "adopted_by_T1_rule": false,
+      "adopted": false
+    },
+    "step_4": {
+      "applies": false,
+      "combination_T2": {
+        "n_directions": 2,
+        "n_positive": 1,
+        "n_interval_excludes_0": 2,
+        "any_interval_unreliable": false,
+        "verdict": "no consistent effect"
+      },
+      "outcome": "not applicable: at most one option adopted"
+    },
+    "step_5": "M2 trained once on all scored windows of Ito and Versluijs (seed 42), registered as a candidate; M0 stays deployed"
+  },
+  "chosen": {
+    "normalisation": "off",
+    "smoothing": "off"
+  },
+  "status": "chosen",
+  "m2": {
+    "config": "2class_normoff_smoothoff_qon",
+    "n_windows": 4660,
+    "model_sha256": "de462c184f8f9471661fe309baba2bc0d19c2878090511872d560535eedea7d9",
+    "stored": "ml/results_private/<name>/m2/ (git-ignored, not published)"
+  },
+  "display_3class": {
+    "evaluated": true,
+    "config": "3class_normoff_smoothoff_qon",
+    "directions": [
+      {
+        "dataset": "japanese_black",
+        "balanced_accuracy": 0.5533888888888888,
+        "ci_low": 0.47277256479541013,
+        "ci_high": 0.6131960335621663,
+        "n_resamples": 1000,
+        "n_discarded": 0,
+        "unreliable": false
+      },
+      {
+        "dataset": "versluijs",
+        "balanced_accuracy": 0.5995558223645963,
+        "ci_low": 0.5572729246079043,
+        "ci_high": 0.6560254131122254,
+        "n_resamples": 1000,
+        "n_discarded": 0,
+        "unreliable": false
+      }
+    ],
+    "min_balanced_accuracy": 0.75,
+    "min_ci_low": 0.7,
+    "any_interval_unreliable": false,
+    "passes": false,
+    "verdict": "stays internal"
+  }
+}

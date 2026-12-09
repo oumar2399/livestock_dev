@@ -1,5 +1,5 @@
 # ML model registry
-Last updated: 2026-12-02 (M2 note redefined, decision 2026-10-26). Previous: 2026-10-25 (Versluijs and Morales-Vargas dataset facts; Step B shared pipeline; Step 3 card S3-v1); Previous: 2026-10-11 (Steps A, B, C; mapping v2, predictions, matched comparison; M2 pending note; device filter boundary)
+Last updated: 2026-12-09 (Step 4 card S4-v1; M2 chosen). Previous: 2026-12-02 (M2 note redefined, decision 2026-10-26); Previous: 2026-10-25 (Versluijs and Morales-Vargas dataset facts; Step B shared pipeline; Step 3 card S3-v1); Previous: 2026-10-11 (Steps A, B, C; mapping v2, predictions, matched comparison; M2 pending note; device filter boundary)
 
 One "model card" per model or evaluation run. M0 is the deployed model; every
 Step 2 run gets an ID (R1, R2, …), a results folder under
@@ -27,7 +27,9 @@ Across-cow values = mean ± std (min) over the held-out cows of the headline see
 The tables below are Step 2 runs on Japanese Black only. Step 3 (three
 datasets, shared pipeline, pre-registered protocol) has its own card,
 [S3-v1](#s3-v1--cross-dataset-evaluation-step-3-pre-registered), and is not
-comparable with them.
+comparable with them. Step 4 (device-grid windows, two datasets) has its own
+card, [S4-v1](#s4-v1--normalisation-and-smoothing-step-4-pre-registered), and
+is not directly comparable with Step 3.
 
 ### Label mapping `active_resting_v1` (M0 classes: Active / Resting)
 
@@ -947,3 +949,130 @@ no decision is based on it.
 - **Seeds 42–46** (grazing recall, reference → aligned): Ito 0.038–0.077 →
   0.115–0.154; Morales-Vargas 0.044–0.092 → 0.345–0.367; Versluijs
   0.130–0.157 → 0.607–0.633; Versluijs moving with alignment 0.439–0.459.
+
+## S4-v1 — normalisation and smoothing (Step 4, pre-registered)
+
+Sources: `R` = `backend/ml/results/step4_v1/`; `P` = `docs/ml/protocol_step4.md`.
+In every `bootstrap_intervals.csv`: line 2 = T1 Ito, 3 = T1 Versluijs,
+4 = T2 → Ito (trained on Versluijs), 5 = T2 → Versluijs (trained on Ito).
+
+- **Status:** M2 candidate chosen and saved (git-ignored); **M0 stays deployed**
+  (P:83, decision of 2026-10-26).
+- **Protocol:** `docs/ml/protocol_step4.md`, frozen at `3bf1c91`
+  (2026-10-28 09:45 +0900); Amendment 1 at `6a8da11` (2026-11-29 22:33 +0900)
+  (P:124–134). The run recorded version "Amendment 1", last commit `6a8da11`
+  and SHA-256 `aaaf057c85a1170ee62c9b934a7bc5d76c41f9b4cf5efcc297cd1e4fa634bc08`
+  (R/config.json:7–10).
+- **Code:** `backend/ml/step4/` at `028861c` (2026-12-02 23:25 +0900); full
+  suite 914 passed, 303 warnings (`scripts/run_isolated_tests.py`,
+  2026-12-03). `backend/ml/` unchanged between `028861c` and `54528ae`. The
+  run recorded commit `54528ae` with `dirty: true`, `n_changed_paths: 1`
+  (R/config.json:13–15). The SHA-256 of the 25 code files in `config.json`
+  equal the files at `54528ae` (checked 2026-12-09 with `sha256sum -c`). The
+  changed path was most likely the run's own temporary output folder
+  `backend/ml/results/.step4_v1.tmp-*`, which exists when `git_state()` is
+  called (`step4/run.py:478`, `step2/run.py:197–198`) — inference, the path
+  itself is not recorded. Results not yet committed.
+- **Run:** 2026-12-08 17:01:15–17:17:17 +0900, 16 min (load 65 s, windowing
+  15 s, main loop 747 s, quantisation-off sensitivity 133 s, M2 1 s)
+  (R/config.json:2–3, 426–430); `python -m ml.step4.run` from `backend/`
+  (R/config.json:4). Results: `backend/ml/results/step4_v1/`; per-window
+  predictions and M2 in `backend/ml/results_private/step4_v1/` (git-ignored).
+- **Data:** Ito and Versluijs only; Morales-Vargas not used (P:20–21).
+  Device-grid windows (P:23–35): 2-class scored windows Ito 485 (85 active,
+  400 resting), Versluijs 4,175 (1,578 active, 2,597 resting)
+  (R/window_counts.csv:2–3).
+- **Configurations:** normalisation {off, per recording day} × smoothing
+  {off, HMM (Viterbi)} × scheme {2-class, 3-class}, feature set A, no
+  alignment, quantisation on (P:39–45). Reference = normalisation off,
+  smoothing off (P:72). Sensitivities: quantisation off (2-class, reference =
+  M2, one configuration) and forward–backward instead of Viterbi (both 2-class
+  HMM configurations) (P:89–90, Amendment 1 items 3–4, P:130–131).
+- **Model:** 200 trees, seeds 42–46, `class_weight="balanced"` (P:45); one
+  forest per (scheme, normalisation, quantisation), fold and seed
+  (Amendment 1 item 7, P:134).
+- **Tiers and metric:** T1 = leave one animal out; T2 = leave one dataset out,
+  two directions (P:59–60). Pooled balanced accuracy, mean over seeds; 95 %
+  intervals from a paired animal-level bootstrap, 1000 resamples, seed 0
+  (P:66). No resample discarded and no interval unreliable in any file
+  (R/*/bootstrap_intervals.csv, R/effects.csv: `n_discarded` = 0,
+  `unreliable` = False everywhere).
+
+**Decision: M2 = `2class_normoff_smoothoff_qon` (the reference).** Neither
+normalisation nor smoothing was adopted (R/m2_choice.json:11, 21, 28, 49–50);
+M2 trained once on 4,660 windows (seed 42), SHA-256
+`de462c184f8f9471661fe309baba2bc0d19c2878090511872d560535eedea7d9`
+(R/m2_choice.json:54–56; P:83). M0 stays deployed.
+
+**2-class, pooled BA [95 % interval]** (`R/<config>/bootstrap_intervals.csv:2–5`):
+
+| Configuration | Role | T1 Ito | T1 Versluijs | T2 → Ito | T2 → Versluijs |
+|---|---|---|---|---|---|
+| `2class_normoff_smoothoff_qon` | reference = M2 | 0.949 [0.907, 0.976] | 0.914 [0.881, 0.937] | 0.639 [0.589, 0.704] | 0.837 [0.797, 0.874] |
+| `2class_normday_smoothoff_qon` | normalisation | 0.906 [0.803, 0.960] | 0.839 [0.790, 0.881] | 0.838 [0.779, 0.900] | 0.721 [0.658, 0.774] |
+| `2class_normoff_hmm_qon` | smoothing | 0.893 [0.852, 0.923] | 0.935 [0.905, 0.958] | 0.553 [0.520, 0.582] | 0.848 [0.784, 0.903] |
+| `2class_normday_hmm_qon` | combination (descriptive) | 0.864 [0.735, 0.938] | 0.877 [0.830, 0.922] | 0.826 [0.714, 0.896] | 0.762 [0.686, 0.820] |
+| `2class_normoff_smoothoff_qoff` | sensitivity 1 | 0.948 [0.906, 0.976] | 0.914 [0.881, 0.937] | 0.637 [0.588, 0.693] | 0.829 [0.784, 0.870] |
+| `2class_normoff_hmmfb_qon` | sensitivity 2 | 0.892 [0.851, 0.923] | 0.934 [0.902, 0.956] | 0.571 [0.520, 0.625] | 0.851 [0.792, 0.903] |
+| `2class_normday_hmmfb_qon` | sensitivity 2 | 0.858 [0.734, 0.927] | 0.878 [0.831, 0.923] | 0.840 [0.779, 0.883] | 0.762 [0.687, 0.816] |
+
+**Decision rule** (P:74–82; difference vs reference, point [95 % interval],
+from `R/effects.csv`; verdict from `R/decision_rule.csv`):
+
+| Comparison | Tier | → Ito | → Versluijs | Verdict |
+|---|---|---|---|---|
+| Normalisation | T2 | **+0.199** [+0.085, +0.301] (l.4) | **−0.116** [−0.159, −0.077] (l.5) | no consistent effect (l.2) |
+| Smoothing (HMM) | T2 | **−0.086** [−0.146, −0.043] (l.8) | +0.011 [−0.022, +0.044] (l.9) | no consistent effect (l.3) |
+| Smoothing (HMM) | T1 | **−0.056** [−0.090, −0.024] (l.6) | **+0.021** [+0.011, +0.030] (l.7) | no consistent effect (l.4) |
+| Combination (descriptive) | T2 | **+0.187** [+0.087, +0.240] (l.12) | **−0.075** [−0.129, −0.033] (l.13) | no consistent effect (l.5) |
+| Normalisation (not used by the rule) | T1 | −0.043 [−0.131, +0.015] (l.2) | **−0.076** [−0.122, −0.039] (l.3) | — |
+
+Bold: interval excludes 0. "→ Ito" = trained on Versluijs, tested on Ito.
+
+- **Normalisation per recording day has a real but opposite effect:** it
+  improves transfer to Ito (+0.199) and degrades transfer to Versluijs
+  (−0.116), both intervals excluding 0 (R/effects.csv:4–5). The rule needs a
+  positive difference in both directions (P:74), so it is not adopted (P:80).
+- **HMM smoothing is not adopted:** in T2 it degrades Ito (−0.086) with no
+  clear gain on Versluijs (+0.011, interval includes 0); in T1 it degrades
+  Ito (−0.056) and improves Versluijs (+0.021) (R/effects.csv:6–9). The T1
+  route also fails the floor: smallest T2 point −0.086 < −0.02
+  (R/m2_choice.json:30–31; P:81). Step 4 of the choice did not apply
+  (P:82).
+- **Sensitivity analyses change no verdict.** Quantisation off: every pooled BA
+  within 0.01 of the reference (`R/2class_normoff_smoothoff_qoff/bootstrap_intervals.csv:2–5`).
+  Forward–backward (post hoc application of the rule; differences computed
+  from seed-averaged BA, **no intervals for these differences in the results**):
+  smoothing −0.069 (T2 → Ito), +0.014 (T2 → Versluijs), −0.057 (T1 Ito),
+  +0.020 (T1 Versluijs); combination +0.201 / −0.075 (T2). A negative
+  difference in one direction already fails the rule (P:74, P:81), so the
+  missing intervals do not affect the verdict.
+- **3-class stays internal** (P:85): the 3-class version of M2,
+  `3class_normoff_smoothoff_qon`, reaches T2 BA 0.553 [0.473, 0.613] → Ito and
+  0.600 [0.557, 0.656] → Versluijs, below the 0.75 / 0.70 thresholds
+  (R/m2_choice.json:61–86). No 3-class correction is consistent in both
+  directions (R/decision_rule.csv:6–9); HMM lowers Ito T1 by −0.266
+  [−0.358, −0.078], exploratory (R/effects.csv:18).
+- **Limitations:**
+  - **T2 → Ito is much lower than in Step 3** (0.639 vs 0.820, card S3-v1);
+    the loss is in the active class: recall 0.282 (0.259–0.318 over seeds)
+    vs 0.663 in Step 3 (R/2class_normoff_smoothoff_qon/per_class.csv:6;
+    `backend/ml/results/step3_v1/2class_A_off_qon/per_class.csv:8`). Two
+    changes coincide: the training set (Step 3: Versluijs + Morales-Vargas,
+    2,166 active / 3,576 resting windows,
+    `backend/ml/results/step3_v1/window_counts.csv:8–9`; Step 4: Versluijs
+    only, 1,578 / 2,597, R/eligibility.csv:4; P:21) and the device-grid
+    windows, which keep transition windows (P:25, P:33). Their effects
+    cannot be separated with these results; no post hoc run was made. Step 4
+    numbers are not directly comparable with Step 3 (P:35).
+  - Ito 3-class is exploratory: 23 scored grazing windows
+    (R/window_counts.csv:2; P:61, P:85).
+  - Versluijs sequences are short: median 3 windows, 1,040 single-window
+    sequences out of 3,487 (R/window_counts.csv:3; P:100), which limits what
+    smoothing can change.
+  - Protocol §9 (P:96–102): two datasets only; partial recording days;
+    uncalibrated forest probabilities; few behaviour changes; no West
+    African data.
+- **Reproduce:** check out `54528ae`, then from `backend/`:
+  `venv/Scripts/python.exe -m ml.step4.run --dry-run` and
+  `venv/Scripts/python.exe -m ml.step4.run --name <new_name>`.
