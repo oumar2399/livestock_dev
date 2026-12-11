@@ -24,6 +24,13 @@ de `tests/` n'est importe par le firmware autonome.
 Batterie illisible : le paquet porte la valeur 255 (stockee NULL cote serveur,
 "inconnue") et l'ecran affiche `BAT ?`. Aucune valeur de repli n'est inventee.
 
+Features de fenetre (`b4_protocol.Window.add`) : un echantillon hors ±4 g rejette
+la fenetre (inchange). Depuis le 2026-12-09, chaque axe accepte est ensuite borne
+a [`CLIP_MIN_G`, `CLIP_MAX_G`] = [−2.048, 2.032] g, comme l'harmonisation des
+donnees d'entrainement (`docs/ml/protocol_step3.md:29`), sans arrondi a 0.016 g.
+Moyenne, ecart-type, min, max par axe et MSA sont calcules sur ces valeurs
+bornees. Les donnees enregistrees par un firmware anterieur ne sont pas bornees.
+
 ## Transfert sur la carte
 
 1. Arreter la boucle en cours avant de remplacer ses modules. Ne pas executer

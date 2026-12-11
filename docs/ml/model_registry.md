@@ -1,5 +1,5 @@
 # ML model registry
-Last updated: 2026-12-09 (Step 4 card S4-v1; M2 chosen). Previous: 2026-12-02 (M2 note redefined, decision 2026-10-26); Previous: 2026-10-25 (Versluijs and Morales-Vargas dataset facts; Step B shared pipeline; Step 3 card S3-v1); Previous: 2026-10-11 (Steps A, B, C; mapping v2, predictions, matched comparison; M2 pending note; device filter boundary)
+Last updated: 2026-12-09 (Step 4 card S4-v1; M2 chosen; firmware clip to the training range). Previous: 2026-12-02 (M2 note redefined, decision 2026-10-26); Previous: 2026-10-25 (Versluijs and Morales-Vargas dataset facts; Step B shared pipeline; Step 3 card S3-v1); Previous: 2026-10-11 (Steps A, B, C; mapping v2, predictions, matched comparison; M2 pending note; device filter boundary)
 
 One "model card" per model or evaluation run. M0 is the deployed model; every
 Step 2 run gets an ID (R1, R2, …), a results folder under
@@ -381,6 +381,17 @@ unfiltered window ended 2026-10-04 22:07:52 JST (received 22:07:57); first
 filtered window ended 2026-10-05 23:30:08 JST (received 23:30:16), so it
 started about 23:29:53 JST; no device data in between (gap > 25 h). A boundary
 at 23:30:00 JST would fall inside that first filtered window.
+
+**Firmware clip to the training range (code change 2026-12-09).** From this
+change on, `m5stack/b4_protocol.py` (`Window.add`) clips each accepted axis
+value to [−2.048, 2.032] g (`CLIP_MIN_G`, `CLIP_MAX_G`) before the running
+statistics, like the offline harmonisation of the training data
+(`docs/ml/protocol_step3.md:29`); no rounding to 0.016 g. The ±4 g rejection is
+unchanged. Per-axis mean, std, min, max and MSA are computed on the clipped
+values. **Collar data recorded before this firmware is flashed are unclipped**
+(this includes the endurance windows of 2026-10-06). The device boundary is the
+first window after flashing; its time is not recorded yet [to verify at flash
+time]. Device data from both sides must not be mixed without saying so.
 
 ---
 

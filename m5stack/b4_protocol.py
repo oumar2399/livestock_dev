@@ -7,6 +7,9 @@ PACKET_FORMAT = "<BHIiiBB12h2H"
 UNTIMED_FORMAT = "<BHQIIBiiBB12h2H"
 GPS_ABSENT = -2147483648
 BATTERY_UNKNOWN = 255  # battery could not be read; the backend stores NULL
+# Same clip as the offline harmonisation of the training data (docs/ml/protocol_step3.md:29).
+CLIP_MIN_G = -2.048
+CLIP_MAX_G = 2.032
 
 
 def rounded(value, scale):
@@ -42,6 +45,7 @@ class Window:
     def add(self, xyz):
         if len(xyz) != 3 or any(not -4.0 <= value <= 4.0 for value in xyz):
             raise ValueError("Invalid or saturated IMU sample")
+        xyz = tuple(min(CLIP_MAX_G, max(CLIP_MIN_G, value)) for value in xyz)
         for axis, value in zip(self.axes, xyz):
             axis.add(value)
         self.magnitude.add(abs(math.sqrt(sum(value * value for value in xyz)) - 1.0))
