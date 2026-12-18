@@ -3,9 +3,12 @@ const path = require('node:path');
 const { test } = require('node:test');
 const { loadTypeScript } = require('./helpers/load-typescript.cjs');
 
+// Real theme, so helpers that read state colors get every key they need.
+const { Colors } = loadTypeScript(path.resolve(__dirname, '../src/constants/config.ts'));
+
 test('new behavior data cannot make an old GPS fix recent', () => {
   const { evaluateFreshness } = loadTypeScript(path.resolve(__dirname, '../src/utils/helpers.ts'), {
-    '../constants/config': { Colors: { text: { muted: '#999' } } },
+    '../constants/config': { Colors: { ...Colors, text: { ...Colors.text, muted: '#999' } } },
   });
   const freshness = evaluateFreshness({
     telemetryTime: new Date().toISOString(),
@@ -18,7 +21,7 @@ test('new behavior data cannot make an old GPS fix recent', () => {
 
 test('coordinates without a fix timestamp never reuse the telemetry timestamp', () => {
   const { evaluateFreshness } = loadTypeScript(path.resolve(__dirname, '../src/utils/helpers.ts'), {
-    '../constants/config': { Colors: { text: { muted: '#999' } } },
+    '../constants/config': { Colors: { ...Colors, text: { ...Colors.text, muted: '#999' } } },
   });
   const freshness = evaluateFreshness({ telemetryTime: new Date().toISOString(), latitude: 5, longitude: 2 });
   assert.equal(freshness.gpsStatus, 'stale_fix');

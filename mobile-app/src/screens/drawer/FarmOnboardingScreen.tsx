@@ -220,7 +220,7 @@ export default function FarmOnboardingScreen() {
                   <Ionicons
                     name={step.completed ? 'checkmark-sharp' : 'ellipse-outline'}
                     size={16}
-                    color={step.completed ? '#fff' : Colors.text.muted}
+                    color={step.completed ? Colors.onPrimary : Colors.text.muted}
                   />
                 </View>
                 <View style={{ flex: 1 }}>
@@ -249,7 +249,7 @@ export default function FarmOnboardingScreen() {
                   <Ionicons
                     name={step.actionIcon}
                     size={16}
-                    color={step.completed ? Colors.primary : '#fff'}
+                    color={step.completed ? Colors.primary : Colors.onPrimary}
                   />
                   <Text
                     style={[
@@ -272,7 +272,7 @@ export default function FarmOnboardingScreen() {
             onPress={() => navigation.navigate('HomeTabs', { screen: 'Dashboard' })}
             activeOpacity={0.85}
           >
-            <Ionicons name="speedometer-outline" size={20} color="#fff" />
+            <Ionicons name="speedometer-outline" size={20} color={Colors.onPrimary} />
             <Text style={styles.dashboardBtnText}>Go to Dashboard</Text>
           </TouchableOpacity>
         </View>
@@ -296,12 +296,13 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.bg.primary,
   },
   content: {
-    padding: Spacing.base,
+    paddingHorizontal: Spacing.lg,
+    paddingTop: Spacing.base,
     paddingBottom: Spacing.xl * 2,
   },
   progressCard: {
     backgroundColor: Colors.bg.card,
-    borderRadius: Radius.lg,
+    borderRadius: 18,
     padding: Spacing.base,
     borderWidth: 1,
     borderColor: Colors.border.default,
@@ -314,30 +315,30 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
   },
   progressTitle: {
-    fontSize: Typography.base,
-    fontWeight: '700',
+    fontSize: Typography.md,
+    fontWeight: '600',
     color: Colors.text.primary,
   },
   progressSubtitle: {
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
     color: Colors.text.secondary,
     marginTop: 2,
   },
   progressBadge: {
-    paddingHorizontal: Spacing.sm,
+    paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: Radius.full,
-    backgroundColor: Colors.primary + '20',
+    backgroundColor: Colors.primaryMuted,
   },
   progressBadgeText: {
     fontSize: Typography.xs,
     fontWeight: '700',
-    color: Colors.primary,
+    color: Colors.primaryDark,
   },
   progressBarBackground: {
-    height: 8,
+    height: 10,
     borderRadius: Radius.full,
-    backgroundColor: Colors.bg.input,
+    backgroundColor: Colors.bg.elevated,
     overflow: 'hidden',
     marginBottom: Spacing.sm,
   },
@@ -347,18 +348,18 @@ const styles = StyleSheet.create({
     borderRadius: Radius.full,
   },
   progressHint: {
-    fontSize: Typography.xs,
-    color: Colors.text.muted,
-    lineHeight: 16,
+    fontSize: Typography.sm,
+    color: Colors.text.secondary,
+    lineHeight: 19,
   },
   stepsList: {
-    gap: Spacing.sm,
+    gap: Spacing.md,
     marginBottom: Spacing.base,
   },
   stepCard: {
     backgroundColor: Colors.bg.card,
-    borderRadius: Radius.md,
-    padding: Spacing.md,
+    borderRadius: 16,
+    padding: 14,
     borderWidth: 1,
     borderColor: Colors.border.default,
   },
@@ -372,9 +373,9 @@ const styles = StyleSheet.create({
     gap: Spacing.sm,
   },
   statusIndicator: {
-    width: 26,
-    height: 26,
-    borderRadius: 13,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 2,
@@ -388,8 +389,8 @@ const styles = StyleSheet.create({
     borderColor: Colors.border.default,
   },
   stepTitle: {
-    fontSize: Typography.sm,
-    fontWeight: '700',
+    fontSize: Typography.base,
+    fontWeight: '600',
     color: Colors.text.primary,
     marginBottom: 4,
   },
@@ -397,12 +398,12 @@ const styles = StyleSheet.create({
     color: Colors.text.primary,
   },
   stepDescription: {
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
     color: Colors.text.secondary,
-    lineHeight: 16,
+    lineHeight: 19,
   },
   stepCompletedDetail: {
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
     fontWeight: '600',
     color: Colors.status.healthy,
   },
@@ -417,19 +418,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: Spacing.xs,
     backgroundColor: Colors.primary,
-    paddingHorizontal: Spacing.md,
-    paddingVertical: Spacing.xs + 2,
-    borderRadius: Radius.md,
+    paddingHorizontal: Spacing.base,
+    minHeight: 40,
+    borderRadius: 12,
   },
   stepActionBtnCompleted: {
-    backgroundColor: Colors.primary + '18',
+    backgroundColor: Colors.primaryMuted,
     borderWidth: 1,
-    borderColor: Colors.primary + '40',
+    borderColor: Colors.primaryMuted,
   },
   stepActionText: {
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
     fontWeight: '600',
-    color: '#fff',
+    color: Colors.onPrimary,
   },
   stepActionTextCompleted: {
     color: Colors.primary,
@@ -443,17 +444,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: Spacing.sm,
     backgroundColor: Colors.primary,
-    paddingVertical: Spacing.md,
-    borderRadius: Radius.md,
-    shadowColor: Colors.primary,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.25,
-    shadowRadius: 8,
-    elevation: 3,
+    minHeight: 48,
+    borderRadius: 14,
   },
   dashboardBtnText: {
-    color: '#fff',
+    color: Colors.onPrimary,
     fontSize: Typography.base,
-    fontWeight: '700',
+    fontWeight: '600',
   },
 });

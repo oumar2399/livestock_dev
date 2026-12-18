@@ -93,8 +93,8 @@ export default function SettingsScreen() {
             <Switch
               value={enabled}
               onValueChange={handleToggleEnabled}
-              trackColor={{ false: Colors.bg.elevated, true: Colors.primary }}
-              thumbColor="#FFFFFF"
+              trackColor={{ false: Colors.text.disabled, true: Colors.primary }}
+              thumbColor={Colors.onPrimary}
             />
           )}
         </View>
@@ -216,18 +216,19 @@ export default function SettingsScreen() {
 // ─── Styles ──────────────────────────────────────────────────────────────────
 
 const styles = StyleSheet.create({
-  content: { padding: Spacing.base, gap: Spacing.sm },
+  content: { paddingHorizontal: Spacing.lg, paddingVertical: Spacing.base, gap: Spacing.sm },
   sectionTitle: {
     fontSize: Typography.xs,
     fontWeight: '700',
     color: Colors.text.muted,
     textTransform: 'uppercase',
-    letterSpacing: 0.8,
-    marginTop: Spacing.md,
+    letterSpacing: 0.5,
+    marginTop: Spacing.lg,
     marginBottom: Spacing.xs,
+    marginLeft: Spacing.xs,
   },
   subTitle: {
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
     fontWeight: '600',
     color: Colors.text.secondary,
     marginBottom: Spacing.xs,
@@ -237,8 +238,9 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     backgroundColor: Colors.bg.card,
-    borderRadius: Radius.md,
-    paddingHorizontal: Spacing.md,
+    borderRadius: 16,
+    minHeight: 56,
+    paddingHorizontal: Spacing.base,
     paddingVertical: Spacing.sm,
     borderWidth: 1,
     borderColor: Colors.border.default,
@@ -246,17 +248,17 @@ const styles = StyleSheet.create({
   rowLabelContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.sm,
+    gap: Spacing.md,
   },
-  settingLabel: { fontSize: Typography.sm, color: Colors.text.secondary },
-  settingValue: { fontSize: Typography.sm, fontWeight: '600', color: Colors.text.primary },
+  settingLabel: { fontSize: Typography.base, color: Colors.text.primary },
+  settingValue: { fontSize: Typography.base, fontWeight: '600', color: Colors.text.primary },
   cardBlock: {
     backgroundColor: Colors.bg.card,
-    borderRadius: Radius.md,
-    padding: Spacing.md,
+    borderRadius: 16,
+    padding: Spacing.base,
     borderWidth: 1,
     borderColor: Colors.border.default,
-    gap: Spacing.xs,
+    gap: Spacing.sm,
   },
   chipRow: {
     flexDirection: 'row',
@@ -265,25 +267,25 @@ const styles = StyleSheet.create({
   },
   chip: {
     flex: 1,
-    paddingVertical: Spacing.xs,
+    minHeight: 40,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: Radius.sm,
+    borderRadius: 12,
     backgroundColor: Colors.bg.elevated,
     borderWidth: 1,
     borderColor: 'transparent',
   },
   chipSelected: {
-    backgroundColor: Colors.primary + '25',
+    backgroundColor: Colors.primaryMuted,
     borderColor: Colors.primary,
   },
   chipText: {
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
     fontWeight: '600',
-    color: Colors.text.muted,
+    color: Colors.text.secondary,
   },
   chipTextSelected: {
-    color: Colors.primary,
+    color: Colors.primaryDark,
   },
   categoryGrid: {
     flexDirection: 'row',
@@ -295,20 +297,20 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    paddingHorizontal: Spacing.sm,
-    paddingVertical: Spacing.xs,
-    borderRadius: Radius.sm,
+    paddingHorizontal: Spacing.md,
+    minHeight: 36,
+    borderRadius: Radius.full,
     backgroundColor: Colors.bg.elevated,
     borderWidth: 1,
     borderColor: 'transparent',
   },
   catChipChecked: {
-    backgroundColor: Colors.primary + '20',
+    backgroundColor: Colors.primaryMuted,
     borderColor: Colors.primary,
   },
   catText: {
-    fontSize: Typography.xs,
-    color: Colors.text.muted,
+    fontSize: Typography.sm,
+    color: Colors.text.secondary,
   },
   catTextChecked: {
     color: Colors.text.primary,

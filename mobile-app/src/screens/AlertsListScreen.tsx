@@ -79,7 +79,7 @@ function AlertCard({ alert, onAcknowledge, onResolve, isProcessing, canManage, c
   const submitFeedbackMutation = useSubmitAlertFeedback();
 
   return (
-    <View style={[styles.alertCard, { borderLeftColor: severityColor }, !isActive && styles.alertCardResolved]}>
+    <View style={[styles.alertCard, isActive && { borderColor: severityColor + '40' }, !isActive && styles.alertCardResolved]}>
       {/* Header alerte */}
       <TouchableOpacity
         style={styles.alertHeader}
@@ -96,7 +96,7 @@ function AlertCard({ alert, onAcknowledge, onResolve, isProcessing, canManage, c
             <Text style={styles.alertTitle} numberOfLines={expanded ? undefined : 1}>
               {alert.title}
             </Text>
-            <View style={[styles.severityBadge, { backgroundColor: severityColor + '20', borderColor: severityColor }]}>
+            <View style={[styles.severityBadge, { backgroundColor: severityColor + '1A', borderColor: severityColor + '1A' }]}>
               <Text style={[styles.severityText, { color: severityColor }]}>
                 {alertSeverityLabel(alert.severity)}
               </Text>
@@ -162,9 +162,9 @@ function AlertCard({ alert, onAcknowledge, onResolve, isProcessing, canManage, c
                   <Ionicons
                     name={feedbackVerdict === 'confirmed_issue' ? 'checkmark-circle' : 'close-circle'}
                     size={16}
-                    color={feedbackVerdict === 'confirmed_issue' ? '#27AE60' : '#E67E22'}
+                    color={feedbackVerdict === 'confirmed_issue' ? Colors.status.healthy : Colors.status.warning}
                   />
-                  <Text style={[styles.feedbackBadgeText, { color: feedbackVerdict === 'confirmed_issue' ? '#27AE60' : '#E67E22' }]}>
+                  <Text style={[styles.feedbackBadgeText, { color: feedbackVerdict === 'confirmed_issue' ? Colors.status.healthy : Colors.status.warning }]}>
                     {feedbackVerdict === 'confirmed_issue' ? 'Confirmed Issue 👍' : 'False Alarm 🟠'}
                   </Text>
                 </View>
@@ -180,7 +180,7 @@ function AlertCard({ alert, onAcknowledge, onResolve, isProcessing, canManage, c
                       );
                     }}
                   >
-                    <Ionicons name="thumbs-up-outline" size={14} color="#27AE60" />
+                    <Ionicons name="thumbs-up-outline" size={14} color={Colors.status.healthy} />
                     <Text style={styles.feedbackBtnConfirmText}>Confirmed Issue 👍</Text>
                   </TouchableOpacity>
 
@@ -194,7 +194,7 @@ function AlertCard({ alert, onAcknowledge, onResolve, isProcessing, canManage, c
                       );
                     }}
                   >
-                    <Ionicons name="thumbs-down-outline" size={14} color="#E67E22" />
+                    <Ionicons name="thumbs-down-outline" size={14} color={Colors.status.warning} />
                     <Text style={styles.feedbackBtnFalseText}>False Alarm 🟠</Text>
                   </TouchableOpacity>
                 </View>
@@ -211,7 +211,7 @@ function AlertCard({ alert, onAcknowledge, onResolve, isProcessing, canManage, c
                   onPress={() => onAcknowledge(alert.id)}
                   disabled={isProcessing}
                 >
-                  <Ionicons name="eye-outline" size={15} color={Colors.text.secondary} />
+                  <Ionicons name="eye-outline" size={16} color={Colors.text.primary} />
                   <Text style={styles.actionBtnText}>Acknowledge</Text>
                 </TouchableOpacity>
               )}
@@ -220,8 +220,8 @@ function AlertCard({ alert, onAcknowledge, onResolve, isProcessing, canManage, c
                 onPress={() => onResolve(alert.id)}
                 disabled={isProcessing}
               >
-                <Ionicons name="checkmark-outline" size={15} color={Colors.primary} />
-                <Text style={[styles.actionBtnText, { color: Colors.primary }]}>Resolve</Text>
+                <Ionicons name="checkmark-outline" size={16} color={Colors.onPrimary} />
+                <Text style={[styles.actionBtnText, { color: Colors.onPrimary }]}>Resolve</Text>
               </TouchableOpacity>
             </View>
           )}
@@ -357,7 +357,7 @@ export default function AlertsListScreen() {
             canFeedback={canGiveFeedback}
           />
         )}
-        ItemSeparatorComponent={() => <View style={{ height: Spacing.sm }} />}
+        ItemSeparatorComponent={() => <View style={{ height: Spacing.md }} />}
         ListEmptyComponent={
           <EmptyState
             icon="notifications-outline"
@@ -381,44 +381,49 @@ const styles = StyleSheet.create({
 
   statusTabs: {
     flexDirection: 'row',
-    marginHorizontal: Spacing.base,
+    marginHorizontal: Spacing.lg,
     backgroundColor: Colors.bg.elevated,
-    borderRadius: Radius.lg,
-    padding: 3,
+    borderRadius: 14,
+    padding: 4,
+    gap: 4,
     marginBottom: Spacing.md,
   },
-  statusTab: { flex: 1, paddingVertical: 7, alignItems: 'center', borderRadius: Radius.md },
-  statusTabActive: { backgroundColor: Colors.bg.card },
-  statusTabText: { fontSize: Typography.sm, color: Colors.text.muted, fontWeight: '600' },
+  statusTab: { flex: 1, minHeight: 40, alignItems: 'center', justifyContent: 'center', borderRadius: 11 },
+  statusTabActive: {
+    backgroundColor: Colors.bg.card,
+    shadowColor: Colors.text.primary, shadowOpacity: 0.12, shadowRadius: 3,
+    shadowOffset: { width: 0, height: 1 }, elevation: 2,
+  },
+  statusTabText: { fontSize: Typography.sm + 1, color: Colors.text.secondary, fontWeight: '600' },
   statusTabTextActive: { color: Colors.text.primary },
 
   severityRow: {
     flexDirection: 'row',
-    paddingHorizontal: Spacing.base,
+    paddingHorizontal: Spacing.lg,
     gap: Spacing.sm,
     marginBottom: Spacing.md,
   },
   severityChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: Spacing.md,
-    paddingVertical: 5,
+    height: 36,
+    paddingHorizontal: 14,
     borderRadius: Radius.full,
     borderWidth: 1,
     borderColor: Colors.border.default,
-    gap: 5,
+    backgroundColor: Colors.bg.card,
+    gap: 6,
   },
-  severityDot: { width: 6, height: 6, borderRadius: 3 },
-  severityChipText: { fontSize: Typography.sm, color: Colors.text.secondary, fontWeight: '500' },
+  severityDot: { width: 8, height: 8, borderRadius: 4 },
+  severityChipText: { fontSize: Typography.sm, color: Colors.text.secondary, fontWeight: '600' },
 
-  list: { paddingHorizontal: Spacing.base, paddingBottom: Spacing['2xl'] },
+  list: { paddingHorizontal: Spacing.lg, paddingBottom: Spacing['2xl'] },
   listEmpty: { flex: 1 },
 
   // Alert card
   alertCard: {
     backgroundColor: Colors.bg.card,
-    borderRadius: Radius.lg,
-    borderLeftWidth: 3,
+    borderRadius: 18,
     borderWidth: 1,
     borderColor: Colors.border.default,
     overflow: 'hidden',
@@ -427,13 +432,13 @@ const styles = StyleSheet.create({
   alertHeader: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    padding: Spacing.md,
-    gap: Spacing.sm,
+    padding: Spacing.base,
+    gap: Spacing.md,
   },
   alertIconBg: {
     width: 40,
     height: 40,
-    borderRadius: Radius.md,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
     flexShrink: 0,
@@ -447,28 +452,28 @@ const styles = StyleSheet.create({
   },
   alertTitle: {
     flex: 1,
-    fontSize: Typography.sm,
-    fontWeight: '700',
+    fontSize: Typography.base + 1,
+    fontWeight: '600',
     color: Colors.text.primary,
-    lineHeight: 18,
+    lineHeight: 21,
   },
   severityBadge: {
-    paddingHorizontal: 6,
+    paddingHorizontal: 8,
     paddingVertical: 2,
-    borderRadius: Radius.sm,
+    borderRadius: Radius.full,
     borderWidth: 1,
     flexShrink: 0,
   },
-  severityText: { fontSize: 10, fontWeight: '700' },
-  alertAnimal: { fontSize: Typography.xs, color: Colors.text.secondary, marginBottom: 2 },
+  severityText: { fontSize: Typography.xs, fontWeight: '700', letterSpacing: 0.4 },
+  alertAnimal: { fontSize: Typography.sm, color: Colors.text.secondary, marginBottom: 2 },
   alertTime: { fontSize: Typography.xs, color: Colors.text.muted },
 
   alertBody: {
-    paddingHorizontal: Spacing.md,
-    paddingBottom: Spacing.md,
+    paddingHorizontal: Spacing.base,
+    paddingBottom: Spacing.base,
     borderTopWidth: 1,
-    borderTopColor: Colors.border.default,
-    paddingTop: Spacing.sm,
+    borderTopColor: Colors.bg.elevated,
+    paddingTop: Spacing.md,
   },
   alertMessage: {
     fontSize: Typography.sm,
@@ -486,21 +491,23 @@ const styles = StyleSheet.create({
     marginTop: Spacing.sm,
   },
   actionBtn: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
+    justifyContent: 'center',
+    gap: 6,
+    minHeight: 44,
     paddingHorizontal: Spacing.md,
-    paddingVertical: 7,
-    borderRadius: Radius.md,
-    backgroundColor: Colors.bg.elevated,
+    borderRadius: 12,
+    backgroundColor: Colors.bg.card,
     borderWidth: 1,
     borderColor: Colors.border.default,
   },
   actionBtnPrimary: {
-    backgroundColor: Colors.primaryMuted,
-    borderColor: Colors.primary + '40',
+    backgroundColor: Colors.primary,
+    borderColor: Colors.primary,
   },
-  actionBtnText: { fontSize: Typography.sm, color: Colors.text.secondary, fontWeight: '600' },
+  actionBtnText: { fontSize: Typography.sm + 1, color: Colors.text.primary, fontWeight: '600' },
 
   // Feedback section for anomaly alerts
   feedbackSection: {
@@ -524,27 +531,27 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 4,
     paddingHorizontal: Spacing.md,
-    paddingVertical: 6,
-    borderRadius: Radius.md,
+    minHeight: 40,
+    borderRadius: 12,
     borderWidth: 1,
   },
   feedbackBtnConfirm: {
-    backgroundColor: '#27AE6015',
-    borderColor: '#27AE6050',
+    backgroundColor: Colors.status.healthy + '15',
+    borderColor: Colors.status.healthy + '50',
   },
   feedbackBtnConfirmText: {
     fontSize: Typography.xs,
     fontWeight: '600',
-    color: '#27AE60',
+    color: Colors.status.healthy,
   },
   feedbackBtnFalse: {
-    backgroundColor: '#E67E2215',
-    borderColor: '#E67E2250',
+    backgroundColor: Colors.status.warning + '15',
+    borderColor: Colors.status.warning + '50',
   },
   feedbackBtnFalseText: {
     fontSize: Typography.xs,
     fontWeight: '600',
-    color: '#E67E22',
+    color: Colors.status.warning,
   },
   feedbackBadge: {
     flexDirection: 'row',

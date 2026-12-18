@@ -21,7 +21,7 @@ function AssistantWorkspace() {
     <KeyboardAvoidingView style={styles.root} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
         <View style={styles.conversationHeader}>
-          <View style={styles.assistantIcon}><Ionicons name="chatbubbles-outline" size={28} color={Colors.primaryLight} /></View>
+          <View style={styles.assistantIcon}><Ionicons name="chatbubbles-outline" size={28} color={Colors.primary} /></View>
           <View style={styles.flex}>
             <Text style={styles.title}>New conversation</Text>
             <Text style={styles.secondary}>AI service unavailable</Text>
@@ -37,7 +37,7 @@ function AssistantWorkspace() {
         {QUESTIONS.map((item) => (
           <Pressable key={item.title} accessibilityRole="button" accessibilityLabel={`Draft: ${item.title}`}
             onPress={() => setDraft(item.question)} style={styles.question}>
-            <Ionicons name={item.icon} size={22} color={Colors.primaryLight} />
+            <Ionicons name={item.icon} size={22} color={Colors.primary} />
             <View style={styles.flex}>
               <Text style={styles.questionTitle}>{item.title}</Text>
               <Text style={styles.secondary}>{item.question}</Text>
@@ -72,10 +72,10 @@ export default function AIAssistantScreen() {
 const styles = StyleSheet.create({
   root: { flex: 1 },
   flex: { flex: 1 },
-  content: { flexGrow: 1, width: '100%', maxWidth: 760, alignSelf: 'center', padding: 16 },
+  content: { flexGrow: 1, width: '100%', maxWidth: 760, alignSelf: 'center', padding: 20 },
   conversationHeader: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   assistantIcon: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center',
-    backgroundColor: Colors.primaryMuted, borderRadius: 8 },
+    backgroundColor: Colors.primaryMuted, borderRadius: 14 },
   title: { color: Colors.text.primary, fontSize: Typography.base, fontWeight: '600', marginBottom: 4 },
   secondary: { color: Colors.text.secondary, fontSize: Typography.sm, lineHeight: 19 },
   conversationState: { flexGrow: 1, minHeight: 170, alignItems: 'center', justifyContent: 'center', gap: 10,
@@ -83,13 +83,13 @@ const styles = StyleSheet.create({
   emptyTitle: { color: Colors.text.primary, fontSize: Typography.base, fontWeight: '600' },
   sectionTitle: { fontSize: Typography.sm, fontWeight: '600', color: Colors.text.secondary, marginBottom: 12 },
   question: { flexDirection: 'row', gap: 12, alignItems: 'center', borderBottomWidth: 1,
-    borderBottomColor: Colors.border.default, paddingVertical: 14 },
-  questionTitle: { color: Colors.text.primary, fontSize: Typography.sm, fontWeight: '600', marginBottom: 4 },
+    borderBottomColor: Colors.bg.elevated, paddingVertical: 14 },
+  questionTitle: { color: Colors.text.primary, fontSize: Typography.base, fontWeight: '600', marginBottom: 4 },
   composerBand: { paddingTop: 12, paddingHorizontal: 16, borderTopWidth: 1, borderTopColor: Colors.border.default },
   composerWidth: { width: '100%', maxWidth: 728, alignSelf: 'center', gap: 8 },
   draftHeading: { flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 },
   composer: { flexDirection: 'row', alignItems: 'flex-end', borderWidth: 1, borderColor: Colors.border.default,
-    borderRadius: 8, padding: 6, backgroundColor: Colors.bg.input },
+    borderRadius: 16, padding: 6, backgroundColor: Colors.bg.input },
   input: { flex: 1, minWidth: 0, minHeight: 66, maxHeight: 128, padding: 8,
     fontSize: Typography.base, lineHeight: 22, color: Colors.text.primary },
   notSent: { color: Colors.text.secondary, fontSize: Typography.xs, lineHeight: 16 },

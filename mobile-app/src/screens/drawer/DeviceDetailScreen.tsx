@@ -9,7 +9,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useNavigation, useRoute } from '@react-navigation/native';
 
 import DrawerScreenBase from './DrawerScreenBase';
-import { Colors, Radius, Spacing, Typography } from '../../constants/config';
+import { Colors, Spacing, Typography } from '../../constants/config';
 import { refreshDeviceViews, useDevice } from '../../hooks/useDevices';
 import { useFarmStore } from '../../store/farmStore';
 import { collarStatus, formatBattery, formatDateTime, timeAgo } from '../../utils/helpers';
@@ -101,15 +101,16 @@ export default function DeviceDetailScreen() {
 }
 
 const styles = StyleSheet.create({
-  content: { padding: Spacing.base, gap: Spacing.md },
-  card: { backgroundColor: Colors.bg.card, borderRadius: Radius.lg, borderWidth: 1, borderColor: Colors.border.default, paddingHorizontal: Spacing.md },
-  healthBox: { backgroundColor: Colors.bg.card, borderRadius: Radius.lg, borderWidth: 1, borderColor: Colors.severity.warning, padding: Spacing.md, gap: Spacing.xs },
+  content: { paddingHorizontal: Spacing.lg, paddingVertical: Spacing.base, gap: Spacing.md },
+  card: { backgroundColor: Colors.bg.card, borderRadius: 18, borderWidth: 1, borderColor: Colors.border.default, paddingHorizontal: Spacing.base, paddingVertical: Spacing.xs },
+  healthBox: { backgroundColor: Colors.severity.warning + '14', borderRadius: 18, borderWidth: 1, borderColor: Colors.severity.warning + '40', padding: Spacing.base, gap: Spacing.sm },
   healthRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.xs },
   healthText: { fontSize: Typography.sm, fontWeight: '600' },
-  hint: { fontSize: Typography.xs, color: Colors.text.muted, marginTop: Spacing.xs },
+  hint: { fontSize: Typography.sm, color: Colors.text.secondary, marginTop: Spacing.xs },
   button: {
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Spacing.xs,
-    paddingVertical: Spacing.md, borderRadius: Radius.md, borderWidth: 1, borderColor: Colors.primary,
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Spacing.sm,
+    minHeight: 48, borderRadius: 14, borderWidth: 1, borderColor: Colors.border.default,
+    backgroundColor: Colors.bg.card,
   },
-  buttonText: { color: Colors.primary, fontWeight: '700', fontSize: Typography.sm },
+  buttonText: { color: Colors.text.primary, fontWeight: '600', fontSize: Typography.base },
 });

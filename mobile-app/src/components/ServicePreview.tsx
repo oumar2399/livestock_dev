@@ -55,7 +55,7 @@ export function PreviewIconButton({ icon, label, onPress, disabled = false, sele
         onLongPress={() => setTooltip(true)} onPressOut={() => setTooltip(false)}
         style={[styles.iconButton, selected && styles.selectedButton]}>
         <Ionicons name={icon} size={22}
-          color={disabled ? Colors.text.muted : selected ? Colors.primaryLight : Colors.text.primary} />
+          color={disabled ? Colors.text.muted : selected ? Colors.primary : Colors.text.primary} />
       </Pressable>
       {tooltip && <View pointerEvents="none" style={styles.tooltip}><Text style={styles.tooltipText}>{label}</Text></View>}
     </View>
@@ -91,14 +91,15 @@ const styles = StyleSheet.create({
   tabs: { flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: Colors.border.default },
   tab: { flex: 1, minHeight: 48, paddingHorizontal: 8, paddingVertical: 12,
     alignItems: 'center', justifyContent: 'center', borderBottomWidth: 2, borderBottomColor: 'transparent' },
-  activeTab: { borderBottomColor: Colors.primaryLight },
+  activeTab: { borderBottomColor: Colors.primary },
   tabText: { fontSize: Typography.sm, fontWeight: '600', color: Colors.text.secondary, textAlign: 'center' },
-  activeText: { color: Colors.primaryLight },
+  activeText: { color: Colors.primary },
   iconContainer: { position: 'relative', zIndex: 1 },
-  iconButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 8 },
+  iconButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 12 },
   selectedButton: { backgroundColor: Colors.primaryMuted },
-  tooltip: { position: 'absolute', top: 46, right: 0, width: 152, borderRadius: 6,
-    backgroundColor: Colors.bg.elevated, padding: 8, zIndex: 10 },
+  tooltip: { position: 'absolute', top: 46, right: 0, width: 152, borderRadius: 10,
+    backgroundColor: Colors.bg.card, padding: 10, zIndex: 10, borderWidth: 1, borderColor: Colors.border.default,
+    shadowColor: Colors.text.primary, shadowOpacity: 0.12, shadowRadius: 8, shadowOffset: { width: 0, height: 2 }, elevation: 4 },
   tooltipText: { color: Colors.text.primary, fontSize: Typography.xs, textAlign: 'center' },
   empty: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: 32, gap: 12 },
   emptyTitle: { color: Colors.text.primary, fontSize: Typography.base, fontWeight: '600', textAlign: 'center' },

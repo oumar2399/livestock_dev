@@ -58,7 +58,7 @@ export function HeaderAction({ action }: { action: ModalAction }) {
         pressed && styles.pressed,
       ]}
     >
-      {action.busy ? <ActivityIndicator size="small" color="#FFFFFF" />
+      {action.busy ? <ActivityIndicator size="small" color={Colors.onPrimary} />
         : <Text style={styles.actionText}>{action.label}</Text>}
     </Pressable>
   );
@@ -82,7 +82,7 @@ export function ModalButton({ label, onPress, kind = 'primary', disabled, busy }
       onPress={onPress}
       style={({ pressed }) => [styles.footerButton, footerKinds[kind], inactive && styles.inactive, pressed && styles.pressed]}
     >
-      {busy ? <ActivityIndicator size="small" color={kind === 'secondary' ? Colors.text.secondary : '#FFFFFF'} />
+      {busy ? <ActivityIndicator size="small" color={kind === 'secondary' ? Colors.text.secondary : Colors.onPrimary} />
         : <Text style={[styles.footerText, kind === 'secondary' && styles.footerTextSecondary]}>{label}</Text>}
     </Pressable>
   );
@@ -149,21 +149,28 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: Spacing.sm,
     paddingHorizontal: Spacing.sm,
-    paddingVertical: Spacing.sm,
+    paddingVertical: Spacing.md,
     borderBottomWidth: 1,
     borderBottomColor: Colors.border.default,
   },
-  close: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
+  close: {
+    width: 40,
+    height: 40,
+    borderRadius: Radius.full,
+    backgroundColor: Colors.bg.elevated,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   titleBlock: { flex: 1 },
   action: {
     minWidth: 64,
-    height: 36,
-    paddingHorizontal: Spacing.md,
+    height: 40,
+    paddingHorizontal: Spacing.base,
     borderRadius: Radius.md,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  actionText: { color: '#FFFFFF', fontSize: Typography.sm, fontWeight: '700' },
+  actionText: { color: Colors.onPrimary, fontSize: Typography.sm, fontWeight: '700' },
   inactive: { opacity: 0.5 },
   pressed: { opacity: 0.75 },
   body: { flexGrow: 0, flexShrink: 1 },
@@ -177,14 +184,14 @@ const styles = StyleSheet.create({
   },
   footerButton: {
     flex: 1,
-    minHeight: 44,
-    borderRadius: Radius.md,
+    minHeight: 48,
+    borderRadius: Radius.lg,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: Spacing.md,
   },
-  footerText: { color: '#FFFFFF', fontSize: Typography.sm, fontWeight: '700' },
-  footerTextSecondary: { color: Colors.text.secondary },
+  footerText: { color: Colors.onPrimary, fontSize: Typography.base, fontWeight: '600' },
+  footerTextSecondary: { color: Colors.text.primary },
 });
 
 const footerKinds = StyleSheet.create({

@@ -68,7 +68,7 @@ interface StatusBadgeProps {
 
 export function StatusBadge({ label, color, small }: StatusBadgeProps) {
   return (
-    <View style={[styles.badge, { borderColor: color, backgroundColor: color + '22' }]}>
+    <View style={[styles.badge, { backgroundColor: color + '1A' }]}>
       <View style={[styles.badgeDot, { backgroundColor: color }]} />
       <Text style={[styles.badgeText, { color, fontSize: small ? 10 : 12 }]}>{label}</Text>
     </View>
@@ -130,7 +130,7 @@ export function EmptyState({ icon, title, message, action }: EmptyStateProps) {
   return (
     <View style={styles.empty}>
       <View style={styles.emptyIconBg}>
-        <Ionicons name={icon as any} size={36} color={Colors.text.muted} />
+        <Ionicons name={icon as any} size={36} color={Colors.primary} />
       </View>
       <Text style={styles.emptyTitle}>{title}</Text>
       <Text style={styles.emptyMsg}>{message}</Text>
@@ -195,7 +195,7 @@ interface InfoRowProps {
 export function InfoRow({ label, value, icon, last }: InfoRowProps) {
   return (
     <View style={[styles.infoRow, last && styles.infoRowLast]}>
-      {icon && <Ionicons name={icon as any} size={16} color={Colors.text.muted} style={styles.infoIcon} />}
+      {icon && <Ionicons name={icon as any} size={18} color={Colors.primary} style={styles.infoIcon} />}
       <Text style={styles.infoLabel}>{label}</Text>
       <Text style={styles.infoValue}>{value}</Text>
     </View>
@@ -216,12 +216,20 @@ const styles = StyleSheet.create({
   },
   headerLeft: { flexDirection: 'row', alignItems: 'center', flex: 1 },
   headerRight: {},
-  backBtn: { marginRight: Spacing.sm },
+  backBtn: {
+    width: 44,
+    height: 44,
+    marginLeft: -Spacing.sm,
+    marginRight: Spacing.xs,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: Radius.md,
+  },
   headerTitle: {
-    fontSize: Typography.xl,
+    fontSize: 22,
     fontWeight: '700',
     color: Colors.text.primary,
-    letterSpacing: -0.5,
+    letterSpacing: -0.3,
   },
   headerSubtitle: {
     fontSize: Typography.sm,
@@ -240,11 +248,11 @@ const styles = StyleSheet.create({
   badge: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
+    alignSelf: 'flex-start',
+    paddingHorizontal: 10,
+    paddingVertical: 4,
     borderRadius: Radius.full,
-    borderWidth: 1,
-    gap: 4,
+    gap: 5,
   },
   badgeDot: { width: 6, height: 6, borderRadius: 3 },
   badgeText: { fontWeight: '600' },
@@ -252,7 +260,7 @@ const styles = StyleSheet.create({
   // StatCard
   statCard: {
     backgroundColor: Colors.bg.card,
-    borderRadius: Radius.lg,
+    borderRadius: Radius.xl,
     padding: Spacing.base,
     alignItems: 'flex-start',
     flex: 1,
@@ -260,8 +268,8 @@ const styles = StyleSheet.create({
     borderColor: Colors.border.default,
   },
   statIconBg: {
-    width: 40,
-    height: 40,
+    width: 36,
+    height: 36,
     borderRadius: Radius.md,
     alignItems: 'center',
     justifyContent: 'center',
@@ -308,7 +316,7 @@ const styles = StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 40,
-    backgroundColor: Colors.bg.elevated,
+    backgroundColor: Colors.primaryMuted,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: Spacing.base,
@@ -327,14 +335,13 @@ const styles = StyleSheet.create({
   },
   emptyBtn: {
     marginTop: Spacing.base,
-    paddingHorizontal: Spacing.lg,
-    paddingVertical: Spacing.sm,
-    backgroundColor: Colors.primaryMuted,
-    borderRadius: Radius.full,
-    borderWidth: 1,
-    borderColor: Colors.primary,
+    minHeight: 48,
+    justifyContent: 'center',
+    paddingHorizontal: Spacing.xl,
+    backgroundColor: Colors.primary,
+    borderRadius: Radius.lg,
   },
-  emptyBtnText: { color: Colors.primary, fontWeight: '600' },
+  emptyBtnText: { color: Colors.onPrimary, fontWeight: '600', fontSize: Typography.base },
 
   // Loading
   loading: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: Spacing.md },
@@ -355,10 +362,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: Spacing.xs,
     marginTop: Spacing.base,
-    paddingHorizontal: Spacing.base,
-    paddingVertical: Spacing.sm,
+    minHeight: 44,
+    paddingHorizontal: Spacing.lg,
     backgroundColor: Colors.primaryMuted,
-    borderRadius: Radius.full,
+    borderRadius: Radius.lg,
   },
   retryText: { color: Colors.primary, fontWeight: '600' },
 
@@ -369,12 +376,13 @@ const styles = StyleSheet.create({
   infoRow: {
     flexDirection: 'row',
     alignItems: 'center',
+    minHeight: 44,
     paddingVertical: Spacing.sm,
     borderBottomWidth: 1,
     borderBottomColor: Colors.border.default,
   },
   infoRowLast: { borderBottomWidth: 0 },
-  infoIcon: { marginRight: Spacing.sm },
+  infoIcon: { marginRight: Spacing.md },
   infoLabel: { flex: 1, fontSize: Typography.sm, color: Colors.text.secondary },
   infoValue: { fontSize: Typography.sm, fontWeight: '600', color: Colors.text.primary },
 });

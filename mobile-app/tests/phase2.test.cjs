@@ -20,6 +20,7 @@ afterEach(async () => {
 const api = loadTypeScript(path.join(SRC, 'api/client.ts'));
 const policy = loadTypeScript(path.join(SRC, 'api/queryPolicy.ts'), { './client': api });
 const helpers = loadTypeScript(path.join(SRC, 'utils/helpers.ts'));
+const { Colors } = loadTypeScript(path.join(SRC, 'constants/config.ts'));
 
 function nativeMock() {
   const native = Object.fromEntries(
@@ -182,9 +183,9 @@ test('the farm device list wins over telemetry for the collar status', () => {
 
 test('map markers follow the collar status', () => {
   assert.deepEqual(helpers.collarMarkerStyle('maintenance', '#2ECC71'),
-    { color: '#7F8C8D', dashed: false, badge: 'maintenance', opacity: 1 });
+    { color: Colors.status.offline, dashed: false, badge: 'maintenance', opacity: 1 });
   assert.deepEqual(helpers.collarMarkerStyle('lost', '#2ECC71'),
-    { color: '#E74C3C', dashed: true, badge: 'lost', opacity: 1 });
+    { color: Colors.severity.critical, dashed: true, badge: 'lost', opacity: 1 });
   assert.equal(helpers.collarMarkerStyle('retired', '#2ECC71').opacity, 0.5);
   assert.equal(helpers.collarMarkerStyle('active', '#2ECC71').color, '#2ECC71');
   assert.equal(helpers.collarMarkerLabel('SIM-001', 'lost'), 'Collar SIM-001 — lost');

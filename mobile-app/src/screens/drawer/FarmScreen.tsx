@@ -91,7 +91,7 @@ export default function FarmScreen() {
           )}
           {canCreateFarm && (
             <TouchableOpacity onPress={() => setShowCreateModal(true)} style={styles.addBtn}>
-              <Ionicons name="add" size={20} color="#fff" />
+              <Ionicons name="add" size={20} color={Colors.onPrimary} />
             </TouchableOpacity>
           )}
         </View>
@@ -118,7 +118,7 @@ export default function FarmScreen() {
               onPress={() => setShowCreateModal(true)}
               activeOpacity={0.8}
             >
-              <Ionicons name="add-circle-outline" size={20} color="#fff" />
+              <Ionicons name="add-circle-outline" size={20} color={Colors.onPrimary} />
               <Text style={styles.createFarmBtnText}>Create a farm</Text>
             </TouchableOpacity>
           )}
@@ -167,7 +167,7 @@ export default function FarmScreen() {
                   </View>
                 ))}
                 <TouchableOpacity style={styles.saveBtn} onPress={handleSave} disabled={saving}>
-                  {saving ? <ActivityIndicator color="#fff" /> : <Text style={styles.saveBtnText}>Save</Text>}
+                  {saving ? <ActivityIndicator color={Colors.onPrimary} /> : <Text style={styles.saveBtnText}>Save</Text>}
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={styles.cancelBtn}
@@ -228,7 +228,7 @@ export default function FarmScreen() {
 
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  content: { padding: Spacing.base },
+  content: { paddingHorizontal: Spacing.lg, paddingVertical: Spacing.base },
   emptyContainer: {
     flex: 1,
     alignItems: 'center',
@@ -252,7 +252,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   emptySub: {
-    fontSize: Typography.sm,
+    fontSize: Typography.base,
     color: Colors.text.secondary,
     textAlign: 'center',
     lineHeight: 20,
@@ -263,47 +263,47 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: Spacing.xs,
     backgroundColor: Colors.primary,
-    paddingHorizontal: Spacing.lg,
-    paddingVertical: Spacing.md,
-    borderRadius: Radius.md,
+    paddingHorizontal: Spacing.xl,
+    minHeight: 48,
+    borderRadius: 14,
   },
   createFarmBtnText: {
-    color: '#fff',
+    color: Colors.onPrimary,
     fontSize: Typography.base,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   onboardingBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.sm,
-    backgroundColor: Colors.primary + '14',
+    gap: Spacing.md,
+    backgroundColor: Colors.primaryMuted,
     borderColor: Colors.primary + '30',
     borderWidth: 1,
-    borderRadius: Radius.lg,
-    padding: Spacing.md,
+    borderRadius: 18,
+    padding: Spacing.base,
     marginBottom: Spacing.base,
   },
   bannerIconCircle: {
-    width: 40,
-    height: 40,
-    borderRadius: Radius.full,
-    backgroundColor: Colors.primary + '25',
+    width: 44,
+    height: 44,
+    borderRadius: 14,
+    backgroundColor: Colors.bg.card,
     alignItems: 'center',
     justifyContent: 'center',
   },
   bannerTitle: {
-    fontSize: Typography.sm,
-    fontWeight: '700',
+    fontSize: Typography.base,
+    fontWeight: '600',
     color: Colors.text.primary,
   },
   bannerSubtitle: {
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
     color: Colors.text.secondary,
     marginTop: 2,
   },
   card: {
     backgroundColor: Colors.bg.card,
-    borderRadius: Radius.lg,
+    borderRadius: 18,
     padding: Spacing.base,
     borderWidth: 1,
     borderColor: Colors.border.default,
@@ -312,7 +312,7 @@ const styles = StyleSheet.create({
     width: 64,
     height: 64,
     borderRadius: 32,
-    backgroundColor: Colors.primary + '20',
+    backgroundColor: Colors.primaryMuted,
     alignItems: 'center',
     justifyContent: 'center',
     alignSelf: 'center',
@@ -321,49 +321,57 @@ const styles = StyleSheet.create({
   infoRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.sm,
+    gap: Spacing.md,
+    minHeight: 48,
     paddingVertical: Spacing.sm,
     borderBottomWidth: 1,
-    borderBottomColor: Colors.border.default,
+    borderBottomColor: Colors.bg.elevated,
   },
-  infoLabel: { flex: 1, fontSize: Typography.sm, color: Colors.text.muted },
-  infoValue: { fontSize: Typography.sm, fontWeight: '600', color: Colors.text.primary },
+  infoLabel: { flex: 1, fontSize: Typography.base, color: Colors.text.secondary },
+  infoValue: { fontSize: Typography.base, fontWeight: '600', color: Colors.text.primary },
   editBtn: {
-    width: 36,
-    height: 36,
-    borderRadius: Radius.full,
-    backgroundColor: Colors.primary + '20',
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    backgroundColor: Colors.bg.card,
+    borderWidth: 1,
+    borderColor: Colors.border.default,
     alignItems: 'center',
     justifyContent: 'center',
   },
   addBtn: {
-    width: 36,
-    height: 36,
-    borderRadius: Radius.full,
+    width: 40,
+    height: 40,
+    borderRadius: 12,
     backgroundColor: Colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
   field: { marginBottom: Spacing.md },
-  fieldLabel: { fontSize: Typography.sm, color: Colors.text.secondary, marginBottom: 4 },
+  fieldLabel: { fontSize: Typography.sm, fontWeight: '600', color: Colors.text.secondary, marginBottom: 6 },
   input: {
+    minHeight: 48,
     backgroundColor: Colors.bg.input,
-    borderRadius: Radius.md,
+    borderRadius: 12,
     borderWidth: 1,
     borderColor: Colors.border.default,
-    paddingHorizontal: Spacing.md,
+    paddingHorizontal: 14,
     paddingVertical: Spacing.sm,
     color: Colors.text.primary,
     fontSize: Typography.base,
   },
   saveBtn: {
     backgroundColor: Colors.primary,
-    borderRadius: Radius.md,
-    padding: Spacing.md,
+    borderRadius: 14,
+    minHeight: 48,
+    justifyContent: 'center',
     alignItems: 'center',
     marginTop: Spacing.lg,
   },
-  saveBtnText: { color: '#fff', fontSize: Typography.base, fontWeight: '600' },
-  cancelBtn: { alignItems: 'center', marginTop: Spacing.sm, padding: Spacing.sm },
-  cancelText: { color: Colors.text.muted, fontSize: Typography.sm },
+  saveBtnText: { color: Colors.onPrimary, fontSize: Typography.base, fontWeight: '600' },
+  cancelBtn: {
+    alignItems: 'center', justifyContent: 'center', minHeight: 48, marginTop: Spacing.sm,
+    borderRadius: 14, borderWidth: 1, borderColor: Colors.border.default, backgroundColor: Colors.bg.card,
+  },
+  cancelText: { color: Colors.text.primary, fontSize: Typography.base, fontWeight: '600' },
 });

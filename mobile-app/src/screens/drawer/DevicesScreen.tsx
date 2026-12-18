@@ -70,7 +70,7 @@ function DeviceCard({ device, onPress }: { device: FarmDevice; onPress: () => vo
             {device.assigned_animal ? `On ${device.assigned_animal.name}` : 'Not assigned'}
           </Text>
         </View>
-        <View style={[styles.statusBadge, { backgroundColor: statusColor + '20', borderColor: statusColor + '50' }]}>
+        <View style={[styles.statusBadge, { backgroundColor: statusColor + '1A', borderColor: statusColor + '1A' }]}>
           <Text style={[styles.statusText, { color: statusColor }]}>{DEVICE_STATUS_LABELS[device.status] ?? device.status}</Text>
         </View>
         <Ionicons name="chevron-forward" size={16} color={Colors.text.muted} />
@@ -119,8 +119,9 @@ export default function DevicesScreen() {
       title="M5Stack Devices"
       subtitle={`${devices.length} registered · ${activeCount} active`}
       rightAction={canManageDevices && currentFarm ? (
-        <TouchableOpacity onPress={() => setShowAdd(true)} hitSlop={8} accessibilityLabel="Add a device">
-          <Ionicons name="add-circle-outline" size={24} color={Colors.primary} />
+        <TouchableOpacity onPress={() => setShowAdd(true)} hitSlop={8} accessibilityLabel="Add a device"
+          style={styles.addBtn}>
+          <Ionicons name="add" size={24} color={Colors.onPrimary} />
         </TouchableOpacity>
       ) : undefined}
     >
@@ -139,7 +140,9 @@ export default function DevicesScreen() {
           )}
           ListEmptyComponent={
             <View style={styles.empty}>
-              <Ionicons name="hardware-chip-outline" size={48} color={Colors.text.muted} />
+              <View style={styles.emptyIcon}>
+                <Ionicons name="hardware-chip-outline" size={36} color={Colors.primary} />
+              </View>
               <Text style={styles.emptyTitle}>No devices registered</Text>
               <Text style={styles.emptyText}>
                 {canManageDevices ? 'Add a collar with the + button.' : 'Ask the farm owner or farmer to add collars.'}
@@ -159,12 +162,16 @@ export default function DevicesScreen() {
 
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  list:   { padding: Spacing.base, gap: Spacing.sm },
+  list:   { paddingHorizontal: Spacing.lg, paddingVertical: Spacing.base, gap: Spacing.md },
+  addBtn: {
+    width: 40, height: 40, borderRadius: 12,
+    backgroundColor: Colors.primary, alignItems: 'center', justifyContent: 'center',
+  },
 
   card: {
     backgroundColor: Colors.bg.card,
-    borderRadius: Radius.lg,
-    padding: Spacing.md,
+    borderRadius: 16,
+    padding: 14,
     borderWidth: 1,
     borderColor: Colors.border.default,
     gap: Spacing.sm,
@@ -175,15 +182,15 @@ const styles = StyleSheet.create({
     gap: Spacing.md,
   },
   deviceIcon: {
-    width: 46, height: 46, borderRadius: 23,
+    width: 44, height: 44, borderRadius: 12,
     alignItems: 'center', justifyContent: 'center',
   },
   cardInfo:    { flex: 1 },
-  deviceId:    { fontSize: Typography.base, fontWeight: '700', color: Colors.text.primary },
-  deviceModel: { fontSize: Typography.xs, color: Colors.text.muted, marginTop: 2 },
+  deviceId:    { fontSize: Typography.base + 1, fontWeight: '600', color: Colors.text.primary },
+  deviceModel: { fontSize: Typography.sm, color: Colors.text.secondary, marginTop: 2 },
 
   statusBadge: {
-    paddingHorizontal: Spacing.sm,
+    paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: Radius.full,
     borderWidth: 1,
@@ -193,14 +200,14 @@ const styles = StyleSheet.create({
   cardDetails: {
     flexDirection: 'row',
     gap: Spacing.base,
-    paddingTop: Spacing.xs,
+    paddingTop: Spacing.sm,
     borderTopWidth: 1,
-    borderTopColor: Colors.border.default,
+    borderTopColor: Colors.bg.elevated,
   },
   detailItem:  { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  detailText:  { fontSize: Typography.xs, color: Colors.text.muted },
+  detailText:  { fontSize: Typography.sm, color: Colors.text.secondary },
 
-  healthText: { fontSize: Typography.xs, fontWeight: '600' },
+  healthText: { fontSize: Typography.sm, fontWeight: '600' },
 
   notes: {
     fontSize: Typography.xs,
@@ -214,12 +221,16 @@ const styles = StyleSheet.create({
     padding: Spacing['2xl'],
     gap: Spacing.md,
   },
+  emptyIcon: {
+    width: 80, height: 80, borderRadius: 40,
+    backgroundColor: Colors.primaryMuted, alignItems: 'center', justifyContent: 'center',
+  },
   emptyTitle: {
-    fontSize: Typography.base, fontWeight: '700',
+    fontSize: Typography.lg, fontWeight: '700',
     color: Colors.text.primary,
   },
   emptyText: {
-    fontSize: Typography.sm, color: Colors.text.muted,
+    fontSize: Typography.base, color: Colors.text.secondary,
     textAlign: 'center', lineHeight: 20,
   },
 });

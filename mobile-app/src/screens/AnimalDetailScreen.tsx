@@ -73,8 +73,8 @@ const PERIOD_OPTIONS = [
 ];
 
 const BUDGET_COLORS = {
-  Active:  '#27AE60',   // green — matches config.ts
-  Resting: '#3498DB',   // blue  — matches config.ts
+  Active:  Colors.status.healthy,   // green — matches config.ts
+  Resting: Colors.severity.info,   // blue  — matches config.ts
 };
 
 const BUDGET_LABELS = {
@@ -369,7 +369,7 @@ export default function AnimalDetailScreen() {
             style={styles.editBtn}
             onPress={() => navigation.navigate('AnimalForm', { animalId: animal.id })}
           >
-            <Ionicons name="create-outline" size={20} color={Colors.primary} />
+            <Ionicons name="create-outline" size={20} color={Colors.text.primary} />
           </TouchableOpacity>
         ) : undefined}
       />
@@ -441,7 +441,7 @@ export default function AnimalDetailScreen() {
             {isTargetAnnotated ? (
               <View style={styles.feedbackConfirmedContainer}>
                 <View style={styles.feedbackConfirmed}>
-                  <Ionicons name="checkmark-circle" size={18} color="#27AE60" />
+                  <Ionicons name="checkmark-circle" size={18} color={Colors.status.healthy} />
                   <Text style={styles.feedbackConfirmedText}>
                     Feedback saved ({activeVerdict === 'correct' ? 'Confirmed 👍' : `Correction: ${correctionLabel(activeCorrection)}`})
                   </Text>
@@ -472,7 +472,7 @@ export default function AnimalDetailScreen() {
                     );
                   }}
                 >
-                  <Ionicons name="thumbs-up-outline" size={16} color="#27AE60" />
+                  <Ionicons name="thumbs-up-outline" size={16} color={Colors.status.healthy} />
                   <Text style={styles.feedbackBtnTextSuccess}>Confirm 👍</Text>
                 </TouchableOpacity>
 
@@ -481,7 +481,7 @@ export default function AnimalDetailScreen() {
                   disabled={submitFeedbackMutation.isPending}
                   onPress={() => setShowCorrectionModal(true)}
                 >
-                  <Ionicons name="thumbs-down-outline" size={16} color="#E74C3C" />
+                  <Ionicons name="thumbs-down-outline" size={16} color={Colors.severity.critical} />
                   <Text style={styles.feedbackBtnTextDanger}>Incorrect 👎</Text>
                 </TouchableOpacity>
               </View>
@@ -505,9 +505,9 @@ export default function AnimalDetailScreen() {
                 }
                 color={
                   location?.freshness === 'recent'
-                    ? '#27AE60'
+                    ? Colors.status.healthy
                     : location?.freshness === 'stale'
-                    ? '#F39C12'
+                    ? Colors.status.warning
                     : freshness.gpsColor
                 }
               />
@@ -516,7 +516,7 @@ export default function AnimalDetailScreen() {
 
           {location && (!location.position_is_animal || location.device_status === 'lost') && (
             <View style={styles.lostCollarBanner}>
-              <Ionicons name="warning-outline" size={16} color="#E67E22" />
+              <Ionicons name="warning-outline" size={16} color={Colors.status.warning} />
               <Text style={styles.lostCollarText}>
                 {location.device_status === 'lost'
                   ? 'Collar reported lost — position of the equipment only, not the animal.'
@@ -561,7 +561,7 @@ export default function AnimalDetailScreen() {
               onPress={() => navigation.navigate('Map', { focusAnimalId: animal.id, showTrack: true })}
               activeOpacity={0.7}
             >
-              <Ionicons name="navigate-outline" size={16} color="#fff" />
+              <Ionicons name="navigate-outline" size={16} color={Colors.onPrimary} />
               <Text style={styles.locateMapBtnText}>Locate & show the track on the map</Text>
             </TouchableOpacity>
           )}
@@ -733,24 +733,25 @@ export default function AnimalDetailScreen() {
 const styles = StyleSheet.create({
   transferBtn: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Spacing.xs,
-    paddingVertical: Spacing.md, borderRadius: Radius.md, borderWidth: 1, borderColor: Colors.primary,
-    marginHorizontal: Spacing.base, marginBottom: Spacing.md,
+    minHeight: 48, borderRadius: 14, borderWidth: 1, borderColor: Colors.border.default,
+    backgroundColor: Colors.bg.card,
+    marginHorizontal: Spacing.lg, marginBottom: Spacing.md,
   },
-  transferBtnText: { color: Colors.primary, fontWeight: '700', fontSize: Typography.sm },
+  transferBtnText: { color: Colors.text.primary, fontWeight: '600', fontSize: Typography.base },
   screen:  { flex: 1, backgroundColor: Colors.bg.primary },
-  content: { padding: Spacing.base, paddingBottom: Spacing['3xl'], gap: Spacing.md },
+  content: { paddingHorizontal: Spacing.lg, paddingTop: Spacing.xs, paddingBottom: Spacing['3xl'], gap: Spacing.base },
 
   // Hero
   heroCard: {
     flexDirection: 'row', alignItems: 'center',
-    backgroundColor: Colors.bg.card, borderRadius: Radius.xl,
-    padding: Spacing.base, gap: Spacing.md,
+    backgroundColor: Colors.bg.card, borderRadius: 18,
+    padding: Spacing.base, gap: 14,
     borderWidth: 1, borderColor: Colors.border.default,
   },
-  heroAvatar:     { width: 64, height: 64, borderRadius: Radius.full, alignItems: 'center', justifyContent: 'center' },
-  heroAvatarText: { fontWeight: '800', fontSize: Typography['2xl'] },
+  heroAvatar:     { width: 60, height: 60, borderRadius: Radius.full, alignItems: 'center', justifyContent: 'center' },
+  heroAvatarText: { fontWeight: '700', fontSize: 22 },
   heroInfo:       { flex: 1 },
-  heroName:       { fontSize: Typography.xl, fontWeight: '700', color: Colors.text.primary, marginBottom: Spacing.xs },
+  heroName:       { fontSize: Typography.xl, lineHeight: 30, fontWeight: '700', color: Colors.text.primary, marginBottom: Spacing.xs },
   heroBadges:     { flexDirection: 'row', gap: Spacing.xs, flexWrap: 'wrap' },
   heroBattery:    { alignItems: 'center', gap: 2 },
   heroBatteryText: { fontSize: Typography.xs, fontWeight: '700' },
@@ -758,11 +759,11 @@ const styles = StyleSheet.create({
 
   // Card
   card: {
-    backgroundColor: Colors.bg.card, borderRadius: Radius.xl,
+    backgroundColor: Colors.bg.card, borderRadius: 18,
     padding: Spacing.base, borderWidth: 1, borderColor: Colors.border.default,
   },
   cardHeader: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, marginBottom: Spacing.md },
-  cardTitle:  { fontSize: Typography.md, fontWeight: '700', color: Colors.text.primary, flex: 1 },
+  cardTitle:  { fontSize: Typography.base + 1, fontWeight: '600', color: Colors.text.primary, flex: 1 },
 
   // GPS
   coordText: { fontSize: Typography.base, color: Colors.text.secondary, fontFamily: 'monospace', marginBottom: 4 },
@@ -775,11 +776,11 @@ const styles = StyleSheet.create({
   chartLoadingText: { color: Colors.text.muted, fontSize: Typography.sm },
 
   // Period selector
-  periodSelector:  { flexDirection: 'row', backgroundColor: Colors.bg.elevated, borderRadius: Radius.sm, padding: 2 },
-  periodBtn:       { paddingHorizontal: 8, paddingVertical: 3, borderRadius: Radius.sm - 2 },
+  periodSelector:  { flexDirection: 'row', backgroundColor: Colors.bg.elevated, borderRadius: Radius.full, padding: 3 },
+  periodBtn:       { paddingHorizontal: 10, minHeight: 28, justifyContent: 'center', borderRadius: Radius.full },
   periodBtnActive: { backgroundColor: Colors.primary },
   periodText:      { fontSize: Typography.xs, color: Colors.text.secondary, fontWeight: '600' },
-  periodTextActive: { color: '#fff' },
+  periodTextActive: { color: Colors.onPrimary },
 
   // Budget Temps
   budgetLegend:    { gap: Spacing.sm, marginTop: Spacing.sm },
@@ -793,14 +794,13 @@ const styles = StyleSheet.create({
 
   // Edit / Delete
   editBtn: {
-    width: 36, height: 36, borderRadius: Radius.full,
-    backgroundColor: Colors.primary + '20', alignItems: 'center', justifyContent: 'center',
-    borderWidth: 1, borderColor: Colors.primary + '50',
+    width: 44, height: 44, borderRadius: 12,
+    alignItems: 'center', justifyContent: 'center',
   },
   deleteBtn: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
-    gap: Spacing.sm, marginTop: Spacing.md, padding: Spacing.md,
-    borderRadius: Radius.md, borderWidth: 1,
+    gap: Spacing.sm, marginTop: Spacing.md, minHeight: 48,
+    borderRadius: 14, borderWidth: 1,
     borderColor: Colors.severity.critical + '50',
     backgroundColor: Colors.severity.critical + '10',
   },
@@ -808,31 +808,30 @@ const styles = StyleSheet.create({
 
   // Feedback Card
   feedbackCard: {
-    backgroundColor: Colors.bg.card, borderRadius: Radius.xl,
-    padding: Spacing.base, borderWidth: 1, borderColor: Colors.primary + '30',
-    gap: Spacing.sm,
+    backgroundColor: Colors.primaryMuted, borderRadius: 18,
+    padding: Spacing.base, gap: Spacing.sm,
   },
-  feedbackHeader: { flexDirection: 'row', alignItems: 'center', gap: Spacing.xs },
-  feedbackTitle: { fontSize: Typography.sm, fontWeight: '700', color: Colors.primary },
-  feedbackSub: { fontSize: Typography.xs, color: Colors.text.secondary },
+  feedbackHeader: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
+  feedbackTitle: { fontSize: Typography.base + 1, fontWeight: '600', color: Colors.text.primary },
+  feedbackSub: { fontSize: Typography.sm + 1, lineHeight: 20, color: Colors.text.secondary },
   feedbackActions: { flexDirection: 'row', gap: Spacing.sm, marginTop: Spacing.xs },
   feedbackBtn: {
     flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
-    gap: 6, paddingVertical: Spacing.sm, borderRadius: Radius.md, borderWidth: 1,
+    gap: 6, minHeight: 44, borderRadius: 12, borderWidth: 1,
   },
-  feedbackBtnSuccess: { backgroundColor: '#27AE6015', borderColor: '#27AE6050' },
-  feedbackBtnDanger: { backgroundColor: '#E74C3C15', borderColor: '#E74C3C50' },
-  feedbackBtnTextSuccess: { color: '#27AE60', fontSize: Typography.xs, fontWeight: '700' },
-  feedbackBtnTextDanger: { color: '#E74C3C', fontSize: Typography.xs, fontWeight: '700' },
+  feedbackBtnSuccess: { backgroundColor: Colors.bg.card, borderColor: Colors.bg.card },
+  feedbackBtnDanger: { backgroundColor: Colors.bg.card, borderColor: Colors.bg.card },
+  feedbackBtnTextSuccess: { color: Colors.primaryDark, fontSize: Typography.sm + 1, fontWeight: '600' },
+  feedbackBtnTextDanger: { color: Colors.severity.critical, fontSize: Typography.sm + 1, fontWeight: '600' },
   feedbackConfirmed: { flexDirection: 'row', alignItems: 'center', gap: Spacing.xs, marginTop: Spacing.xs },
-  feedbackConfirmedText: { fontSize: Typography.xs, color: '#27AE60', fontWeight: '600' },
+  feedbackConfirmedText: { fontSize: Typography.xs, color: Colors.status.healthy, fontWeight: '600' },
   feedbackConfirmedContainer: { gap: 4, marginTop: Spacing.xs },
   feedbackWaitText: { fontSize: Typography.xs, color: Colors.text.muted, fontStyle: 'italic' },
 
   // Correction options
-  optionRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, paddingVertical: Spacing.sm },
-  optionRowSelected: { backgroundColor: Colors.primary + '10', borderRadius: Radius.md, paddingHorizontal: Spacing.xs },
-  optionText: { fontSize: Typography.sm, color: Colors.text.secondary },
+  optionRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, minHeight: 44, paddingVertical: Spacing.sm },
+  optionRowSelected: { backgroundColor: Colors.primaryMuted, borderRadius: Radius.md, paddingHorizontal: Spacing.sm },
+  optionText: { fontSize: Typography.base, color: Colors.text.primary },
   optionTextSelected: { color: Colors.primary, fontWeight: '700' },
 
   // GPS card enhancements (Lot B)
@@ -840,17 +839,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.xs,
-    backgroundColor: '#E67E2218',
+    backgroundColor: Colors.status.warning + '18',
     padding: Spacing.sm,
     borderRadius: Radius.md,
     marginBottom: Spacing.sm,
     borderWidth: 1,
-    borderColor: '#E67E2240',
+    borderColor: Colors.status.warning + '40',
   },
   lostCollarText: {
     flex: 1,
     fontSize: Typography.xs,
-    color: '#E67E22',
+    color: Colors.status.warning,
     fontWeight: '600',
   },
   gpsTimestamps: {
@@ -877,15 +876,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: Colors.primary,
-    paddingVertical: Spacing.sm,
+    minHeight: 48,
     paddingHorizontal: Spacing.base,
-    borderRadius: Radius.md,
-    gap: Spacing.xs,
+    borderRadius: 14,
+    gap: Spacing.sm,
     marginTop: Spacing.xs,
   },
   locateMapBtnText: {
-    color: '#fff',
-    fontSize: Typography.sm,
-    fontWeight: '700',
+    color: Colors.onPrimary,
+    fontSize: Typography.base,
+    fontWeight: '600',
   },
 });

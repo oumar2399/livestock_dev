@@ -124,7 +124,7 @@ export default function LoginScreen() {
           activeOpacity={0.85}
         >
           {isLoading ? (
-            <ActivityIndicator size="small" color="#fff" />
+            <ActivityIndicator size="small" color={Colors.onPrimary} />
           ) : (
             <Text style={styles.loginBtnText}>Sign in</Text>
           )}
@@ -157,7 +157,7 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     flexGrow: 1,
-    paddingHorizontal: Spacing.base,
+    paddingHorizontal: Spacing.xl,
     justifyContent: 'center',
   },
 
@@ -170,32 +170,30 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: Spacing.base,
-    borderWidth: 2,
-    borderColor: Colors.primary + '50',
   },
   logoEmoji: { fontSize: 44 },
   appName: {
     fontSize: Typography['2xl'],
-    fontWeight: '800',
+    fontWeight: '700',
     color: Colors.text.primary,
-    letterSpacing: -0.5,
+    letterSpacing: -0.3,
     marginBottom: 4,
   },
-  appTagline: { fontSize: Typography.sm, color: Colors.text.secondary },
+  appTagline: { fontSize: Typography.base, color: Colors.text.secondary },
 
   form: { gap: Spacing.md },
 
   noteBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.status.warning + '15',
-    borderRadius: Radius.md,
-    padding: Spacing.sm,
-    gap: Spacing.xs,
+    backgroundColor: Colors.status.warning + '14',
+    borderRadius: 14,
+    padding: Spacing.md,
+    gap: Spacing.sm,
     borderWidth: 1,
     borderColor: Colors.status.warning + '30',
   },
-  noteText: { flex: 1, fontSize: Typography.xs, color: Colors.status.warning },
+  noteText: { flex: 1, fontSize: Typography.sm, color: Colors.status.warning },
 
   field: { gap: Spacing.xs },
   fieldLabel: { fontSize: Typography.sm, fontWeight: '600', color: Colors.text.secondary, marginLeft: 2 },
@@ -203,8 +201,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: Colors.bg.input,
-    borderRadius: Radius.lg,
-    paddingHorizontal: Spacing.md,
+    borderRadius: 14,
+    paddingHorizontal: 14,
     height: 52,
     borderWidth: 1,
     borderColor: Colors.border.default,
@@ -216,10 +214,10 @@ const styles = StyleSheet.create({
   errorBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.severity.critical + '15',
-    borderRadius: Radius.md,
-    padding: Spacing.sm,
-    gap: Spacing.xs,
+    backgroundColor: Colors.severity.critical + '0F',
+    borderRadius: 14,
+    padding: Spacing.md,
+    gap: Spacing.sm,
     borderWidth: 1,
     borderColor: Colors.severity.critical + '30',
   },
@@ -227,23 +225,23 @@ const styles = StyleSheet.create({
 
   loginBtn: {
     backgroundColor: Colors.primary,
-    borderRadius: Radius.lg,
+    borderRadius: 14,
     height: 52,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: Spacing.sm,
   },
   loginBtnDisabled: { opacity: 0.6 },
-  loginBtnText: { color: '#fff', fontSize: Typography.md, fontWeight: '700' },
+  loginBtnText: { color: Colors.onPrimary, fontSize: Typography.base + 1, fontWeight: '600' },
 
   bypassBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 5,
-    paddingVertical: Spacing.sm,
+    minHeight: 44,
   },
-  bypassText: { fontSize: Typography.xs, color: Colors.text.muted },
+  bypassText: { fontSize: Typography.sm, color: Colors.text.secondary },
 
   footer: {
     textAlign: 'center',

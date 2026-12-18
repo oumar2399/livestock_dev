@@ -13,7 +13,7 @@ import * as Location from 'expo-location';
 import DrawerScreenBase from './DrawerScreenBase';
 import { HeaderAction } from '../../components/AppModal';
 import { FormScroll, useKeyboardInset } from '../../components/KeyboardAwareForm';
-import { Colors, Radius, Typography } from '../../constants/config';
+import { Colors, Radius, Spacing, Typography } from '../../constants/config';
 import { useCreateGeofence, useDeleteGeofence, useGeofences, useUpdateGeofence } from '../../hooks/useGeofences';
 import { useTelemetryLatest } from '../../hooks/useTelemetry';
 import { useAuthStore } from '../../store/authStore';
@@ -372,7 +372,7 @@ function GeofenceWorkspace({ farm, canManage }: { farm: FarmAccess; canManage: b
                 </TouchableOpacity>
                 <TouchableOpacity style={[styles.primaryButton, (saving || points.length < 3 || !name.trim()) && styles.disabled]}
                   onPress={handleSave} disabled={saving || points.length < 3 || !name.trim()} accessibilityRole="button">
-                  {saving ? <ActivityIndicator color="#fff" /> : <Ionicons name="save-outline" size={18} color="#fff" />}
+                  {saving ? <ActivityIndicator color={Colors.onPrimary} /> : <Ionicons name="save-outline" size={18} color={Colors.onPrimary} />}
                   <Text style={styles.primaryText}>Save</Text>
                 </TouchableOpacity>
               </View>
@@ -384,7 +384,7 @@ function GeofenceWorkspace({ farm, canManage }: { farm: FarmAccess; canManage: b
                   <TouchableOpacity key={tab} accessibilityRole="tab" accessibilityState={{ selected: panelTab === tab }}
                     style={[styles.panelTab, panelTab === tab && styles.panelTabActive]} onPress={() => setPanelTab(tab)}>
                     <Ionicons name={tab === 'zones' ? 'map-outline' : 'paw-outline'} size={17}
-                      color={panelTab === tab ? Colors.primaryLight : Colors.text.secondary} />
+                      color={panelTab === tab ? Colors.primary : Colors.text.secondary} />
                     <Text style={[styles.tabText, panelTab === tab && styles.tabTextActive]}>
                       {tab === 'zones' ? 'Zones (' + zones.length + ')' : 'Positions (' + animals.length + ')'}
                     </Text>
@@ -433,7 +433,7 @@ function GeofenceWorkspace({ farm, canManage }: { farm: FarmAccess; canManage: b
                           <Switch value={zone.active} disabled={saving} accessibilityLabel={'Activate ' + zone.name}
                             onValueChange={(active) => updateGeofence.mutate({ id: zone.id, payload: { active } }, {
                               onError: () => showDialog('Unable to update zone'),
-                            })} trackColor={{ true: Colors.primary, false: Colors.bg.elevated }} />
+                            })} trackColor={{ true: Colors.primary, false: Colors.text.disabled }} />
                           <TouchableOpacity style={styles.rowAction} onPress={() => startEdit(zone)} disabled={saving} accessibilityRole="button" accessibilityLabel={'Edit ' + zone.name}>
                             <Ionicons name="create-outline" size={19} color={Colors.text.secondary} />
                           </TouchableOpacity>
@@ -452,52 +452,61 @@ function GeofenceWorkspace({ farm, canManage }: { farm: FarmAccess; canManage: b
   );
 }
 
+// Soft lift for controls floating over the satellite map.
+const floating = {
+  shadowColor: Colors.text.primary,
+  shadowOpacity: 0.15,
+  shadowRadius: 4,
+  shadowOffset: { width: 0, height: 1 },
+  elevation: 3,
+} as const;
+
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   mapArea: { flex: 1, minHeight: 0, overflow: 'hidden' },
   panel: { backgroundColor: Colors.bg.primary, borderTopWidth: 1, borderColor: Colors.border.default },
   iconButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  mapStatus: { position: 'absolute', top: 12, left: 12, right: 120, padding: 10, borderRadius: Radius.sm, backgroundColor: Colors.bg.primary },
+  mapStatus: { position: 'absolute', top: 12, left: 12, right: 120, padding: 12, borderRadius: 14, backgroundColor: Colors.bg.card, ...floating },
   statusText: { color: Colors.text.primary, fontSize: Typography.sm, fontWeight: '700' },
   statusDetail: { color: Colors.text.secondary, fontSize: Typography.xs, marginTop: 3 },
   warningText: { color: Colors.severity.warning, fontSize: Typography.xs, marginTop: 3 },
   mapToolbar: { position: 'absolute', top: 12, right: 12, width: 96, flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   drawingToolbar: { position: 'absolute', bottom: 12, right: 12, flexDirection: 'row', gap: 8 },
   toolWrapper: { width: 44, height: 44, zIndex: 1 },
-  toolButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: Radius.sm, backgroundColor: Colors.bg.primary, borderWidth: 1, borderColor: Colors.border.default },
+  toolButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 14, backgroundColor: Colors.bg.card, ...floating },
   pressed: { backgroundColor: Colors.bg.elevated },
-  tooltip: { position: 'absolute', right: 50, top: 0, width: 148, minHeight: 44, justifyContent: 'center', padding: 8, borderRadius: Radius.sm, backgroundColor: Colors.bg.primary },
+  tooltip: { position: 'absolute', right: 50, top: 0, width: 148, minHeight: 44, justifyContent: 'center', padding: 10, borderRadius: Radius.md, backgroundColor: Colors.bg.card, ...floating },
   tooltipText: { color: Colors.text.primary, fontSize: Typography.sm },
   panelTabs: { flexDirection: 'row', borderBottomWidth: 1, borderColor: Colors.border.default, paddingHorizontal: 8 },
   panelTab: { flex: 1, height: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, borderBottomWidth: 2, borderColor: 'transparent' },
   panelTabActive: { borderColor: Colors.primary },
   tabText: { color: Colors.text.secondary, fontSize: Typography.sm, fontWeight: '600' },
-  tabTextActive: { color: Colors.primaryLight },
-  list: { paddingHorizontal: 12, paddingBottom: 8, flexGrow: 1 },
-  animalRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, paddingHorizontal: 4, minHeight: 72, borderBottomWidth: 1, borderColor: Colors.border.default },
-  selectedRow: { backgroundColor: Colors.bg.elevated },
-  zoneRow: { minHeight: 68, flexDirection: 'row', alignItems: 'center', gap: 4, borderBottomWidth: 1, borderColor: Colors.border.default },
-  zoneMark: { width: 4, height: 30, borderRadius: 2, marginRight: 6 },
+  tabTextActive: { color: Colors.primary },
+  list: { paddingHorizontal: Spacing.base, paddingBottom: 8, flexGrow: 1 },
+  animalRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, paddingHorizontal: 8, minHeight: 72, borderBottomWidth: 1, borderColor: Colors.bg.elevated },
+  selectedRow: { backgroundColor: Colors.primaryMuted, borderRadius: 12 },
+  zoneRow: { minHeight: 68, flexDirection: 'row', alignItems: 'center', gap: 4, borderBottomWidth: 1, borderColor: Colors.bg.elevated },
+  zoneMark: { width: 4, height: 32, borderRadius: 2, marginRight: 8 },
   rowBody: { flex: 1, minWidth: 0, paddingVertical: 6 },
-  rowName: { color: Colors.text.primary, fontSize: Typography.sm, fontWeight: '700' },
-  meta: { color: Colors.text.secondary, fontSize: Typography.xs, marginTop: 3 },
+  rowName: { color: Colors.text.primary, fontSize: Typography.base, fontWeight: '600' },
+  meta: { color: Colors.text.secondary, fontSize: Typography.sm, marginTop: 3 },
   coordinates: { color: Colors.text.muted, fontSize: Typography.xs, marginTop: 3 },
   rowAction: { width: 40, height: 44, alignItems: 'center', justifyContent: 'center' },
   editorFrame: { flex: 1 },
-  editor: { padding: 12, gap: 10 },
+  editor: { padding: Spacing.base, gap: Spacing.md },
   editorHeading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  panelTitle: { color: Colors.text.primary, fontSize: Typography.base, fontWeight: '700' },
-  input: { minHeight: 44, borderRadius: Radius.sm, borderWidth: 1, borderColor: Colors.border.default, backgroundColor: Colors.bg.input, color: Colors.text.primary, paddingHorizontal: 12 },
+  panelTitle: { color: Colors.text.primary, fontSize: Typography.md, fontWeight: '600' },
+  input: { minHeight: 48, borderRadius: 12, borderWidth: 1, borderColor: Colors.border.default, backgroundColor: Colors.bg.input, color: Colors.text.primary, fontSize: Typography.base, paddingHorizontal: 14 },
   typeSegment: { flexDirection: 'row', gap: 8 },
-  typeButton: { flex: 1, height: 40, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: Radius.sm, borderWidth: 1, borderColor: Colors.border.default },
-  typeActive: { borderColor: Colors.primary, backgroundColor: Colors.bg.card },
+  typeButton: { flex: 1, height: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 12, borderWidth: 1, borderColor: Colors.border.default, backgroundColor: Colors.bg.card },
+  typeActive: { borderColor: Colors.primary, backgroundColor: Colors.primaryMuted },
   typeText: { color: Colors.text.primary, fontSize: Typography.sm, fontWeight: '600' },
   swatch: { width: 12, height: 12, borderRadius: 2 },
   editorActions: { flexDirection: 'row', gap: 8 },
-  secondaryButton: { flex: 1, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: Radius.sm, borderWidth: 1, borderColor: Colors.border.default },
-  secondaryText: { color: Colors.text.secondary, fontWeight: '700' },
-  primaryButton: { flex: 1, height: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: Radius.sm, backgroundColor: Colors.primary },
-  primaryText: { color: '#fff', fontWeight: '700' },
+  secondaryButton: { flex: 1, height: 48, alignItems: 'center', justifyContent: 'center', borderRadius: 14, borderWidth: 1, borderColor: Colors.border.default, backgroundColor: Colors.bg.card },
+  secondaryText: { color: Colors.text.primary, fontSize: Typography.base, fontWeight: '600' },
+  primaryButton: { flex: 1, height: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 14, backgroundColor: Colors.primary },
+  primaryText: { color: Colors.onPrimary, fontSize: Typography.base, fontWeight: '600' },
   disabled: { opacity: 0.5 },
   state: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 16 },
   stateText: { color: Colors.text.secondary, fontSize: Typography.sm, textAlign: 'center' },

@@ -9,9 +9,11 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation, DrawerActions } from '@react-navigation/native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { pushAnimation, useReducedMotion } from '../hooks/useReducedMotion';
 
 import { MainTabParamList, AnimalsStackParamList, AlertsStackParamList } from '../types';
-import { Colors, Spacing, Typography } from '../constants/config';
+import { Colors, Radius, Spacing, Typography } from '../constants/config';
 import { useActiveAlerts } from '../hooks/useAlerts';
 
 import DashboardScreen  from '../screens/DashboardScreen';
@@ -51,8 +53,12 @@ const AnimalsStack = createNativeStackNavigator<AnimalsStackParamList>();
 function AnimalsNavigator() {
   // A new farm remounts the stack on the list: no detail of another farm's animal survives.
   const currentFarmId = useFarmStore((state) => state.currentFarmId);
+  const reducedMotion = useReducedMotion();
   return (
-    <AnimalsStack.Navigator key={String(currentFarmId)} screenOptions={{ headerShown: false }}>
+    <AnimalsStack.Navigator
+      key={String(currentFarmId)}
+      screenOptions={{ headerShown: false, animation: pushAnimation(reducedMotion), animationDuration: 300 }}
+    >
       <AnimalsStack.Screen name="AnimalsList"  component={FarmAnimalsList} />
       <AnimalsStack.Screen name="AnimalDetail" component={AnimalDetailScreen} />
       <AnimalsStack.Screen name="AnimalForm"   component={AnimalFormScreen} />
@@ -62,8 +68,11 @@ function AnimalsNavigator() {
 
 const AlertsStack = createNativeStackNavigator<AlertsStackParamList>();
 function AlertsNavigator() {
+  const reducedMotion = useReducedMotion();
   return (
-    <AlertsStack.Navigator screenOptions={{ headerShown: false }}>
+    <AlertsStack.Navigator
+      screenOptions={{ headerShown: false, animation: pushAnimation(reducedMotion), animationDuration: 300 }}
+    >
       <AlertsStack.Screen name="AlertsList" component={FarmAlertsList} />
     </AlertsStack.Navigator>
   );
@@ -92,6 +101,10 @@ const TAB_TITLES: Record<string, string> = {
 export default function MainNavigator() {
   const { data: alertsData } = useActiveAlerts();
   const unresolvedCount = alertsData?.unresolved_count ?? 0;
+  // The bar grows by the system gesture area so labels are never clipped.
+  const insets = useSafeAreaInsets();
+  const tabBarInset = { height: 64 + insets.bottom, paddingBottom: insets.bottom + 6 };
+  const reducedMotion = useReducedMotion();
 
   return (
     <Tab.Navigator
@@ -104,21 +117,30 @@ export default function MainNavigator() {
         headerTitle: TAB_TITLES[route.name] ?? '',
         headerLeft: () => <HamburgerButton />,
 
+        // Switching tabs cross-fades the content.
+        animation: reducedMotion ? 'none' : 'fade',
+        transitionSpec: { animation: 'timing', config: { duration: 200 } },
+
         // Tab bar
-        tabBarStyle: styles.tabBar,
+        tabBarStyle: [styles.tabBar, tabBarInset],
         tabBarActiveTintColor: Colors.primary,
         tabBarInactiveTintColor: Colors.text.muted,
         tabBarLabelStyle: styles.tabLabel,
-        tabBarIcon: ({ color, size, focused }) => {
+        tabBarIcon: ({ color, focused }) => {
           const icons: Record<string, [string, string]> = {
-            Dashboard: ['grid',          'grid-outline'],
+            Dashboard: ['home',          'home-outline'],
             Map:       ['map',           'map-outline'],
             Animals:   ['paw',           'paw-outline'],
             Alerts:    ['notifications', 'notifications-outline'],
             Profile:   ['person',        'person-outline'],
           };
           const [active, inactive] = icons[route.name] ?? ['help-circle', 'help-circle-outline'];
-          return <Ionicons name={(focused ? active : inactive) as any} size={size} color={color} />;
+          // Active tab: icon on a soft green pill.
+          return (
+            <View style={[styles.tabIconPill, focused && styles.tabIconPillActive]}>
+              <Ionicons name={(focused ? active : inactive) as any} size={22} color={color} />
+            </View>
+          );
         },
       })}
     >
@@ -164,7 +186,7 @@ export default function MainNavigator() {
 
 const styles = StyleSheet.create({
   tabHeader: {
-    backgroundColor: Colors.bg.primary,
+    backgroundColor: Colors.bg.card,
     borderBottomWidth: 1,
     borderBottomColor: Colors.border.default,
     elevation: 0,
@@ -178,14 +200,21 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.bg.card,
     borderTopColor: Colors.border.default,
     borderTopWidth: 1,
-    paddingBottom: 4,
     paddingTop: 6,
-    height: 62,
   },
   tabLabel: {
     fontSize: Typography.xs,
-    fontWeight: '500',
+    fontWeight: '600',
+    marginTop: 2,
   },
+  tabIconPill: {
+    width: 56,
+    height: 30,
+    borderRadius: Radius.full,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  tabIconPillActive: { backgroundColor: Colors.primaryMuted },
   tabBadge: {
     backgroundColor: Colors.severity.critical,
     fontSize: 10,
@@ -204,7 +233,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
   },
   badgeText: {
-    color: '#fff',
+    color: Colors.onPrimary,
     fontSize: 10,
     fontWeight: '700',
   },

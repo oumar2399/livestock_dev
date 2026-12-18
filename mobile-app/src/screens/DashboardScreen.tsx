@@ -94,7 +94,7 @@ function AttentionCard({
         : 'fitness-outline';
 
   return (
-    <View style={[styles.attentionCard, { borderLeftColor: sevColor }]}>
+    <View style={[styles.attentionCard, { borderColor: sevColor + '40' }]}>
       <View style={styles.attentionHeader}>
         <View style={[styles.attentionIconWrap, { backgroundColor: sevColor + '18' }]}>
           <Ionicons name={iconName as any} size={20} color={sevColor} />
@@ -125,7 +125,7 @@ function AttentionCard({
             onPress={onLocate}
             activeOpacity={0.7}
           >
-            <Ionicons name="map-outline" size={14} color="#fff" />
+            <Ionicons name="map-outline" size={14} color={Colors.onPrimary} />
             <Text style={styles.locateBtnText}>Locate</Text>
           </TouchableOpacity>
         )}
@@ -207,8 +207,8 @@ function AnimalRow({ animal, telemetry, collar }: { animal: Animal; telemetry?: 
       </View>
 
       <View style={styles.animalRight}>
-        <View style={[styles.freshnessTag, { backgroundColor: freshness.telemetryFreshness === 'recent' ? '#27AE6018' : '#7F8C8D18' }]}>
-          <Text style={[styles.freshnessText, { color: freshness.telemetryFreshness === 'recent' ? '#27AE60' : Colors.text.muted }]}>
+        <View style={[styles.freshnessTag, { backgroundColor: freshness.telemetryFreshness === 'recent' ? Colors.status.healthy + '18' : Colors.status.offline + '18' }]}>
+          <Text style={[styles.freshnessText, { color: freshness.telemetryFreshness === 'recent' ? Colors.status.healthy : Colors.text.muted }]}>
             {freshness.telemetryLabel}
           </Text>
         </View>
@@ -463,7 +463,7 @@ export default function DashboardScreen() {
               label="Reporting Recently"
               value={`${reportingRecentlyCount}/${totalAnimals}`}
               icon="radio-outline"
-              color={reportingRecentlyCount === totalAnimals && totalAnimals > 0 ? '#27AE60' : '#F39C12'}
+              color={reportingRecentlyCount === totalAnimals && totalAnimals > 0 ? Colors.status.healthy : Colors.status.warning}
               style={styles.statFlex}
             />
           </View>
@@ -497,7 +497,7 @@ export default function DashboardScreen() {
             /* État transparent et vérifiable "All Clear" */
             <View style={styles.allClearCard}>
               <View style={styles.allClearIconCircle}>
-                <Ionicons name="checkmark-sharp" size={24} color="#27AE60" />
+                <Ionicons name="checkmark-sharp" size={24} color={Colors.status.healthy} />
               </View>
               <View style={styles.allClearContent}>
                 <Text style={styles.allClearTitle}>No active issues detected</Text>
@@ -575,9 +575,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-end',
-    paddingHorizontal: Spacing.base,
+    paddingHorizontal: Spacing.lg,
     paddingBottom: Spacing.md,
-    height: 90,
   },
   headerGreeting: { fontSize: Typography.sm, color: Colors.text.secondary, fontWeight: '500' },
   headerTextBox: { flex: 1, minWidth: 0, marginRight: Spacing.sm },
@@ -586,15 +585,15 @@ const styles = StyleSheet.create({
   headerTitle: {
     flexShrink: 1,
     fontSize: Typography['2xl'],
-    fontWeight: '800',
+    fontWeight: '700',
     color: Colors.text.primary,
-    letterSpacing: -0.5,
+    letterSpacing: -0.3,
   },
   alertsBtn: {
     width: 44,
     height: 44,
-    borderRadius: Radius.md,
-    backgroundColor: Colors.bg.elevated,
+    borderRadius: 12,
+    backgroundColor: Colors.bg.card,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
@@ -612,73 +611,71 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 4,
   },
-  notifBadgeText: { color: '#fff', fontSize: 10, fontWeight: '700' },
+  notifBadgeText: { color: Colors.onPrimary, fontSize: 10, fontWeight: '700' },
 
   scrollContent: { paddingBottom: Spacing['3xl'] },
 
-  statsGrid: { paddingHorizontal: Spacing.base, marginBottom: Spacing.xs },
+  statsGrid: { paddingHorizontal: Spacing.lg, marginBottom: Spacing.xs },
   statsRow: { flexDirection: 'row' },
   statFlex: { flex: 1 },
-  statGap: { width: Spacing.sm },
+  statGap: { width: Spacing.md },
 
-  section: { paddingHorizontal: Spacing.base, marginTop: Spacing.lg },
+  section: { paddingHorizontal: Spacing.lg, marginTop: Spacing.lg },
 
   // ── "All Clear" transparent card ──
   allClearCard: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: Colors.bg.card,
-    borderRadius: Radius.lg,
+    borderRadius: 18,
     padding: Spacing.base,
     gap: Spacing.md,
     borderWidth: 1,
-    borderColor: '#27AE6030',
+    borderColor: Colors.status.healthy + '30',
   },
   allClearIconCircle: {
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: '#27AE6018',
+    backgroundColor: Colors.status.healthy + '18',
     alignItems: 'center',
     justifyContent: 'center',
   },
   allClearContent: { flex: 1 },
   allClearTitle: {
-    color: '#27AE60',
+    color: Colors.status.healthy,
     fontWeight: '700',
     fontSize: Typography.base,
   },
   allClearSubtitle: {
     color: Colors.text.primary,
     fontWeight: '500',
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
     marginTop: 2,
   },
   allClearNotice: {
-    color: Colors.text.muted,
-    fontSize: Typography.xs,
+    color: Colors.text.secondary,
+    fontSize: Typography.sm,
     marginTop: 2,
   },
 
   // ── "Needs Attention" card ──
   attentionCard: {
     backgroundColor: Colors.bg.card,
-    borderRadius: Radius.lg,
+    borderRadius: 18,
     padding: Spacing.base,
-    marginBottom: Spacing.sm,
-    borderLeftWidth: 4,
+    marginBottom: Spacing.md,
     borderWidth: 1,
-    borderColor: Colors.border.default,
   },
   attentionHeader: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    gap: Spacing.sm,
+    gap: Spacing.md,
   },
   attentionIconWrap: {
-    width: 36,
-    height: 36,
-    borderRadius: Radius.md,
+    width: 44,
+    height: 44,
+    borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -690,93 +687,91 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   categoryBadge: {
-    paddingHorizontal: 6,
+    paddingHorizontal: 8,
     paddingVertical: 2,
-    borderRadius: Radius.sm,
+    borderRadius: Radius.full,
   },
   categoryBadgeText: {
-    fontSize: 10,
-    fontWeight: '800',
-    letterSpacing: 0.5,
+    fontSize: 11,
+    fontWeight: '700',
+    letterSpacing: 0.4,
   },
   attentionTime: {
     fontSize: Typography.xs,
     color: Colors.text.muted,
   },
   attentionTitle: {
-    fontSize: Typography.sm,
-    fontWeight: '700',
+    fontSize: Typography.md - 1,
+    fontWeight: '600',
     color: Colors.text.primary,
   },
   attentionDesc: {
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
     color: Colors.text.secondary,
-    marginTop: Spacing.xs,
-    marginBottom: Spacing.sm,
-    lineHeight: 18,
+    marginTop: Spacing.sm,
+    marginBottom: Spacing.md,
+    lineHeight: 19,
   },
 
   // Actions
   actionRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.xs,
+    gap: Spacing.sm,
     flexWrap: 'wrap',
     marginTop: 2,
   },
   actionBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: Spacing.sm,
-    paddingVertical: 6,
-    borderRadius: Radius.sm,
-    gap: 4,
+    minHeight: 36,
+    paddingHorizontal: Spacing.md,
+    borderRadius: Radius.md,
+    gap: 6,
   },
   locateBtn: {
     backgroundColor: Colors.primary,
   },
   locateBtnText: {
-    color: '#fff',
-    fontSize: Typography.xs,
-    fontWeight: '700',
+    color: Colors.onPrimary,
+    fontSize: Typography.sm,
+    fontWeight: '600',
   },
   actionBtnSecondary: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: Spacing.sm,
-    paddingVertical: 6,
-    borderRadius: Radius.sm,
-    backgroundColor: Colors.bg.elevated,
-    gap: 4,
+    minHeight: 36,
+    paddingHorizontal: Spacing.md,
+    borderRadius: Radius.md,
+    backgroundColor: Colors.bg.card,
+    gap: 6,
     borderWidth: 1,
     borderColor: Colors.border.default,
   },
   actionBtnSecondaryText: {
     color: Colors.text.primary,
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
     fontWeight: '600',
   },
   actionBtnOutline: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: Spacing.sm,
-    paddingVertical: 6,
-    borderRadius: Radius.sm,
-    backgroundColor: Colors.primary + '10',
-    gap: 4,
-    borderWidth: 1,
-    borderColor: Colors.primary + '40',
+    minHeight: 36,
+    paddingHorizontal: Spacing.md,
+    borderRadius: Radius.md,
+    backgroundColor: Colors.primaryMuted,
+    gap: 6,
   },
   actionBtnOutlineText: {
-    color: Colors.primary,
-    fontSize: Typography.xs,
+    color: Colors.primaryDark,
+    fontSize: Typography.sm,
     fontWeight: '600',
   },
 
   // Troupeau
   animalsList: {
     backgroundColor: Colors.bg.card,
-    borderRadius: Radius.lg,
+    borderRadius: 18,
     borderWidth: 1,
     borderColor: Colors.border.default,
     overflow: 'hidden',
@@ -784,10 +779,11 @@ const styles = StyleSheet.create({
   animalRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: Spacing.md,
+    paddingVertical: Spacing.md,
+    paddingHorizontal: Spacing.base,
     borderBottomWidth: 1,
-    borderBottomColor: Colors.border.default,
-    gap: Spacing.sm,
+    borderBottomColor: Colors.bg.elevated,
+    gap: Spacing.md,
   },
   animalAvatar: {
     width: 40,
@@ -799,28 +795,28 @@ const styles = StyleSheet.create({
   animalAvatarText: { fontWeight: '700', fontSize: Typography.md },
   animalInfo: { flex: 1 },
   animalName: {
-    fontSize: Typography.sm,
+    fontSize: Typography.base,
     fontWeight: '600',
     color: Colors.text.primary,
   },
-  animalMeta: { fontSize: Typography.xs, color: Colors.text.muted, marginTop: 1 },
-  animalRight: { alignItems: 'flex-end', gap: 2 },
+  animalMeta: { fontSize: Typography.sm - 1, color: Colors.text.muted, marginTop: 2 },
+  animalRight: { alignItems: 'flex-end', gap: 4 },
   freshnessTag: {
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: Radius.sm,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: Radius.full,
   },
-  freshnessText: { fontSize: 10, fontWeight: '600' },
-  behaviorMini: { fontSize: 10, fontWeight: '600' },
+  freshnessText: { fontSize: Typography.xs, fontWeight: '600' },
+  behaviorMini: { fontSize: Typography.xs, fontWeight: '600' },
 
   onboardingCtaCard: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.md,
-    backgroundColor: Colors.primary + '12',
+    backgroundColor: Colors.primaryMuted,
     borderColor: Colors.primary + '40',
-    borderWidth: 1.5,
-    borderRadius: Radius.lg,
+    borderWidth: 1,
+    borderRadius: 18,
     padding: Spacing.base,
     marginBottom: Spacing.base,
   },
@@ -828,7 +824,7 @@ const styles = StyleSheet.create({
     width: 46,
     height: 46,
     borderRadius: 23,
-    backgroundColor: Colors.primary + '22',
+    backgroundColor: Colors.bg.card,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -839,8 +835,8 @@ const styles = StyleSheet.create({
     marginBottom: 3,
   },
   onboardingCtaSub: {
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
     color: Colors.text.secondary,
-    lineHeight: 16,
+    lineHeight: 18,
   },
 });

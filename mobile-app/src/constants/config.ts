@@ -40,80 +40,91 @@ export const Config = {
 
 // ─── Couleurs (Design System) ─────────────────────────────────────────────────
 
+// Light theme. Colors used with a hex alpha suffix (Colors.x + '20') must stay
+// 6-digit hex. Text colors keep at least 4.5:1 contrast on white and on bg.primary.
 export const Colors = {
   // Backgrounds
   bg: {
-    primary: '#0D1B2A',    // Fond principal - bleu nuit profond
-    card: '#1B2A3B',       // Cartes
-    elevated: '#243447',   // Éléments surélevés
-    input: '#1A2535',      // Champs de saisie
+    primary: '#F5F7F6',    // Main background - very light green-grey
+    card: '#FFFFFF',       // Cards
+    elevated: '#EEF2EF',   // Raised or pressed elements
+    input: '#FFFFFF',      // Input fields
+    overlay: 'rgba(255,255,255,0.95)', // Floating panels over the map
   },
 
-  // Couleur principale - vert herbe
-  primary: '#27AE60',
-  primaryLight: '#2ECC71',
-  primaryDark: '#1E8449',
-  primaryMuted: 'rgba(39,174,96,0.15)',
+  // Primary color - grass green
+  primary: '#1F7A4C',
+  primaryLight: '#2E9E63',
+  primaryDark: '#17603B',
+  primaryMuted: 'rgba(31,122,76,0.12)',
 
-  // États animaux / alertes
+  // Text and icons on a filled primary, critical or warning surface
+  onPrimary: '#FFFFFF',
+
+  // Animal / alert states
   status: {
-    healthy: '#27AE60',
-    warning: '#F39C12',
-    critical: '#E74C3C',
-    offline: '#7F8C8D',
-    unknown: '#95A5A6',
+    healthy: '#1F7A4C',
+    warning: '#B45309',
+    critical: '#C62828',
+    offline: '#5E6D64',
+    unknown: '#6B7A72',
   },
 
-  // Sévérité alertes
+  // Alert severity
   severity: {
-    info: '#3498DB',
-    warning: '#F39C12',
-    critical: '#E74C3C',
+    info: '#1D4ED8',
+    warning: '#B45309',
+    critical: '#C62828',
   },
 
-  // États comportementaux
+  // Extra accents (roles, maintenance, distant animals)
+  accent: {
+    purple: '#7C3AED',
+  },
+
+  // Behavioral states
   behavior: {
     // Binary ML states (current)
-    Active: '#27AE60',     // vert - en mouvement (walking/running)
-    Resting: '#3498DB',    // bleu - au repos (standing/lying)
+    Active: '#1F7A4C',     // green - moving (walking/running)
+    Resting: '#2563EB',    // blue - at rest (standing/lying)
     // Legacy 4-class states (backward compat — old DB records)
-    lying: '#3498DB',      // mapped to Resting color
-    standing: '#3498DB',   // mapped to Resting color
-    walking: '#27AE60',    // mapped to Active color
-    running: '#27AE60',    // mapped to Active color
+    lying: '#2563EB',      // mapped to Resting color
+    standing: '#2563EB',   // mapped to Resting color
+    walking: '#1F7A4C',    // mapped to Active color
+    running: '#1F7A4C',    // mapped to Active color
   },
 
-  // Statut animal
+  // Animal status
   animalStatus: {
-    active: '#27AE60',
-    sick: '#E74C3C',
-    sold: '#95A5A6',
-    deceased: '#7F8C8D',
+    active: '#1F7A4C',
+    sick: '#C62828',
+    sold: '#6B7A72',
+    deceased: '#5E6D64',
   },
 
-  // Batterie
+  // Battery
   battery: {
-    full: '#27AE60',       // >50%
-    medium: '#F39C12',     // 20-50%
-    low: '#E74C3C',        // <20%
+    full: '#1F7A4C',       // >50%
+    medium: '#B45309',     // 20-50%
+    low: '#C62828',        // <20%
   },
 
-  // Texte
+  // Text
   text: {
-    primary: '#ECF0F1',
-    secondary: '#BDC3C7',
-    muted: '#7F8C8D',
-    disabled: '#4A5568',
+    primary: '#14201A',
+    secondary: '#4B5A52',
+    muted: '#5E6D64',
+    disabled: '#A3AFA8',
   },
 
-  // Bordures
+  // Borders
   border: {
-    default: 'rgba(255,255,255,0.08)',
-    focused: 'rgba(39,174,96,0.5)',
+    default: '#E3E8E5',
+    focused: 'rgba(31,122,76,0.5)',
   },
 
-  // Overlays
-  overlay: 'rgba(0,0,0,0.6)',
+  // Overlays (drawer and modal backdrops)
+  overlay: 'rgba(20,32,26,0.45)',
 } as const;
 
 // ─── Typographie ──────────────────────────────────────────────────────────────

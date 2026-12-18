@@ -22,6 +22,7 @@ import {
   DrawerContentComponentProps,
 } from '@react-navigation/drawer';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { pushAnimation, useReducedMotion } from '../hooks/useReducedMotion';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -56,8 +57,11 @@ import { showDialog } from '../components/dialog';
 const AppStack = createNativeStackNavigator();
 
 function AppStackNavigator() {
+  const reducedMotion = useReducedMotion();
   return (
-    <AppStack.Navigator screenOptions={{ headerShown: false }}>
+    <AppStack.Navigator
+      screenOptions={{ headerShown: false, animation: pushAnimation(reducedMotion), animationDuration: 300 }}
+    >
       <AppStack.Screen name="HomeTabs" component={MainNavigator} />
       <AppStack.Screen name="Farm" component={FarmScreen} />
       <AppStack.Screen name="FarmOnboarding" component={FarmOnboardingScreen} />
@@ -128,9 +132,9 @@ const ROLE_LABELS: Record<string, string> = {
 };
 const ROLE_COLORS: Record<string, string> = {
   farmer: Colors.primary,
-  owner: '#3498DB',
-  vet: '#9B59B6',
-  admin: '#E74C3C',
+  owner: Colors.severity.info,
+  vet: Colors.accent.purple,
+  admin: Colors.severity.critical,
 };
 
 // ─── Contenu drawer ───────────────────────────────────────────────────────────
@@ -271,7 +275,7 @@ function DrawerContent(props: DrawerContentComponentProps) {
                 onPress={() => go(item.route)}
                 activeOpacity={0.7}
               >
-                <Ionicons name={item.icon as any} size={20} color={Colors.text.secondary} />
+                <Ionicons name={item.icon as any} size={20} color={Colors.primary} />
                 <Text style={styles.itemLabel}>{item.label}</Text>
                 {'preview' in item && item.preview && (
                   <View style={styles.soon}>
@@ -328,8 +332,14 @@ export default function DrawerNavigator() {
       screenOptions={{
         headerShown: false,
         drawerType: 'front',
-        drawerStyle: { width: 300, backgroundColor: Colors.bg.card },
-        overlayColor: 'rgba(0,0,0,0.55)',
+        drawerStyle: {
+          width: 300,
+          backgroundColor: Colors.bg.card,
+          borderTopRightRadius: 24,
+          borderBottomRightRadius: 24,
+          overflow: 'hidden',
+        },
+        overlayColor: Colors.overlay,
         swipeEdgeWidth: 50,
       }}
     >
@@ -352,18 +362,16 @@ const styles = StyleSheet.create({
     borderBottomColor: Colors.border.default,
   },
   avatar: {
-    width: 50,
-    height: 50,
-    borderRadius: 25,
-    backgroundColor: Colors.primary + '20',
-    borderWidth: 2,
-    borderColor: Colors.primary + '40',
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+    backgroundColor: Colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  avatarText: { fontSize: 20, fontWeight: '700', color: Colors.primary },
-  profileName: { fontSize: Typography.base, fontWeight: '700', color: Colors.text.primary },
-  profileEmail: { fontSize: Typography.xs, color: Colors.text.muted, marginTop: 2 },
+  avatarText: { fontSize: 17, fontWeight: '700', color: Colors.onPrimary },
+  profileName: { fontSize: Typography.md, fontWeight: '600', color: Colors.text.primary },
+  profileEmail: { fontSize: Typography.sm, color: Colors.text.secondary, marginTop: 2 },
   roleBadge: {
     alignSelf: 'flex-start',
     marginTop: 4,
@@ -418,16 +426,16 @@ const styles = StyleSheet.create({
     color: Colors.primary,
   },
   farmItem: {
-    minHeight: 42,
+    minHeight: 44,
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.sm,
     marginHorizontal: Spacing.sm,
     paddingHorizontal: Spacing.md,
-    borderRadius: Radius.md,
+    borderRadius: 12,
   },
-  farmItemActive: { backgroundColor: Colors.primary + '15' },
-  farmName: { flex: 1, fontSize: Typography.sm, color: Colors.text.secondary },
+  farmItemActive: { backgroundColor: Colors.primaryMuted },
+  farmName: { flex: 1, fontSize: Typography.base, color: Colors.text.primary },
   farmNameActive: { color: Colors.primary, fontWeight: '700' },
 
   section: { paddingTop: Spacing.md },
@@ -436,36 +444,36 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: Colors.text.muted,
     textTransform: 'uppercase',
-    letterSpacing: 0.8,
+    letterSpacing: 0.5,
     paddingHorizontal: Spacing.base,
     paddingBottom: Spacing.xs,
   },
   item: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.md,
-    paddingHorizontal: Spacing.base,
-    paddingVertical: Spacing.sm + 2,
-    marginHorizontal: Spacing.sm,
-    borderRadius: Radius.md,
-  },
-  itemLabel: { flex: 1, fontSize: Typography.base, color: Colors.text.secondary },
-  soon: {
-    backgroundColor: Colors.severity.warning + '20',
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: Radius.full,
-  },
-  soonText: { fontSize: 10, color: Colors.severity.warning, fontWeight: '700' },
-
-  footer: { borderTopWidth: 1, borderTopColor: Colors.border.default, padding: Spacing.sm, gap: 2 },
-  footerItem: {
+    minHeight: 44,
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.md,
     paddingHorizontal: Spacing.md,
-    paddingVertical: Spacing.sm,
-    borderRadius: Radius.md,
+    marginHorizontal: Spacing.sm,
+    borderRadius: 12,
   },
-  footerText: { fontSize: Typography.base, color: Colors.text.secondary },
+  itemLabel: { flex: 1, fontSize: Typography.base, color: Colors.text.primary },
+  soon: {
+    backgroundColor: Colors.bg.elevated,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: Radius.full,
+  },
+  soonText: { fontSize: 11, color: Colors.text.secondary, fontWeight: '600' },
+
+  footer: { borderTopWidth: 1, borderTopColor: Colors.border.default, padding: Spacing.sm, gap: 2 },
+  footerItem: {
+    minHeight: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.md,
+    paddingHorizontal: Spacing.md,
+    borderRadius: 12,
+  },
+  footerText: { fontSize: Typography.base, fontWeight: '600', color: Colors.text.primary },
 });

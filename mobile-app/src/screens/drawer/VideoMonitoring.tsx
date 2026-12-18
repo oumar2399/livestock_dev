@@ -23,9 +23,9 @@ function CameraViewport({ camera }: { camera: Camera }) {
         <Text style={styles.sampleLabel}>Sample camera</Text>
       </View>
       <View style={styles.noSignal}>
-        <Ionicons name="videocam-off-outline" size={36} color={Colors.text.muted} />
+        <Ionicons name="videocam-off-outline" size={36} color={VIEWPORT_MUTED} />
         <Text style={styles.noSignalTitle}>No video source</Text>
-        <Text style={styles.secondary}>Not connected</Text>
+        <Text style={styles.viewportSecondary}>Not connected</Text>
       </View>
     </View>
   );
@@ -63,7 +63,7 @@ function VideoWorkspace() {
                   <Text style={styles.secondary}>{item.area} / Sample</Text>
                 </View>
                 <Ionicons name={item.id === camera.id ? 'checkmark-circle' : 'ellipse-outline'} size={22}
-                  color={item.id === camera.id ? Colors.primaryLight : Colors.text.muted} />
+                  color={item.id === camera.id ? Colors.primary : Colors.text.muted} />
               </Pressable>
             ))}
           </>
@@ -83,24 +83,30 @@ export default function VideoMonitoring() {
   return <PreviewScreen title="Video Monitoring"><VideoWorkspace /></PreviewScreen>;
 }
 
+// The video area stays dark like a real player, whatever the app theme: its text is light.
+const VIEWPORT_TEXT = '#F5F7F6';
+const VIEWPORT_MUTED = '#A3AFA8';
+const VIEWPORT_AMBER = '#FBBF24';
+
 const styles = StyleSheet.create({
   root: { flex: 1 },
   flex: { flex: 1 },
-  content: { flexGrow: 1, paddingHorizontal: 16, paddingTop: 16, width: '100%', maxWidth: 840, alignSelf: 'center' },
-  viewport: { aspectRatio: 16 / 9, minHeight: 190, backgroundColor: '#090F14', borderRadius: 8, overflow: 'hidden' },
+  content: { flexGrow: 1, paddingHorizontal: 20, paddingTop: 16, width: '100%', maxWidth: 840, alignSelf: 'center' },
+  viewport: { aspectRatio: 16 / 9, minHeight: 190, backgroundColor: '#090F14', borderRadius: 18, overflow: 'hidden' },
   viewportTop: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, padding: 12 },
-  viewportName: { color: Colors.text.primary, fontSize: Typography.sm, fontWeight: '600', flexGrow: 1 },
-  sampleLabel: { color: Colors.severity.warning, fontSize: Typography.xs },
+  viewportName: { color: VIEWPORT_TEXT, fontSize: Typography.sm, fontWeight: '600', flexGrow: 1 },
+  sampleLabel: { color: VIEWPORT_AMBER, fontSize: Typography.xs, fontWeight: '600' },
   noSignal: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingBottom: 16 },
-  noSignalTitle: { fontSize: Typography.base, fontWeight: '600', color: Colors.text.secondary },
+  noSignalTitle: { fontSize: Typography.base, fontWeight: '600', color: VIEWPORT_TEXT },
+  viewportSecondary: { fontSize: Typography.sm, color: VIEWPORT_MUTED, lineHeight: 20 },
   secondary: { fontSize: Typography.sm, color: Colors.text.secondary, lineHeight: 20 },
   playbackBar: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 8,
     borderBottomWidth: 1, borderBottomColor: Colors.border.default },
   sectionHeading: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8, paddingVertical: 20 },
   sectionTitle: { fontSize: Typography.base, fontWeight: '600', color: Colors.text.primary },
-  cameraRow: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, marginBottom: 8,
-    borderRadius: 8, backgroundColor: Colors.bg.card, borderWidth: 1, borderColor: Colors.border.default },
+  cameraRow: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, marginBottom: 10,
+    borderRadius: 16, backgroundColor: Colors.bg.card, borderWidth: 1, borderColor: Colors.border.default },
   selectedRow: { borderColor: Colors.primary, backgroundColor: Colors.primaryMuted },
-  cameraIcon: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
+  cameraIcon: { width: 44, height: 44, borderRadius: 12, backgroundColor: Colors.bg.elevated, alignItems: 'center', justifyContent: 'center' },
   cameraName: { fontSize: Typography.base, color: Colors.text.primary, fontWeight: '600', marginBottom: 4 },
 });

@@ -193,7 +193,7 @@ export default function VetOptionsScreen() {
               style={styles.createButton}
               onPress={() => setShowCreateModal(true)}
             >
-              <Ionicons name="add" size={18} color="#FFFFFF" />
+              <Ionicons name="add" size={18} color={Colors.onPrimary} />
               <Text style={styles.createButtonText}>New case</Text>
             </TouchableOpacity>
           )}
@@ -479,8 +479,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: Spacing.base,
-    paddingVertical: Spacing.sm,
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.md,
   },
   headerSubtitle: {
     fontSize: Typography.sm,
@@ -491,15 +491,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: Colors.primary,
-    paddingHorizontal: Spacing.sm,
-    paddingVertical: 6,
-    borderRadius: Radius.md,
-    gap: 4,
+    paddingHorizontal: Spacing.md,
+    minHeight: 40,
+    borderRadius: 12,
+    gap: 6,
   },
   createButtonText: {
-    fontSize: Typography.xs,
-    color: '#FFFFFF',
-    fontWeight: '700',
+    fontSize: Typography.sm,
+    color: Colors.onPrimary,
+    fontWeight: '600',
   },
   // A horizontal ScrollView grows to fill the column unless told not to (chips became tall boxes).
   filterBar: {
@@ -507,42 +507,44 @@ const styles = StyleSheet.create({
     flexShrink: 0,
   },
   filterScroll: {
-    paddingHorizontal: Spacing.base,
+    paddingHorizontal: Spacing.lg,
     gap: Spacing.sm,
     paddingBottom: Spacing.sm,
     alignItems: 'center',
   },
   filterChip: {
-    paddingHorizontal: Spacing.md,
-    paddingVertical: 6,
+    height: 36,
+    justifyContent: 'center',
+    paddingHorizontal: 14,
     borderRadius: Radius.full,
     backgroundColor: Colors.bg.card,
     borderWidth: 1,
     borderColor: Colors.border.default,
   },
   filterChipSelected: {
-    backgroundColor: Colors.primary + '25',
+    backgroundColor: Colors.primaryMuted,
     borderColor: Colors.primary,
   },
   filterText: {
     fontSize: Typography.sm,
     color: Colors.text.secondary,
-    fontWeight: '500',
+    fontWeight: '600',
   },
   filterTextSelected: {
-    color: Colors.primary,
+    color: Colors.primaryDark,
   },
   caseList: {
-    padding: Spacing.base,
-    gap: Spacing.sm,
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.base,
+    gap: Spacing.md,
   },
   caseCard: {
     backgroundColor: Colors.bg.card,
-    borderRadius: Radius.lg,
-    padding: Spacing.md,
+    borderRadius: 16,
+    padding: 14,
     borderWidth: 1,
     borderColor: Colors.border.default,
-    gap: Spacing.xs,
+    gap: Spacing.sm,
   },
   caseHeader: {
     flexDirection: 'row',
@@ -558,28 +560,28 @@ const styles = StyleSheet.create({
   },
   caseTitle: {
     flexShrink: 1,
-    fontSize: Typography.base,
+    fontSize: Typography.base + 1,
     fontWeight: '600',
     color: Colors.text.primary,
   },
   statusBadge: {
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: Radius.sm,
-    backgroundColor: Colors.severity.warning + '25',
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: Radius.full,
+    backgroundColor: Colors.severity.warning + '1F',
   },
   statusConfirmed: {
-    backgroundColor: Colors.primary + '25',
+    backgroundColor: Colors.primary + '1F',
   },
   statusClosed: {
-    backgroundColor: Colors.text.muted + '25',
+    backgroundColor: Colors.text.muted + '1F',
   },
   statusRuledOut: {
-    backgroundColor: Colors.severity.critical + '25',
+    backgroundColor: Colors.severity.critical + '1F',
   },
   statusText: {
-    fontSize: 10,
-    fontWeight: '700',
+    fontSize: Typography.xs,
+    fontWeight: '600',
     color: Colors.text.primary,
   },
   caseMetaRow: {
@@ -588,11 +590,11 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   caseAnimal: {
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
     color: Colors.text.secondary,
   },
   caseEntries: {
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
     color: Colors.text.muted,
   },
   centerContainer: {
@@ -603,8 +605,8 @@ const styles = StyleSheet.create({
     gap: Spacing.sm,
   },
   emptyText: {
-    fontSize: Typography.sm,
-    color: Colors.text.muted,
+    fontSize: Typography.base,
+    color: Colors.text.secondary,
   },
   restrictedContainer: {
     flex: 1,
@@ -619,8 +621,8 @@ const styles = StyleSheet.create({
     color: Colors.text.primary,
   },
   restrictedDesc: {
-    fontSize: Typography.sm,
-    color: Colors.text.muted,
+    fontSize: Typography.base,
+    color: Colors.text.secondary,
     textAlign: 'center',
     lineHeight: 20,
   },
@@ -629,28 +631,28 @@ const styles = StyleSheet.create({
     gap: Spacing.md,
   },
   detailInfoBox: {
-    backgroundColor: Colors.bg.elevated,
-    padding: Spacing.sm,
-    borderRadius: Radius.md,
+    backgroundColor: Colors.bg.primary,
+    padding: Spacing.md,
+    borderRadius: 12,
     gap: 4,
   },
   detailAnimalName: {
-    fontSize: Typography.sm,
+    fontSize: Typography.base,
     fontWeight: '600',
     color: Colors.text.primary,
   },
   detailOpener: {
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
     color: Colors.text.secondary,
   },
   detailDate: {
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
     color: Colors.text.muted,
   },
   statusButtonsRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 4,
+    gap: 6,
     alignItems: 'center',
     marginTop: 6,
   },
@@ -660,8 +662,9 @@ const styles = StyleSheet.create({
     marginRight: 4,
   },
   stButton: {
-    paddingHorizontal: Spacing.sm,
-    paddingVertical: Spacing.xs,
+    paddingHorizontal: Spacing.md,
+    minHeight: 32,
+    justifyContent: 'center',
     borderRadius: Radius.full,
     borderWidth: 1,
     borderColor: Colors.border.default,
@@ -669,13 +672,14 @@ const styles = StyleSheet.create({
   },
   stButtonActive: {
     backgroundColor: Colors.primary,
+    borderColor: Colors.primary,
   },
   stButtonText: {
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
     color: Colors.text.secondary,
   },
   stButtonTextActive: {
-    color: '#FFFFFF',
+    color: Colors.onPrimary,
     fontWeight: '700',
   },
   journalHeader: {
@@ -685,29 +689,33 @@ const styles = StyleSheet.create({
     marginTop: Spacing.xs,
   },
   journalTitle: {
-    fontSize: Typography.sm,
-    fontWeight: '700',
+    fontSize: Typography.base,
+    fontWeight: '600',
     color: Colors.text.primary,
   },
   addEntryBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
+    minHeight: 36,
+    paddingHorizontal: Spacing.md,
+    borderRadius: Radius.full,
+    backgroundColor: Colors.primaryMuted,
   },
   addEntryBtnText: {
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
     color: Colors.primary,
     fontWeight: '600',
   },
   emptyEntries: {
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
     color: Colors.text.muted,
     fontStyle: 'italic',
   },
   entryCard: {
-    backgroundColor: Colors.bg.elevated,
-    borderRadius: Radius.sm,
-    padding: Spacing.sm,
+    backgroundColor: Colors.bg.primary,
+    borderRadius: 12,
+    padding: Spacing.md,
     gap: 4,
   },
   entryHeader: {
@@ -715,21 +723,21 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   entryType: {
-    fontSize: 10,
+    fontSize: Typography.xs,
     fontWeight: '700',
-    color: Colors.primary,
+    color: Colors.primaryDark,
   },
   entryDate: {
-    fontSize: 10,
+    fontSize: Typography.xs,
     color: Colors.text.muted,
   },
   entryContent: {
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
     color: Colors.text.primary,
-    lineHeight: 16,
+    lineHeight: 19,
   },
   entryAuthor: {
-    fontSize: 10,
+    fontSize: Typography.xs,
     color: Colors.text.secondary,
     fontStyle: 'italic',
     textAlign: 'right',
@@ -743,10 +751,10 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   textInput: {
-    minHeight: 44,
+    minHeight: 48,
     backgroundColor: Colors.bg.input,
-    borderRadius: Radius.md,
-    paddingHorizontal: Spacing.md,
+    borderRadius: 12,
+    paddingHorizontal: 14,
     paddingVertical: Spacing.sm + 2,
     color: Colors.text.primary,
     fontSize: Typography.base,
@@ -765,15 +773,16 @@ const styles = StyleSheet.create({
     marginVertical: Spacing.xs,
   },
   entryTypeChip: {
-    paddingHorizontal: Spacing.md,
-    paddingVertical: 6,
+    paddingHorizontal: 14,
+    minHeight: 36,
+    justifyContent: 'center',
     borderRadius: Radius.full,
     borderWidth: 1,
     borderColor: Colors.border.default,
-    backgroundColor: Colors.bg.elevated,
+    backgroundColor: Colors.bg.card,
   },
   entryTypeChipSelected: {
-    backgroundColor: Colors.primary + '25',
+    backgroundColor: Colors.primaryMuted,
     borderColor: Colors.primary,
     borderWidth: 1,
   },
@@ -782,7 +791,7 @@ const styles = StyleSheet.create({
     color: Colors.text.secondary,
   },
   entryTypeTextSelected: {
-    color: Colors.primary,
+    color: Colors.primaryDark,
     fontWeight: '700',
   },
   // Footer buttons follow FarmCreateModal.

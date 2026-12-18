@@ -3,6 +3,9 @@ const path = require('node:path');
 const { test } = require('node:test');
 const { loadTypeScript } = require('./helpers/load-typescript.cjs');
 
+// Real theme, so helpers that read state colors get every key they need.
+const { Colors } = loadTypeScript(path.resolve(__dirname, '../src/constants/config.ts'));
+
 test('locationsApi constructs correct endpoint URLs and query parameters', async () => {
   const requests = [];
   const fakeClient = {
@@ -41,7 +44,7 @@ test('locationsApi constructs correct endpoint URLs and query parameters', async
 
 test('location freshness distinguishes position timestamp from telemetry timestamp', () => {
   const { evaluateFreshness } = loadTypeScript(path.resolve(__dirname, '../src/utils/helpers.ts'), {
-    '../constants/config': { Colors: { text: { muted: '#999' } } },
+    '../constants/config': { Colors: { ...Colors, text: { ...Colors.text, muted: '#999' } } },
   });
 
   // Télémétrie toute récente mais fix GPS vieux d'une heure

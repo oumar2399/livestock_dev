@@ -56,8 +56,8 @@ const styles = StyleSheet.create({
   banner: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(243, 156, 18, 0.15)',
-    borderColor: 'rgba(243, 156, 18, 0.4)',
+    backgroundColor: Colors.severity.warning + '26',
+    borderColor: Colors.severity.warning + '66',
     borderWidth: 1,
     borderRadius: Radius.md,
     paddingHorizontal: Spacing.md,

@@ -126,8 +126,8 @@ export default function AppServSettings() {
               <TouchableOpacity style={[styles.runButton, runJobs.isPending && styles.disabled]}
                 onPress={confirmRun} disabled={runJobs.isPending}>
                 {runJobs.isPending
-                  ? <ActivityIndicator size="small" color="#fff" />
-                  : <Ionicons name="play" size={14} color="#fff" />}
+                  ? <ActivityIndicator size="small" color={Colors.onPrimary} />
+                  : <Ionicons name="play" size={14} color={Colors.onPrimary} />}
                 <Text style={styles.runText}>Run</Text>
               </TouchableOpacity>
             </View>
@@ -189,37 +189,37 @@ export default function AppServSettings() {
 }
 
 const styles = StyleSheet.create({
-  content: { padding: Spacing.base, paddingBottom: Spacing['3xl'] },
+  content: { paddingHorizontal: Spacing.lg, paddingTop: Spacing.base, paddingBottom: Spacing['3xl'] },
   readOnlyNotice: {
-    flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, padding: Spacing.md,
-    borderRadius: Radius.sm, borderWidth: 1, borderColor: Colors.border.default, backgroundColor: Colors.bg.elevated,
+    flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, padding: Spacing.base,
+    borderRadius: 14, borderWidth: 1, borderColor: Colors.severity.info + '30', backgroundColor: Colors.severity.info + '0F',
   },
   readOnlyText: { flex: 1, color: Colors.text.secondary, fontSize: Typography.sm, fontWeight: '600' },
-  sectionLabel: { fontSize: Typography.xs, fontWeight: '700', color: Colors.text.muted, marginTop: Spacing.lg, marginBottom: Spacing.sm },
+  sectionLabel: { fontSize: Typography.xs, fontWeight: '700', color: Colors.text.muted, letterSpacing: 0.5, marginTop: Spacing.lg, marginBottom: Spacing.sm, marginLeft: Spacing.xs },
   sectionHeading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: Spacing.lg },
-  group: { borderRadius: Radius.sm, borderWidth: 1, borderColor: Colors.border.default, backgroundColor: Colors.bg.card, overflow: 'hidden' },
-  statusRow: { minHeight: 46, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: Spacing.md, paddingHorizontal: Spacing.md, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: Colors.border.default },
+  group: { borderRadius: 16, borderWidth: 1, borderColor: Colors.border.default, backgroundColor: Colors.bg.card, overflow: 'hidden' },
+  statusRow: { minHeight: 50, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: Spacing.md, paddingHorizontal: Spacing.base, borderBottomWidth: 1, borderColor: Colors.bg.elevated },
   statusLabel: { color: Colors.text.secondary, fontSize: Typography.sm },
   statusValueWrap: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: Spacing.xs },
-  statusValue: { maxWidth: '80%', textAlign: 'right', color: Colors.text.primary, fontSize: Typography.xs, fontWeight: '700' },
+  statusValue: { maxWidth: '80%', textAlign: 'right', color: Colors.text.primary, fontSize: Typography.sm, fontWeight: '600' },
   statusDot: { width: 8, height: 8, borderRadius: 4 },
-  iconButton: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
+  iconButton: { width: 44, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   loader: { margin: Spacing.lg },
-  errorRow: { minHeight: 50, flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, padding: Spacing.md, borderRadius: Radius.sm, borderWidth: 1, borderColor: Colors.status.critical + '50' },
+  errorRow: { minHeight: 50, flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, padding: Spacing.md, borderRadius: 14, borderWidth: 1, borderColor: Colors.status.critical + '40', backgroundColor: Colors.status.critical + '0D' },
   errorText: { color: Colors.text.secondary, fontSize: Typography.sm },
-  runButton: { height: 34, minWidth: 72, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Spacing.xs, borderRadius: Radius.sm, backgroundColor: Colors.primary },
-  runText: { color: '#fff', fontSize: Typography.xs, fontWeight: '700' },
+  runButton: { height: 36, minWidth: 72, paddingHorizontal: Spacing.md, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Spacing.xs, borderRadius: Radius.md, backgroundColor: Colors.primary },
+  runText: { color: Colors.onPrimary, fontSize: Typography.sm, fontWeight: '600' },
   disabled: { opacity: 0.6 },
-  jobRow: { minHeight: 62, flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, padding: Spacing.md, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: Colors.border.default },
-  jobIcon: { width: 32, height: 32, borderRadius: Radius.sm, alignItems: 'center', justifyContent: 'center' },
+  jobRow: { minHeight: 62, flexDirection: 'row', alignItems: 'center', gap: Spacing.md, padding: Spacing.md, borderBottomWidth: 1, borderColor: Colors.bg.elevated },
+  jobIcon: { width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   jobBody: { flex: 1 },
-  jobTitle: { color: Colors.text.primary, fontSize: Typography.sm, fontWeight: '700' },
-  jobMeta: { color: Colors.text.muted, fontSize: Typography.xs, marginTop: 2 },
+  jobTitle: { color: Colors.text.primary, fontSize: Typography.base, fontWeight: '600' },
+  jobMeta: { color: Colors.text.secondary, fontSize: Typography.sm, marginTop: 2 },
   jobError: { color: Colors.status.critical, fontSize: Typography.xs, marginTop: 3 },
   jobStatus: { fontSize: Typography.xs, fontWeight: '700' },
   emptyText: { color: Colors.text.muted, fontSize: Typography.sm, padding: Spacing.md, textAlign: 'center' },
-  linkRow: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, paddingHorizontal: Spacing.md },
-  linkText: { flex: 1, color: Colors.text.primary, fontSize: Typography.sm, fontWeight: '600' },
-  logoutButton: { height: 48, marginTop: Spacing.xl, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Spacing.sm, borderRadius: Radius.sm, borderWidth: 1, borderColor: Colors.status.critical + '60' },
-  logoutText: { color: Colors.status.critical, fontWeight: '700' },
+  linkRow: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: Spacing.md, paddingHorizontal: Spacing.base },
+  linkText: { flex: 1, color: Colors.text.primary, fontSize: Typography.base, fontWeight: '500' },
+  logoutButton: { height: 48, marginTop: Spacing.xl, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Spacing.sm, borderRadius: 14, borderWidth: 1, borderColor: Colors.status.critical + '40', backgroundColor: Colors.status.critical + '0D' },
+  logoutText: { color: Colors.status.critical, fontSize: Typography.base, fontWeight: '600' },
 });

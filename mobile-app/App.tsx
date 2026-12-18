@@ -32,7 +32,7 @@ export default function App() {
       <SafeAreaProvider>
         <QueryClientProvider client={queryClient}>
           <NavigationContainer>
-            <StatusBar style="light" backgroundColor={Colors.bg.primary} />
+            <StatusBar style="dark" backgroundColor={Colors.bg.primary} />
             <RootNavigator />
           </NavigationContainer>
           <DialogHost />

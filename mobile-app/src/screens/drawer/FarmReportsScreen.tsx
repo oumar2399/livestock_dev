@@ -426,10 +426,10 @@ function FarmReportsWorkspace({ farmId }: { farmId: number }) {
                   disabled={exportDisabled}
                 >
                   {exportMutation.isPending ? (
-                    <ActivityIndicator color="#FFF" />
+                    <ActivityIndicator color={Colors.onPrimary} />
                   ) : (
                     <>
-                      <Ionicons name="download-outline" size={20} color="#FFF" />
+                      <Ionicons name="download-outline" size={20} color={Colors.onPrimary} />
                       <Text style={styles.exportBtnText}>
                         Export {selectedDataset === 'farm_summary' ? 'Summary' : 'Quality'} CSV
                       </Text>
@@ -451,7 +451,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.bg.primary,
   },
   content: {
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.base,
     gap: Spacing.md,
   },
   centerState: {
@@ -474,11 +475,11 @@ const styles = StyleSheet.create({
   },
   card: {
     backgroundColor: Colors.bg.card,
-    borderRadius: Radius.md,
-    padding: Spacing.md,
+    borderRadius: 18,
+    padding: Spacing.base,
     borderWidth: 1,
     borderColor: Colors.border.default,
-    gap: Spacing.sm,
+    gap: Spacing.md,
   },
   cardHeaderRow: {
     flexDirection: 'row',
@@ -486,26 +487,28 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   cardTitle: {
-    fontSize: Typography.base,
-    fontWeight: '700',
+    fontSize: Typography.base + 1,
+    fontWeight: '600',
     color: Colors.text.primary,
   },
   subtext: {
-    fontSize: Typography.xs,
-    color: Colors.text.muted,
+    fontSize: Typography.sm,
+    color: Colors.text.secondary,
   },
   presetsRow: {
     flexDirection: 'row',
-    gap: Spacing.xs,
+    gap: Spacing.sm,
     marginTop: Spacing.xs,
   },
   presetBtn: {
     flex: 1,
-    paddingVertical: Spacing.xs,
+    minHeight: 40,
+    justifyContent: 'center',
     paddingHorizontal: Spacing.sm,
-    borderRadius: Radius.sm,
+    borderRadius: Radius.full,
     borderWidth: 1,
     borderColor: Colors.border.default,
+    backgroundColor: Colors.bg.card,
     alignItems: 'center',
   },
   presetBtnActive: {
@@ -513,12 +516,12 @@ const styles = StyleSheet.create({
     borderColor: Colors.primary,
   },
   presetText: {
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
     color: Colors.text.secondary,
     fontWeight: '600',
   },
   presetTextActive: {
-    color: '#FFF',
+    color: Colors.onPrimary,
   },
   customDateRow: {
     flexDirection: 'row',
@@ -529,17 +532,18 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   dateLabel: {
-    fontSize: Typography.xs,
-    color: Colors.text.muted,
-    marginBottom: 2,
+    fontSize: Typography.sm,
+    fontWeight: '600',
+    color: Colors.text.secondary,
+    marginBottom: 6,
   },
   dateInput: {
+    minHeight: 48,
     borderWidth: 1,
     borderColor: Colors.border.default,
-    borderRadius: Radius.sm,
-    paddingHorizontal: Spacing.sm,
-    paddingVertical: 6,
-    fontSize: Typography.sm,
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    fontSize: Typography.base,
     color: Colors.text.primary,
     backgroundColor: Colors.bg.input,
   },
@@ -550,14 +554,14 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     fontSize: Typography.sm,
-    color: Colors.text.muted,
+    color: Colors.text.secondary,
   },
   errorBox: {
     padding: Spacing.md,
-    backgroundColor: 'rgba(231, 76, 60, 0.15)',
-    borderRadius: Radius.sm,
+    backgroundColor: Colors.severity.critical + '0F',
+    borderRadius: 14,
     borderWidth: 1,
-    borderColor: Colors.severity.critical,
+    borderColor: Colors.severity.critical + '40',
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.sm,
@@ -576,16 +580,16 @@ const styles = StyleSheet.create({
   metricItem: {
     flex: 1,
     minWidth: '45%',
-    backgroundColor: Colors.bg.elevated,
-    padding: Spacing.sm,
-    borderRadius: Radius.sm,
-    borderWidth: 1,
-    borderColor: Colors.border.default,
+    backgroundColor: Colors.bg.primary,
+    padding: Spacing.md,
+    borderRadius: 12,
   },
   metricLabel: {
     fontSize: Typography.xs,
-    color: Colors.text.muted,
+    fontWeight: '600',
+    color: Colors.text.secondary,
     textTransform: 'uppercase',
+    letterSpacing: 0.4,
   },
   metricValue: {
     fontSize: Typography.xl,
@@ -594,20 +598,20 @@ const styles = StyleSheet.create({
     marginVertical: 2,
   },
   metricSub: {
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
     color: Colors.text.secondary,
   },
   statusBadge: {
-    paddingHorizontal: Spacing.sm,
-    paddingVertical: 2,
-    borderRadius: Radius.sm,
-    backgroundColor: Colors.border.default,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: Radius.full,
+    backgroundColor: Colors.bg.elevated,
   },
   statusBadgeGreen: {
     backgroundColor: Colors.primaryMuted,
   },
   statusBadgeYellow: {
-    backgroundColor: 'rgba(243, 156, 18, 0.2)',
+    backgroundColor: Colors.status.warning + '33',
   },
   statusBadgeText: {
     fontSize: Typography.xs,
@@ -615,42 +619,43 @@ const styles = StyleSheet.create({
     color: Colors.text.primary,
   },
   subCard: {
-    backgroundColor: Colors.bg.elevated,
-    padding: Spacing.sm,
-    borderRadius: Radius.sm,
+    backgroundColor: Colors.bg.primary,
+    padding: Spacing.md,
+    borderRadius: 12,
     gap: 4,
     marginTop: Spacing.xs,
   },
   subCardTitle: {
-    fontSize: Typography.xs,
-    fontWeight: '700',
+    fontSize: Typography.sm,
+    fontWeight: '600',
     color: Colors.text.primary,
   },
   subCardText: {
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
     color: Colors.text.secondary,
   },
   subCardWarning: {
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
     color: Colors.severity.critical,
     fontWeight: '600',
   },
   limitationsBox: {
-    backgroundColor: Colors.bg.elevated,
-    padding: Spacing.sm,
-    borderRadius: Radius.sm,
-    borderLeftWidth: 3,
-    borderLeftColor: Colors.primary,
-    gap: 2,
+    backgroundColor: Colors.severity.info + '0F',
+    padding: Spacing.md,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: Colors.severity.info + '30',
+    gap: 4,
     marginTop: Spacing.xs,
   },
   limitationsTitle: {
-    fontSize: Typography.xs,
-    fontWeight: '700',
+    fontSize: Typography.sm,
+    fontWeight: '600',
     color: Colors.text.primary,
   },
   limitationItem: {
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
+    lineHeight: 19,
     color: Colors.text.secondary,
   },
   untimedCount: {
@@ -659,34 +664,36 @@ const styles = StyleSheet.create({
     color: Colors.text.primary,
   },
   untimedLabel: {
-    fontSize: Typography.xs,
-    color: Colors.text.muted,
+    fontSize: Typography.sm,
+    color: Colors.text.secondary,
     fontStyle: 'italic',
   },
   datasetTabs: {
     flexDirection: 'row',
-    gap: Spacing.xs,
+    gap: Spacing.sm,
     marginBottom: Spacing.sm,
   },
   datasetTab: {
     flex: 1,
-    paddingVertical: Spacing.xs,
+    minHeight: 40,
+    justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: Radius.sm,
+    borderRadius: Radius.full,
     borderWidth: 1,
     borderColor: Colors.border.default,
+    backgroundColor: Colors.bg.card,
   },
   datasetTabActive: {
     backgroundColor: Colors.primary,
     borderColor: Colors.primary,
   },
   datasetTabText: {
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
     color: Colors.text.secondary,
     fontWeight: '600',
   },
   datasetTabTextActive: {
-    color: '#FFF',
+    color: Colors.onPrimary,
   },
   previewContainer: {
     gap: Spacing.md,
@@ -695,17 +702,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: Spacing.xs,
+    gap: Spacing.sm,
     backgroundColor: Colors.primary,
-    paddingVertical: Spacing.sm,
-    borderRadius: Radius.sm,
+    minHeight: 48,
+    borderRadius: 14,
   },
   exportBtnDisabled: {
     opacity: 0.6,
   },
   exportBtnText: {
-    fontSize: Typography.sm,
-    color: '#FFF',
+    fontSize: Typography.base,
+    color: Colors.onPrimary,
     fontWeight: '600',
   },
 });

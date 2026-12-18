@@ -78,7 +78,7 @@ export default function ReportPreviewTable({ preview }: { preview: ReportPreview
 }
 
 const styles = StyleSheet.create({
-  table: { borderWidth: 1, borderColor: Colors.border.default, borderRadius: 6, overflow: 'hidden', marginTop: 12 },
+  table: { borderWidth: 1, borderColor: Colors.border.default, borderRadius: 12, overflow: 'hidden', marginTop: 12 },
   row: { flexDirection: 'row', minHeight: 40, alignItems: 'stretch', borderBottomWidth: 1, borderBottomColor: Colors.border.default },
   header: { backgroundColor: Colors.bg.elevated, minHeight: 44 },
   heading: {
@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10, paddingVertical: 7, alignSelf: 'center',
   },
   index: { width: INDEX_WIDTH, textAlign: 'center', paddingHorizontal: 4, alignSelf: 'center' },
-  alternate: { backgroundColor: Colors.bg.card },
+  alternate: { backgroundColor: Colors.bg.primary },
   cell: { justifyContent: 'center', paddingHorizontal: 10, paddingVertical: 6, borderLeftWidth: 1, borderLeftColor: Colors.border.default },
   value: { color: Colors.text.secondary, fontSize: Typography.xs, lineHeight: 16 },
   fullValue: { color: Colors.text.primary, fontSize: Typography.sm, lineHeight: 21 },

@@ -74,11 +74,11 @@ export interface CollarStatus {
 /** Status of the collar (device), never of the animal. */
 export function collarStatus(deviceStatus?: string | null): CollarStatus {
   const raw = (deviceStatus ?? 'unknown').toLowerCase();
-  if (raw === 'active') return { state: 'active', label: 'Collar active', color: '#27AE60' };
-  if (raw === 'lost') return { state: 'lost', label: 'Collar lost', color: '#E74C3C' };
-  if (raw === 'maintenance') return { state: 'maintenance', label: 'Collar in maintenance', color: '#9B59B6' };
-  if (raw === 'retired' || raw === 'revoked') return { state: 'retired', label: 'Collar retired', color: '#7F8C8D' };
-  return { state: 'unknown', label: 'Collar unknown', color: '#95A5A6' };
+  if (raw === 'active') return { state: 'active', label: 'Collar active', color: Colors.status.healthy };
+  if (raw === 'lost') return { state: 'lost', label: 'Collar lost', color: Colors.severity.critical };
+  if (raw === 'maintenance') return { state: 'maintenance', label: 'Collar in maintenance', color: Colors.accent.purple };
+  if (raw === 'retired' || raw === 'revoked') return { state: 'retired', label: 'Collar retired', color: Colors.status.offline };
+  return { state: 'unknown', label: 'Collar unknown', color: Colors.status.unknown };
 }
 
 /**
@@ -90,7 +90,7 @@ export function animalCollarStatus(
   devices: { id: string; status: string }[] | undefined,
   telemetryStatus?: string | null,
 ): CollarStatus {
-  if (!assignedDevice) return { state: 'unknown', label: 'No collar', color: '#95A5A6' };
+  if (!assignedDevice) return { state: 'unknown', label: 'No collar', color: Colors.status.unknown };
   const device = devices?.find((item) => item.id === assignedDevice);
   return collarStatus(device?.status ?? telemetryStatus);
 }
@@ -104,9 +104,9 @@ export interface CollarMarkerStyle {
 
 /** Map marker look from the collar (device) status; an active collar keeps the behaviour colour. */
 export function collarMarkerStyle(state: DeviceState, baseColor: string): CollarMarkerStyle {
-  if (state === 'lost') return { color: '#E74C3C', dashed: true, badge: 'lost', opacity: 1 };
-  if (state === 'maintenance') return { color: '#7F8C8D', dashed: false, badge: 'maintenance', opacity: 1 };
-  if (state === 'retired' || state === 'revoked') return { color: '#7F8C8D', dashed: false, badge: null, opacity: 0.5 };
+  if (state === 'lost') return { color: Colors.severity.critical, dashed: true, badge: 'lost', opacity: 1 };
+  if (state === 'maintenance') return { color: Colors.status.offline, dashed: false, badge: 'maintenance', opacity: 1 };
+  if (state === 'retired' || state === 'revoked') return { color: Colors.status.offline, dashed: false, badge: null, opacity: 0.5 };
   return { color: baseColor, dashed: false, badge: null, opacity: 1 };
 }
 
@@ -170,7 +170,7 @@ export function evaluateFreshness(params: {
   let telemetryFreshness: TelemetryFreshness = 'silent';
   let telemetryAgeMinutes: number | null = null;
   let telemetryLabel = 'No telemetry';
-  let telemetryColor = '#95A5A6'; // Gris
+  let telemetryColor: string = Colors.status.unknown; // Gris
 
   if (telemetryTime) {
     const diffMs = Date.now() - new Date(telemetryTime).getTime();
@@ -179,16 +179,16 @@ export function evaluateFreshness(params: {
     if (telemetryAgeMinutes < FRESH_TELEMETRY_MINUTES) {
       telemetryFreshness = 'recent';
       telemetryLabel = telemetryAgeMinutes === 0 ? 'Recent (< 1 min)' : `Recent (${telemetryAgeMinutes} min ago)`;
-      telemetryColor = '#27AE60'; // Vert
+      telemetryColor = Colors.status.healthy; // Vert
     } else if (telemetryAgeMinutes < STALE_TELEMETRY_MINUTES) {
       telemetryFreshness = 'stale';
       telemetryLabel = `Stale (${telemetryAgeMinutes} min ago)`;
-      telemetryColor = '#F39C12'; // Orange
+      telemetryColor = Colors.status.warning; // Orange
     } else {
       telemetryFreshness = 'silent';
       const hours = Math.floor(telemetryAgeMinutes / 60);
       telemetryLabel = hours > 0 ? `Silent (${hours}h ago)` : `Silent (${telemetryAgeMinutes} min ago)`;
-      telemetryColor = '#95A5A6'; // Gris
+      telemetryColor = Colors.status.unknown; // Gris
     }
   }
 
@@ -197,7 +197,7 @@ export function evaluateFreshness(params: {
   const satCount = satellites ?? 0;
   let gpsStatus: GpsFixStatus = 'no_fix';
   let gpsLabel = 'No GPS fix';
-  let gpsColor = '#95A5A6';
+  let gpsColor: string = Colors.status.unknown;
 
   if (hasCoords) {
     const positionAge = positionTime ? Date.now() - new Date(positionTime).getTime() : NaN;
@@ -208,12 +208,12 @@ export function evaluateFreshness(params: {
     } else if (satellites !== null && satellites !== undefined && satCount < 4) {
       gpsStatus = 'weak_fix';
       gpsLabel = `Weak fix (${satCount} sats)`;
-      gpsColor = '#E67E22'; // Orange foncé
+      gpsColor = Colors.status.warning; // Orange foncé
     } else {
       gpsStatus = 'fix';
       const posAge = positionTime ? timeAgo(positionTime) : null;
       gpsLabel = posAge ? `Fix ${posAge}` : 'GPS Fix valid';
-      gpsColor = '#27AE60';
+      gpsColor = Colors.status.healthy;
     }
   }
 
@@ -449,7 +449,7 @@ export function formatCoords(lat: number | null, lon: number | null): string {
  */
 export function confidenceColor(confidence: number | null | undefined): string {
   if (confidence == null) return Colors.text.muted;
-  if (confidence >= 0.8) return '#27AE60'; // Green
-  if (confidence >= 0.5) return '#F39C12'; // Orange
-  return '#E74C3C'; // Red
+  if (confidence >= 0.8) return Colors.status.healthy; // Green
+  if (confidence >= 0.5) return Colors.status.warning; // Orange
+  return Colors.severity.critical; // Red
 }

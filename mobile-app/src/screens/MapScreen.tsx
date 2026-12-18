@@ -176,7 +176,7 @@ function AnimalMarker({
         {/* Collar badge first (wrench = maintenance, ? = lost), else the isolation "!" */}
         {look.badge === 'maintenance' ? (
           <View style={[styles.isolatedBadge, { backgroundColor: look.color }]}>
-            <Ionicons name="construct" size={9} color="#fff" />
+            <Ionicons name="construct" size={9} color={Colors.onPrimary} />
           </View>
         ) : look.badge === 'lost' ? (
           <View style={styles.isolatedBadge}>
@@ -278,7 +278,7 @@ function AnimalInfoSheet({
       {/* Bannière collier perdu / matériel seul (Lot B) */}
       {isLostOrEquipmentOnly && (
         <View style={styles.lostCollarMapBanner}>
-          <Ionicons name="alert-circle-outline" size={16} color="#E67E22" />
+          <Ionicons name="alert-circle-outline" size={16} color={Colors.status.warning} />
           <Text style={styles.lostCollarMapText}>
             {point.device_status === 'lost'
               ? 'Collar lost — this is the collar\'s position, not the animal\'s.'
@@ -342,7 +342,7 @@ function AnimalInfoSheet({
             <Ionicons
               name={showTrack ? 'trail-sign' : 'trail-sign-outline'}
               size={16}
-              color={showTrack ? '#fff' : Colors.primary}
+              color={showTrack ? Colors.onPrimary : Colors.primary}
             />
             <Text style={[styles.trackToggleBtnText, showTrack && styles.trackToggleBtnTextActive]}>
               {showTrack ? 'Hide track' : 'Show GPS track'}
@@ -405,7 +405,7 @@ function AnimalInfoSheet({
       <View style={styles.infoFooter}>
         <TouchableOpacity style={styles.infoDetailBtn} onPress={() => onNavigate(point.animal_id)}>
           <Text style={styles.infoDetailBtnText}>View full profile</Text>
-          <Ionicons name="arrow-forward" size={16} color={Colors.primary} />
+          <Ionicons name="arrow-forward" size={16} color={Colors.onPrimary} />
         </TouchableOpacity>
       </View>
     </View>
@@ -502,12 +502,12 @@ export default function MapScreen() {
   }, [data]);
 
   const mapFreshness = useMemo(() => {
-    if (!mostRecentTimestamp) return { label: 'No fix', color: '#95A5A6', isRecent: false };
+    if (!mostRecentTimestamp) return { label: 'No fix', color: Colors.status.unknown, isRecent: false };
     const diffMin = Math.floor((Date.now() - mostRecentTimestamp) / 60000);
-    if (diffMin < 5) return { label: diffMin === 0 ? 'Recent (< 1m)' : `Recent (${diffMin}m)`, color: '#27AE60', isRecent: true };
-    if (diffMin < 30) return { label: `Stale (${diffMin}m)`, color: '#F39C12', isRecent: false };
+    if (diffMin < 5) return { label: diffMin === 0 ? 'Recent (< 1m)' : `Recent (${diffMin}m)`, color: Colors.status.healthy, isRecent: true };
+    if (diffMin < 30) return { label: `Stale (${diffMin}m)`, color: Colors.status.warning, isRecent: false };
     const hours = Math.floor(diffMin / 60);
-    return { label: hours > 0 ? `Last fix ${hours}h ago` : `Last fix ${diffMin}m ago`, color: '#95A5A6', isRecent: false };
+    return { label: hours > 0 ? `Last fix ${hours}h ago` : `Last fix ${diffMin}m ago`, color: Colors.status.unknown, isRecent: false };
   }, [mostRecentTimestamp]);
 
   const { data: devices } = useFarmDevices();
@@ -798,14 +798,14 @@ export default function MapScreen() {
             onPress={() => setSelectedAnimal(p)}
           >
             <View style={styles.markerContainer}>
-              <View style={[styles.markerOuter, { borderColor: '#9B59B6' }]}>
-                <View style={[styles.markerInner, { backgroundColor: '#9B59B6' }]}>
+              <View style={[styles.markerOuter, { borderColor: Colors.accent.purple }]}>
+                <View style={[styles.markerInner, { backgroundColor: Colors.accent.purple }]}>
                   <Text style={styles.markerInitial}>
                     {p.animal_name[0].toUpperCase()}
                   </Text>
                 </View>
               </View>
-              <View style={[styles.markerTail, { backgroundColor: '#9B59B6' }]} />
+              <View style={[styles.markerTail, { backgroundColor: Colors.accent.purple }]} />
             </View>
           </Marker>
         ))}
@@ -818,8 +818,8 @@ export default function MapScreen() {
             onPress={() => setSelectedAnimal(p)}
           >
             <View style={styles.markerContainer}>
-              <View style={[styles.markerOuter, styles.markerDashed, { borderColor: '#E74C3C' }]}>
-                <Ionicons name="hardware-chip-outline" size={18} color="#E74C3C" />
+              <View style={[styles.markerOuter, styles.markerDashed, { borderColor: Colors.severity.critical }]}>
+                <Ionicons name="hardware-chip-outline" size={18} color={Colors.severity.critical} />
               </View>
               <Text style={styles.collarMarkerLabel}>{collarMarkerLabel(p.device_id, p.device_status)}</Text>
             </View>
@@ -829,10 +829,10 @@ export default function MapScreen() {
         {focusPosition && (
           <Marker coordinate={{ latitude: focusPosition.latitude, longitude: focusPosition.longitude }}>
             <View style={styles.markerContainer}>
-              <View style={[styles.markerOuter, styles.markerDashed, { borderColor: '#F39C12' }]}>
-                <Ionicons name="locate-outline" size={18} color="#F39C12" />
+              <View style={[styles.markerOuter, styles.markerDashed, { borderColor: Colors.status.warning }]}>
+                <Ionicons name="locate-outline" size={18} color={Colors.status.warning} />
               </View>
-              <Text style={[styles.collarMarkerLabel, { color: '#F39C12' }]}>{focusPosition.label}</Text>
+              <Text style={[styles.collarMarkerLabel, { color: Colors.status.warning }]}>{focusPosition.label}</Text>
             </View>
           </Marker>
         )}
@@ -843,7 +843,7 @@ export default function MapScreen() {
             latitude: pt.latitude,
             longitude: pt.longitude,
           }));
-          const strokeColor = segment.quality === 'reliable' ? '#2E86DE' : '#E67E22';
+          const strokeColor = segment.quality === 'reliable' ? Colors.severity.info : Colors.status.warning;
 
           return (
             <Polyline
@@ -869,7 +869,7 @@ export default function MapScreen() {
                   { latitude: p1.latitude, longitude: p1.longitude },
                   { latitude: p2.latitude, longitude: p2.longitude },
                 ]}
-                strokeColor="#BDC3C7"
+                strokeColor={Colors.text.disabled}
                 strokeWidth={1.5}
                 lineDashPattern={[4, 4]}
               />
@@ -884,7 +884,7 @@ export default function MapScreen() {
             anchor={{ x: 0.5, y: 0.5 }}
           >
             <View style={styles.trackStartMarker}>
-              <Ionicons name="flag" size={14} color="#27AE60" />
+              <Ionicons name="flag" size={14} color={Colors.status.healthy} />
             </View>
           </Marker>
         )}
@@ -910,7 +910,7 @@ export default function MapScreen() {
               style={styles.distantBtn}
               onPress={() => { setShowDistantSheet(true); setSelectedAnimal(null); setSelectedCluster(null); }}
             >
-              <Ionicons name="navigate-outline" size={12} color="#9B59B6" />
+              <Ionicons name="navigate-outline" size={12} color={Colors.accent.purple} />
               <Text style={styles.distantBtnText}>
                 {distantAnimals.length} Away
               </Text>
@@ -1033,14 +1033,14 @@ export default function MapScreen() {
                 }, 600);
               }}
             >
-              <View style={[styles.clusterItemAvatar, { backgroundColor: '#9B59B620' }]}>
-                <Text style={[styles.clusterItemInitial, { color: '#9B59B6' }]}>
+              <View style={[styles.clusterItemAvatar, { backgroundColor: Colors.accent.purple + '20' }]}>
+                <Text style={[styles.clusterItemInitial, { color: Colors.accent.purple }]}>
                   {p.animal_name[0].toUpperCase()}
                 </Text>
               </View>
               <View style={styles.clusterItemInfo}>
                 <Text style={styles.clusterItemName}>{p.animal_name}</Text>
-                <Text style={{ fontSize: Typography.xs, color: '#9B59B6' }}>
+                <Text style={{ fontSize: Typography.xs, color: Colors.accent.purple }}>
                   {p._distanceKm} km from herd
                 </Text>
               </View>
@@ -1056,15 +1056,24 @@ export default function MapScreen() {
 
 // ─── Styles ──────────────────────────────────────────────────────────────────
 
+// Soft lift for controls floating over the satellite map.
+const floating = {
+  shadowColor: Colors.text.primary,
+  shadowOpacity: 0.15,
+  shadowRadius: 4,
+  shadowOffset: { width: 0, height: 1 },
+  elevation: 3,
+} as const;
+
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: Colors.bg.primary },
 
   headerOverlay: { position: 'absolute', top: 0, left: 0, right: 0, alignItems: 'center', paddingHorizontal: Spacing.base },
   headerCard: {
     flexDirection: 'row', alignItems: 'center',
-    backgroundColor: 'rgba(13,27,42,0.92)', borderRadius: Radius.full,
-    paddingHorizontal: Spacing.base, paddingVertical: Spacing.sm,
-    gap: Spacing.sm, borderWidth: 1, borderColor: Colors.border.default,
+    backgroundColor: Colors.bg.card, borderRadius: 14,
+    minHeight: 44, paddingHorizontal: Spacing.base,
+    gap: Spacing.sm, ...floating,
   },
   headerText: { fontSize: Typography.sm, color: Colors.text.primary, fontWeight: '600' },
   liveIndicator: { flexDirection: 'row', alignItems: 'center', gap: 4 },
@@ -1082,56 +1091,57 @@ const styles = StyleSheet.create({
     position: 'absolute', alignSelf: 'center', left: '50%',
     transform: [{ translateX: -60 }],
     flexDirection: 'row',
-    backgroundColor: 'rgba(13,27,42,0.92)', borderRadius: Radius.full,
-    borderWidth: 1, borderColor: Colors.border.default, padding: 3,
+    backgroundColor: Colors.bg.card, borderRadius: Radius.full,
+    padding: 3, ...floating,
   },
-  modeBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 5, borderRadius: Radius.full },
-  modeBtnActive: { backgroundColor: Colors.primary + '20' },
-  modeBtnText: { fontSize: Typography.xs, color: Colors.text.muted, fontWeight: '600' },
+  modeBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 12, minHeight: 30, borderRadius: Radius.full },
+  modeBtnActive: { backgroundColor: Colors.primaryMuted },
+  modeBtnText: { fontSize: Typography.xs, color: Colors.text.secondary, fontWeight: '600' },
 
   fabContainer: { position: 'absolute', right: Spacing.base, gap: Spacing.sm },
   fab: {
-    width: 44, height: 44, borderRadius: Radius.full,
-    backgroundColor: 'rgba(13,27,42,0.92)', alignItems: 'center', justifyContent: 'center',
-    borderWidth: 1, borderColor: Colors.border.default,
+    width: 44, height: 44, borderRadius: 14,
+    backgroundColor: Colors.bg.card, alignItems: 'center', justifyContent: 'center',
+    ...floating,
   },
 
   legend: {
     position: 'absolute', left: Spacing.base,
-    backgroundColor: 'rgba(13,27,42,0.92)', borderRadius: Radius.md,
-    padding: Spacing.sm, gap: 6, borderWidth: 1, borderColor: Colors.border.default,
+    backgroundColor: Colors.bg.overlay, borderRadius: Radius.lg,
+    paddingVertical: Spacing.sm, paddingHorizontal: Spacing.md, gap: 6, ...floating,
   },
   legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  legendDot: { width: 8, height: 8, borderRadius: 4 },
-  legendText: { fontSize: Typography.xs, color: Colors.text.secondary },
+  legendDot: { width: 9, height: 9, borderRadius: 5 },
+  legendText: { fontSize: Typography.xs, fontWeight: '600', color: Colors.text.primary },
 
   // Marqueur individuel
   markerContainer: { alignItems: 'center' },
   markerDashed: { borderStyle: 'dashed' },
-  collarMarkerLabel: { marginTop: 2, fontSize: 10, fontWeight: '700', color: '#E74C3C', backgroundColor: 'rgba(13,27,42,0.85)', paddingHorizontal: 4, borderRadius: 4 },
-  markerOuter: { width: 38, height: 38, borderRadius: 19, borderWidth: 2.5, backgroundColor: 'rgba(13,27,42,0.85)', alignItems: 'center', justifyContent: 'center' },
+  collarMarkerLabel: { marginTop: 2, fontSize: 10, fontWeight: '700', color: Colors.severity.critical, backgroundColor: Colors.bg.overlay, paddingHorizontal: 4, borderRadius: 4 },
+  markerOuter: { width: 38, height: 38, borderRadius: 19, borderWidth: 2.5, backgroundColor: Colors.bg.card, alignItems: 'center', justifyContent: 'center', ...floating },
   markerInner: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  markerInitial: { color: '#fff', fontWeight: '700', fontSize: 13 },
+  markerInitial: { color: Colors.onPrimary, fontWeight: '700', fontSize: 13 },
   markerTail: { width: 2.5, height: 8, borderRadius: 1 },
   isolatedHalo: { position: 'absolute', width: 50, height: 50, borderRadius: 25, backgroundColor: Colors.severity.critical + '25', top: -6, left: -6 },
   isolatedBadge: { position: 'absolute', top: -4, right: -4, width: 16, height: 16, borderRadius: 8, backgroundColor: Colors.severity.critical, alignItems: 'center', justifyContent: 'center' },
-  isolatedBadgeText: { color: '#fff', fontSize: 10, fontWeight: '900' },
+  isolatedBadgeText: { color: Colors.onPrimary, fontSize: 10, fontWeight: '900' },
 
   // Cluster
   clusterContainer: { alignItems: 'center' },
-  clusterOuter: { width: 50, height: 50, borderRadius: 25, borderWidth: 2.5, backgroundColor: 'rgba(13,27,42,0.9)', alignItems: 'center', justifyContent: 'center' },
+  clusterOuter: { width: 50, height: 50, borderRadius: 25, borderWidth: 2.5, backgroundColor: Colors.bg.card, alignItems: 'center', justifyContent: 'center', ...floating },
   clusterInner: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
-  clusterCount: { color: '#fff', fontWeight: '800', fontSize: 14, lineHeight: 16 },
+  clusterCount: { color: Colors.onPrimary, fontWeight: '800', fontSize: 14, lineHeight: 16 },
   clusterLabel: { fontSize: 8 },
 
   // Info sheet
   infoSheet: {
     position: 'absolute', bottom: 0, left: 0, right: 0,
-    backgroundColor: Colors.bg.card, borderTopLeftRadius: Radius.xl, borderTopRightRadius: Radius.xl,
-    padding: Spacing.base, paddingBottom: Spacing['2xl'],
-    borderTopWidth: 1, borderColor: Colors.border.default,
+    backgroundColor: Colors.bg.card, borderTopLeftRadius: 24, borderTopRightRadius: 24,
+    paddingTop: 10, paddingHorizontal: Spacing.lg, paddingBottom: Spacing['2xl'],
+    shadowColor: Colors.text.primary, shadowOpacity: 0.1, shadowRadius: 16,
+    shadowOffset: { width: 0, height: -4 }, elevation: 12,
   },
-  infoSheetHandle: { width: 36, height: 4, borderRadius: 2, backgroundColor: Colors.border.default, alignSelf: 'center', marginBottom: Spacing.base },
+  infoSheetHandle: { width: 40, height: 4, borderRadius: 4, backgroundColor: Colors.text.disabled, alignSelf: 'center', marginBottom: Spacing.md },
   isolationBanner: {
     flexDirection: 'row', alignItems: 'center', gap: Spacing.sm,
     backgroundColor: Colors.severity.critical + '15', borderRadius: Radius.md,
@@ -1140,50 +1150,53 @@ const styles = StyleSheet.create({
   },
   isolationText: { fontSize: Typography.xs, color: Colors.severity.critical, fontWeight: '600' },
   infoSheetHeader: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, marginBottom: Spacing.base },
-  infoAnimalAvatar: { width: 46, height: 46, borderRadius: Radius.full, alignItems: 'center', justifyContent: 'center' },
-  infoAvatarText: { fontWeight: '700', fontSize: Typography.lg },
+  infoAnimalAvatar: { width: 44, height: 44, borderRadius: Radius.full, alignItems: 'center', justifyContent: 'center' },
+  infoAvatarText: { fontWeight: '700', fontSize: Typography.md },
   infoSheetTitle: { flex: 1 },
-  infoAnimalName: { fontSize: Typography.md, fontWeight: '700', color: Colors.text.primary },
-  infoDeviceId: { fontSize: Typography.xs, color: Colors.text.muted, marginTop: 2 },
-  infoStats: { flexDirection: 'row', justifyContent: 'space-around', backgroundColor: Colors.bg.elevated, borderRadius: Radius.lg, padding: Spacing.md, marginBottom: Spacing.md },
+  infoAnimalName: { fontSize: Typography.md, fontWeight: '600', color: Colors.text.primary },
+  infoDeviceId: { fontSize: Typography.sm, color: Colors.text.secondary, marginTop: 2 },
+  infoStats: { flexDirection: 'row', justifyContent: 'space-around', backgroundColor: Colors.bg.primary, borderRadius: 12, padding: Spacing.md, marginBottom: Spacing.md },
   infoStat: { alignItems: 'center', gap: 6 },
-  infoStatIcon: { width: 40, height: 40, borderRadius: Radius.md, alignItems: 'center', justifyContent: 'center' },
-  infoStatLabel: { fontSize: Typography.xs, color: Colors.text.muted },
-  infoStatValue: { fontSize: Typography.sm, fontWeight: '700', color: Colors.text.primary },
+  infoStatIcon: { width: 36, height: 36, borderRadius: Radius.md, alignItems: 'center', justifyContent: 'center' },
+  infoStatLabel: { fontSize: Typography.xs, color: Colors.text.secondary },
+  infoStatValue: { fontSize: Typography.base, fontWeight: '600', color: Colors.text.primary },
   infoFooter: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   infoUpdated: { fontSize: Typography.xs, color: Colors.text.muted },
-  infoDetailBtn: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  infoDetailBtnText: { color: Colors.primary, fontWeight: '600', fontSize: Typography.sm },
+  infoDetailBtn: {
+    flex: 1, minHeight: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
+    backgroundColor: Colors.primary, borderRadius: 14,
+  },
+  infoDetailBtnText: { color: Colors.onPrimary, fontWeight: '600', fontSize: Typography.base },
 
   // Cluster sheet
   clusterSheetHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: Spacing.md },
   clusterSheetTitle: { fontSize: Typography.md, fontWeight: '700', color: Colors.text.primary },
-  clusterItem: { flexDirection: 'row', alignItems: 'center', paddingVertical: Spacing.sm, borderBottomWidth: 1, borderBottomColor: Colors.border.default, gap: Spacing.sm },
+  clusterItem: { flexDirection: 'row', alignItems: 'center', minHeight: 52, paddingVertical: Spacing.sm, borderBottomWidth: 1, borderBottomColor: Colors.bg.elevated, gap: Spacing.md },
   clusterItemAvatar: { width: 36, height: 36, borderRadius: Radius.full, alignItems: 'center', justifyContent: 'center' },
   clusterItemInitial: { fontWeight: '700', fontSize: Typography.base },
   clusterItemInfo: { flex: 1 },
-  clusterItemName: { fontSize: Typography.sm, fontWeight: '600', color: Colors.text.primary },
+  clusterItemName: { fontSize: Typography.base, fontWeight: '600', color: Colors.text.primary },
   clusterItemState: { fontSize: Typography.xs, marginTop: 1 },
   clusterItemBattery: { fontSize: Typography.xs, color: Colors.text.muted },
 
   distantBtn: {
     flexDirection: 'row', alignItems: 'center', gap: 3,
-    backgroundColor: '#9B59B620',
+    backgroundColor: Colors.accent.purple + '20',
     paddingHorizontal: 6, paddingVertical: 2, borderRadius: Radius.full,
-    borderWidth: 1, borderColor: '#9B59B650',
+    borderWidth: 1, borderColor: Colors.accent.purple + '50',
   },
-  distantBtnText: { fontSize: Typography.xs, color: '#9B59B6', fontWeight: '700' },
+  distantBtnText: { fontSize: Typography.xs, color: Colors.accent.purple, fontWeight: '700' },
 
   // ── Trajectoire & Localisation (Lot B) ──
   trackStartMarker: {
     width: 28, height: 28, borderRadius: 14,
-    backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center',
-    borderWidth: 2, borderColor: '#27AE60',
+    backgroundColor: Colors.bg.card, alignItems: 'center', justifyContent: 'center',
+    borderWidth: 2, borderColor: Colors.status.healthy,
     shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.25, shadowRadius: 3, elevation: 4,
   },
   trackActionSection: {
-    backgroundColor: Colors.bg.elevated,
-    borderRadius: Radius.lg,
+    backgroundColor: Colors.bg.primary,
+    borderRadius: 12,
     padding: Spacing.sm,
     marginBottom: Spacing.sm,
     gap: Spacing.xs,
@@ -1199,11 +1212,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
     paddingHorizontal: Spacing.md,
-    paddingVertical: 7,
+    minHeight: 36,
     borderRadius: Radius.md,
-    backgroundColor: Colors.primary + '18',
+    backgroundColor: Colors.primaryMuted,
     borderWidth: 1,
-    borderColor: Colors.primary + '40',
+    borderColor: Colors.primaryMuted,
   },
   trackToggleBtnActive: {
     backgroundColor: Colors.primary,
@@ -1215,15 +1228,15 @@ const styles = StyleSheet.create({
     color: Colors.primary,
   },
   trackToggleBtnTextActive: {
-    color: '#fff',
+    color: Colors.onPrimary,
   },
   fitTrackBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    paddingHorizontal: Spacing.sm,
-    paddingVertical: 6,
-    borderRadius: Radius.sm,
+    paddingHorizontal: Spacing.md,
+    minHeight: 36,
+    borderRadius: Radius.md,
     backgroundColor: Colors.bg.card,
     borderWidth: 1,
     borderColor: Colors.border.default,
@@ -1240,9 +1253,10 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   periodChip: {
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: Radius.sm,
+    paddingHorizontal: 12,
+    minHeight: 30,
+    justifyContent: 'center',
+    borderRadius: Radius.full,
     backgroundColor: Colors.bg.card,
     borderWidth: 1,
     borderColor: Colors.border.default,
@@ -1257,7 +1271,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   periodChipTextActive: {
-    color: '#fff',
+    color: Colors.onPrimary,
     fontWeight: '700',
   },
   trackSummaryMeta: {
@@ -1290,17 +1304,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.xs,
-    backgroundColor: '#E67E2218',
+    backgroundColor: Colors.status.warning + '18',
     padding: Spacing.sm,
     borderRadius: Radius.md,
     marginBottom: Spacing.sm,
     borderWidth: 1,
-    borderColor: '#E67E2240',
+    borderColor: Colors.status.warning + '40',
   },
   lostCollarMapText: {
     flex: 1,
     fontSize: Typography.xs,
-    color: '#E67E22',
+    color: Colors.status.warning,
     fontWeight: '600',
   },
 });

@@ -7,7 +7,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { format, isMatch, subDays } from 'date-fns';
 
 import DrawerScreenBase from './DrawerScreenBase';
-import { Colors, Radius, Spacing, Typography } from '../../constants/config';
+import { Colors, Spacing, Typography } from '../../constants/config';
 import { useReportExport, useReportPreview } from '../../hooks/useReports';
 import ReportPreviewTable from '../../components/ReportPreviewTable';
 import KeyboardAwareForm from '../../components/KeyboardAwareForm';
@@ -156,7 +156,7 @@ function ReportsWorkspace({ farmId, farmName }: { farmId?: number; farmName: str
         <View style={styles.previewSection}>
           <View style={styles.previewHeading}>
             <View style={styles.previewLabel}>
-              <Ionicons name="eye-outline" size={19} color={Colors.primaryLight} />
+              <Ionicons name="eye-outline" size={19} color={Colors.primary} />
               <Text style={styles.previewTitle}>Data preview</Text>
             </View>
             {preview && <Text style={styles.rowCount}>
@@ -171,7 +171,7 @@ function ReportsWorkspace({ farmId, farmName }: { farmId?: number; farmName: str
             </View>
           ) : previewPending ? (
             <View style={styles.previewState} accessibilityLiveRegion="polite">
-              <ActivityIndicator color={Colors.primaryLight} />
+              <ActivityIndicator color={Colors.primary} />
               <Text style={styles.stateTitle}>Updating preview...</Text>
               <Text style={styles.hint}>Up to 20 rows will be loaded.</Text>
             </View>
@@ -183,7 +183,7 @@ function ReportsWorkspace({ farmId, farmName }: { farmId?: number; farmName: str
                 ? previewQuery.error.message : 'Unable to load data.'}</Text>
               <TouchableOpacity accessibilityRole="button" accessibilityLabel="Retry preview"
                 disabled={previewQuery.isFetching} onPress={() => void previewQuery.refetch()} style={styles.retryButton}>
-                <Ionicons name="refresh-outline" size={18} color={Colors.primaryLight} />
+                <Ionicons name="refresh-outline" size={18} color={Colors.primary} />
                 <Text style={styles.retryText}>Try again</Text>
               </TouchableOpacity>
             </View>
@@ -208,8 +208,8 @@ function ReportsWorkspace({ farmId, farmName }: { farmId?: number; farmName: str
           disabled={busy || previewQuery.isFetching || !preview?.rows.length}
         >
           {exportReport.isPending
-            ? <ActivityIndicator color="#fff" />
-            : <Ionicons name="download-outline" size={20} color="#fff" />}
+            ? <ActivityIndicator color={Colors.onPrimary} />
+            : <Ionicons name="download-outline" size={20} color={Colors.onPrimary} />}
           <Text style={styles.exportText}>{exportReport.isPending ? 'Preparing CSV...' : 'Export and share CSV'}</Text>
         </TouchableOpacity>
       </KeyboardAwareForm>
@@ -218,32 +218,32 @@ function ReportsWorkspace({ farmId, farmName }: { farmId?: number; farmName: str
 }
 
 const styles = StyleSheet.create({
-  content: { padding: Spacing.base, paddingBottom: Spacing['3xl'] },
-  sectionLabel: { fontSize: Typography.xs, fontWeight: '700', color: Colors.text.muted, marginBottom: Spacing.sm, marginTop: Spacing.md },
+  content: { paddingHorizontal: Spacing.lg, paddingTop: Spacing.base, paddingBottom: Spacing['3xl'] },
+  sectionLabel: { fontSize: Typography.xs, fontWeight: '700', color: Colors.text.muted, letterSpacing: 0.5, marginBottom: Spacing.sm, marginTop: Spacing.lg, marginLeft: Spacing.xs },
   datasetGrid: { gap: Spacing.sm },
-  datasetButton: { minHeight: 46, flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, paddingHorizontal: Spacing.md, borderRadius: Radius.sm, borderWidth: 1, borderColor: Colors.border.default, backgroundColor: Colors.bg.card },
+  datasetButton: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: Spacing.md, paddingHorizontal: Spacing.base, borderRadius: 14, borderWidth: 1, borderColor: Colors.border.default, backgroundColor: Colors.bg.card },
   datasetButtonActive: { borderColor: Colors.primary, backgroundColor: Colors.primaryMuted },
-  datasetText: { color: Colors.text.secondary, fontSize: Typography.sm, fontWeight: '600', flexShrink: 1 },
+  datasetText: { color: Colors.text.secondary, fontSize: Typography.base, fontWeight: '600', flexShrink: 1 },
   datasetTextActive: { color: Colors.text.primary },
   dateRow: { flexDirection: 'row', gap: Spacing.sm },
   field: { flex: 1 },
-  fieldLabel: { color: Colors.text.secondary, fontSize: Typography.xs, marginBottom: Spacing.xs },
-  input: { minHeight: 46, borderRadius: Radius.sm, borderWidth: 1, borderColor: Colors.border.default, backgroundColor: Colors.bg.input, color: Colors.text.primary, paddingHorizontal: Spacing.md, fontSize: Typography.sm },
-  hint: { color: Colors.text.muted, fontSize: Typography.xs, marginTop: Spacing.sm },
-  previewSection: { marginTop: Spacing.xl, padding: Spacing.md, borderRadius: Radius.sm,
+  fieldLabel: { color: Colors.text.secondary, fontSize: Typography.sm, fontWeight: '600', marginBottom: 6 },
+  input: { minHeight: 48, borderRadius: 12, borderWidth: 1, borderColor: Colors.border.default, backgroundColor: Colors.bg.input, color: Colors.text.primary, paddingHorizontal: 14, fontSize: Typography.base },
+  hint: { color: Colors.text.secondary, fontSize: Typography.sm, marginTop: Spacing.sm },
+  previewSection: { marginTop: Spacing.xl, padding: Spacing.base, borderRadius: 18,
     borderWidth: 1, borderColor: Colors.border.default, backgroundColor: Colors.bg.card },
   previewHeading: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: Spacing.sm },
   previewLabel: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
   previewTitle: { color: Colors.text.primary, fontSize: Typography.base, fontWeight: '700' },
-  rowCount: { color: Colors.text.secondary, fontSize: Typography.xs },
+  rowCount: { color: Colors.text.secondary, fontSize: Typography.sm },
   previewState: { minHeight: 150, paddingVertical: Spacing.xl, alignItems: 'center', justifyContent: 'center', gap: Spacing.sm },
   retryButton: { minHeight: 44, marginTop: Spacing.sm, paddingHorizontal: Spacing.md, flexDirection: 'row',
-    alignItems: 'center', justifyContent: 'center', gap: Spacing.sm, borderRadius: Radius.sm,
-    borderWidth: 1, borderColor: Colors.primary },
-  retryText: { color: Colors.primaryLight, fontSize: Typography.sm, fontWeight: '600' },
-  exportButton: { minHeight: 50, marginTop: Spacing.xl, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Spacing.sm, backgroundColor: Colors.primary, borderRadius: Radius.sm },
+    alignItems: 'center', justifyContent: 'center', gap: Spacing.sm, borderRadius: 12,
+    borderWidth: 1, borderColor: Colors.border.default, backgroundColor: Colors.bg.card },
+  retryText: { color: Colors.text.primary, fontSize: Typography.sm, fontWeight: '600' },
+  exportButton: { minHeight: 50, marginTop: Spacing.xl, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Spacing.sm, backgroundColor: Colors.primary, borderRadius: 14 },
   buttonDisabled: { opacity: 0.6 },
-  exportText: { color: '#fff', fontWeight: '700', fontSize: Typography.base },
+  exportText: { color: Colors.onPrimary, fontWeight: '600', fontSize: Typography.base },
   centerState: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: Spacing.md, padding: Spacing.xl },
   stateTitle: { color: Colors.text.secondary, fontSize: Typography.base, textAlign: 'center' },
 });

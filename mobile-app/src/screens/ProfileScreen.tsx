@@ -32,9 +32,9 @@ const ROLE_LABELS: Record<string, string> = {
 
 const ROLE_COLORS: Record<string, string> = {
   farmer: Colors.primary,
-  owner:  '#3498DB',
-  vet:    '#9B59B6',
-  admin:  '#E74C3C',
+  owner:  Colors.severity.info,
+  vet:    Colors.accent.purple,
+  admin:  Colors.severity.critical,
 };
 
 const ROLE_ICONS: Record<string, string> = {
@@ -298,7 +298,7 @@ export default function ProfileScreen() {
 
             {/* Edit button */}
             <TouchableOpacity style={styles.editBtn} onPress={() => setEditing(true)}>
-              <Ionicons name="create-outline" size={18} color="#fff" />
+              <Ionicons name="create-outline" size={18} color={Colors.onPrimary} />
               <Text style={styles.editBtnText}>Edit Profile</Text>
             </TouchableOpacity>
           </>
@@ -355,9 +355,9 @@ export default function ProfileScreen() {
               disabled={saving}
             >
               {saving
-                ? <ActivityIndicator color="#fff" size="small" />
+                ? <ActivityIndicator color={Colors.onPrimary} size="small" />
                 : <>
-                    <Ionicons name="checkmark-circle-outline" size={18} color="#fff" />
+                    <Ionicons name="checkmark-circle-outline" size={18} color={Colors.onPrimary} />
                     <Text style={styles.saveBtnText}>Save Changes</Text>
                   </>
               }
@@ -387,16 +387,20 @@ const styles = StyleSheet.create({
   screen:  { flex: 1, backgroundColor: Colors.bg.primary },
   headerAction: { marginRight: Spacing.base },
   center:  { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: Colors.bg.primary },
-  content: { padding: Spacing.base, paddingBottom: 60 },
+  content: { paddingHorizontal: Spacing.lg, paddingTop: Spacing.base, paddingBottom: 60 },
 
   // Hero
   heroSection: {
     alignItems: 'center',
-    paddingVertical: Spacing['2xl'],
+    paddingVertical: Spacing.xl,
+    backgroundColor: Colors.bg.card,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: Colors.border.default,
   },
   avatar: {
-    width: 88, height: 88, borderRadius: 44,
-    backgroundColor: Colors.bg.elevated,
+    width: 80, height: 80, borderRadius: 40,
+    backgroundColor: Colors.primaryMuted,
     alignItems: 'center', justifyContent: 'center',
     borderWidth: 3, marginBottom: Spacing.md,
   },
@@ -408,84 +412,85 @@ const styles = StyleSheet.create({
     color: Colors.text.primary, marginBottom: 4,
   },
   heroEmail: {
-    fontSize: Typography.sm, color: Colors.text.muted,
+    fontSize: Typography.sm + 1, color: Colors.text.secondary,
     marginBottom: Spacing.md,
   },
   roleBadge: {
     maxWidth: '100%',
     flexDirection: 'row', alignItems: 'center', gap: 6,
-    paddingHorizontal: Spacing.md, paddingVertical: 6,
+    paddingHorizontal: 14, paddingVertical: 6,
     borderRadius: Radius.full, borderWidth: 1,
     marginBottom: Spacing.sm,
   },
-  roleText:  { fontSize: Typography.sm, fontWeight: '700', flexShrink: 1 },
+  roleText:  { fontSize: Typography.sm, fontWeight: '600', flexShrink: 1 },
   roleNote:  {
-    fontSize: Typography.xs, color: Colors.text.muted,
+    fontSize: Typography.sm, color: Colors.text.secondary,
     textAlign: 'center', paddingHorizontal: Spacing.xl,
   },
 
   // Section title
   sectionTitle: {
     fontSize: Typography.xs, fontWeight: '700', color: Colors.text.muted,
-    textTransform: 'uppercase', letterSpacing: 0.8,
-    marginTop: Spacing.xl, marginBottom: Spacing.sm,
+    textTransform: 'uppercase', letterSpacing: 0.5,
+    marginTop: Spacing.xl, marginBottom: Spacing.sm, marginLeft: Spacing.xs,
   },
 
   // Info card
   card: {
-    backgroundColor: Colors.bg.card, borderRadius: Radius.lg,
+    backgroundColor: Colors.bg.card, borderRadius: 18,
     borderWidth: 1, borderColor: Colors.border.default, overflow: 'hidden',
   },
-  cardInner: { padding: Spacing.md, gap: Spacing.md },
+  cardInner: { padding: Spacing.base, gap: Spacing.md },
   infoRow: {
     flexDirection: 'row', alignItems: 'center',
-    padding: Spacing.md, gap: Spacing.md,
-    borderBottomWidth: 1, borderBottomColor: Colors.border.default,
+    minHeight: 52, paddingHorizontal: Spacing.base, paddingVertical: Spacing.md, gap: Spacing.md,
+    borderBottomWidth: 1, borderBottomColor: Colors.bg.elevated,
   },
   infoIconBg: {
-    width: 32, height: 32, borderRadius: Radius.md,
-    backgroundColor: Colors.primary + '15',
+    width: 34, height: 34, borderRadius: 10,
+    backgroundColor: Colors.primaryMuted,
     alignItems: 'center', justifyContent: 'center',
   },
-  infoLabel: { flex: 1, fontSize: Typography.sm, color: Colors.text.secondary },
-  infoValue: { fontSize: Typography.sm, fontWeight: '600', color: Colors.text.primary, maxWidth: '50%', textAlign: 'right' },
+  infoLabel: { flex: 1, fontSize: Typography.base, color: Colors.text.secondary },
+  infoValue: { fontSize: Typography.base, fontWeight: '600', color: Colors.text.primary, maxWidth: '50%', textAlign: 'right' },
 
   // Edit form
   fieldContainer:  { gap: 6 },
-  fieldLabel:      { fontSize: Typography.sm, color: Colors.text.secondary, fontWeight: '500' },
+  fieldLabel:      { fontSize: Typography.sm, color: Colors.text.secondary, fontWeight: '600' },
   input: {
+    minHeight: 48,
     backgroundColor: Colors.bg.input, borderWidth: 1,
-    borderColor: Colors.border.default, borderRadius: Radius.md,
-    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm + 2,
+    borderColor: Colors.border.default, borderRadius: 12,
+    paddingHorizontal: 14, paddingVertical: Spacing.sm + 2,
     color: Colors.text.primary, fontSize: Typography.base,
   },
-  passwordNote: { fontSize: Typography.xs, color: Colors.text.muted, marginBottom: Spacing.sm },
+  passwordNote: { fontSize: Typography.sm, color: Colors.text.secondary, marginBottom: Spacing.sm },
 
   // Buttons
   editBtn: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
     gap: Spacing.sm, backgroundColor: Colors.primary,
-    padding: Spacing.md, borderRadius: Radius.md, marginTop: Spacing.base,
+    minHeight: 48, borderRadius: 14, marginTop: Spacing.base,
   },
-  editBtnText:  { color: '#fff', fontWeight: '700', fontSize: Typography.base },
+  editBtnText:  { color: Colors.onPrimary, fontWeight: '600', fontSize: Typography.base },
 
   saveBtn: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
     gap: Spacing.sm, backgroundColor: Colors.primary,
-    padding: Spacing.md, borderRadius: Radius.md, marginTop: Spacing.base,
+    minHeight: 48, borderRadius: 14, marginTop: Spacing.base,
   },
-  saveBtnText:  { color: '#fff', fontWeight: '700', fontSize: Typography.base },
+  saveBtnText:  { color: Colors.onPrimary, fontWeight: '600', fontSize: Typography.base },
 
   cancelBtn: {
-    alignItems: 'center', padding: Spacing.md,
-    borderRadius: Radius.md, marginTop: Spacing.sm,
-    borderWidth: 1, borderColor: Colors.border.default,
+    alignItems: 'center', justifyContent: 'center', minHeight: 48,
+    borderRadius: 14, marginTop: Spacing.sm,
+    borderWidth: 1, borderColor: Colors.border.default, backgroundColor: Colors.bg.card,
   },
-  cancelBtnText: { color: Colors.text.secondary, fontSize: Typography.base },
+  cancelBtnText: { color: Colors.text.primary, fontWeight: '600', fontSize: Typography.base },
 
   logoutBtn: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
-    gap: Spacing.sm, padding: Spacing.md, borderRadius: Radius.md,
+    gap: Spacing.sm, minHeight: 48, borderRadius: 14,
     borderWidth: 1, borderColor: Colors.severity.critical + '50',
     backgroundColor: Colors.severity.critical + '10',
     marginTop: Spacing.sm,

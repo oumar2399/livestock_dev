@@ -18,7 +18,7 @@ const ROLE_LABELS: Record<string, string> = {
   farmer: 'Farmer', owner: 'Owner', vet: 'Veterinarian', admin: 'Admin',
 };
 const ROLE_COLORS: Record<string, string> = {
-  farmer: Colors.primary, owner: '#3498DB', vet: '#9B59B6', admin: '#E74C3C',
+  farmer: Colors.primary, owner: Colors.severity.info, vet: Colors.accent.purple, admin: Colors.severity.critical,
 };
 export default function UsersScreen() {
   const { isAdmin, user } = useAuthStore();
@@ -127,7 +127,7 @@ export default function UsersScreen() {
       rightAction={
         canManage ? (
           <TouchableOpacity style={styles.addBtn} onPress={() => setShowInvite(true)}>
-            <Ionicons name="person-add-outline" size={20} color={Colors.primary} />
+            <Ionicons name="person-add-outline" size={20} color={Colors.onPrimary} />
           </TouchableOpacity>
         ) : undefined
       }
@@ -240,28 +240,28 @@ export default function UsersScreen() {
 const styles = StyleSheet.create({
   memberActions: { gap: Spacing.xs, alignItems: 'flex-end' },
   memberActionBtn: {
-    paddingHorizontal: Spacing.sm, paddingVertical: 6, borderRadius: Radius.md,
-    borderWidth: 1, borderColor: Colors.border.default, backgroundColor: Colors.bg.elevated,
+    paddingHorizontal: Spacing.md, minHeight: 34, justifyContent: 'center', borderRadius: Radius.md,
+    borderWidth: 1, borderColor: Colors.border.default, backgroundColor: Colors.bg.card,
   },
-  memberActionText: { fontSize: Typography.xs, fontWeight: '600', color: Colors.text.secondary },
-  memberActionDanger: { borderColor: Colors.severity.critical },
+  memberActionText: { fontSize: Typography.sm, fontWeight: '600', color: Colors.text.primary },
+  memberActionDanger: { borderColor: Colors.severity.critical + '40', backgroundColor: Colors.severity.critical + '0D' },
   memberActionDangerText: { color: Colors.severity.critical },
   youText: { fontSize: Typography.xs, fontWeight: '700', color: Colors.text.muted },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  list:   { padding: Spacing.base, gap: Spacing.sm },
-  addBtn: { width: 36, height: 36, borderRadius: Radius.full, backgroundColor: Colors.primary + '20', alignItems: 'center', justifyContent: 'center' },
-  card: { flexDirection: 'row', alignItems: 'center', backgroundColor: Colors.bg.card, borderRadius: Radius.lg, padding: Spacing.md, gap: Spacing.md, borderWidth: 1, borderColor: Colors.border.default },
+  list:   { paddingHorizontal: Spacing.lg, paddingVertical: Spacing.base, gap: Spacing.md },
+  addBtn: { width: 40, height: 40, borderRadius: 12, backgroundColor: Colors.primary, alignItems: 'center', justifyContent: 'center' },
+  card: { flexDirection: 'row', alignItems: 'center', backgroundColor: Colors.bg.card, borderRadius: 16, padding: 14, gap: Spacing.md, borderWidth: 1, borderColor: Colors.border.default },
   avatar: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   avatarText: { fontSize: 18, fontWeight: '700' },
   info: { flex: 1 },
-  name: { fontSize: Typography.base, fontWeight: '600', color: Colors.text.primary },
-  email: { fontSize: Typography.xs, color: Colors.text.muted, marginTop: 2 },
-  roleBadge: { alignSelf: 'flex-start', marginTop: 4, paddingHorizontal: 8, paddingVertical: 2, borderRadius: Radius.full },
-  roleText: { fontSize: Typography.xs, fontWeight: '700' },
+  name: { fontSize: Typography.base + 1, fontWeight: '600', color: Colors.text.primary },
+  email: { fontSize: Typography.sm, color: Colors.text.secondary, marginTop: 2 },
+  roleBadge: { alignSelf: 'flex-start', marginTop: 6, paddingHorizontal: 10, paddingVertical: 3, borderRadius: Radius.full },
+  roleText: { fontSize: Typography.xs, fontWeight: '600' },
   field: { marginBottom: Spacing.md },
-  fieldLabel: { fontSize: Typography.sm, color: Colors.text.secondary, marginBottom: 4 },
-  input: { backgroundColor: Colors.bg.input, borderRadius: Radius.md, borderWidth: 1, borderColor: Colors.border.default, paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm, color: Colors.text.primary },
+  fieldLabel: { fontSize: Typography.sm, fontWeight: '600', color: Colors.text.secondary, marginBottom: 6 },
+  input: { minHeight: 48, backgroundColor: Colors.bg.input, borderRadius: 12, borderWidth: 1, borderColor: Colors.border.default, paddingHorizontal: 14, fontSize: Typography.base, color: Colors.text.primary },
   roleRow: { flexDirection: 'row', gap: Spacing.sm, marginTop: 4 },
-  roleBtn: { flex: 1, paddingVertical: Spacing.sm, borderRadius: Radius.md, borderWidth: 1, borderColor: Colors.border.default, alignItems: 'center' },
-  roleBtnText: { fontSize: Typography.sm, color: Colors.text.secondary },
+  roleBtn: { flex: 1, minHeight: 44, justifyContent: 'center', borderRadius: 12, borderWidth: 1, borderColor: Colors.border.default, backgroundColor: Colors.bg.card, alignItems: 'center' },
+  roleBtnText: { fontSize: Typography.sm, fontWeight: '600', color: Colors.text.secondary },
 });

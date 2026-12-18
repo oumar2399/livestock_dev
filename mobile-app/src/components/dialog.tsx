@@ -152,15 +152,15 @@ export function DialogOutlet({ modalId }: { modalId: number }) {
 }
 
 const styles = StyleSheet.create({
-  card: { padding: Spacing.base, gap: Spacing.md, maxWidth: 420 },
+  card: { padding: Spacing.lg, gap: Spacing.md, maxWidth: 420 },
   messageScroll: { flexGrow: 0, flexShrink: 1 },
   message: { fontSize: Typography.base, color: Colors.text.secondary, lineHeight: 21 },
   row: { flexDirection: 'row', gap: Spacing.sm, marginTop: Spacing.xs },
   column: { gap: Spacing.sm, marginTop: Spacing.xs },
-  button: { minHeight: 44, borderRadius: Radius.md, alignItems: 'center', justifyContent: 'center', paddingHorizontal: Spacing.md },
+  button: { minHeight: 48, borderRadius: Radius.lg, alignItems: 'center', justifyContent: 'center', paddingHorizontal: Spacing.md },
   buttonInline: { flex: 1 },
   buttonStacked: { alignSelf: 'stretch' },
-  buttonText: { fontSize: Typography.sm, fontWeight: '700' },
+  buttonText: { fontSize: Typography.base, fontWeight: '600' },
   pressed: { opacity: 0.75 },
 });
 
@@ -171,19 +171,19 @@ const inlineStyles = StyleSheet.create({
 });
 
 const inlineText = StyleSheet.create({
-  default: { color: '#FFFFFF' },
-  destructive: { color: '#FFFFFF' },
-  cancel: { color: Colors.text.secondary },
+  default: { color: Colors.onPrimary },
+  destructive: { color: Colors.onPrimary },
+  cancel: { color: Colors.text.primary },
 });
 
 const stackedStyles = StyleSheet.create({
-  default: { backgroundColor: Colors.bg.elevated, borderWidth: 1, borderColor: Colors.primary + '60' },
-  destructive: { backgroundColor: Colors.bg.elevated, borderWidth: 1, borderColor: Colors.severity.critical + '80' },
+  default: { backgroundColor: Colors.primaryMuted },
+  destructive: { backgroundColor: Colors.severity.critical + '14' },
   cancel: { backgroundColor: Colors.bg.input, borderWidth: 1, borderColor: Colors.border.default },
 });
 
 const stackedText = StyleSheet.create({
   default: { color: Colors.primary },
   destructive: { color: Colors.severity.critical },
-  cancel: { color: Colors.text.secondary },
+  cancel: { color: Colors.text.primary },
 });

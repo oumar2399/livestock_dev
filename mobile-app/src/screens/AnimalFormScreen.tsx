@@ -368,10 +368,10 @@ export default function AnimalFormScreen() {
           disabled={loading}
         >
           {loading ? (
-            <ActivityIndicator color="#fff" size="small" />
+            <ActivityIndicator color={Colors.onPrimary} size="small" />
           ) : (
             <>
-              <Ionicons name="checkmark-circle-outline" size={20} color="#fff" />
+              <Ionicons name="checkmark-circle-outline" size={20} color={Colors.onPrimary} />
               <Text style={styles.submitBtnText}>
                 {isEdit ? 'Save Changes' : 'Add Animal'}
               </Text>
@@ -397,7 +397,7 @@ export default function AnimalFormScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: Colors.bg.primary },
   center: { alignItems: 'center', justifyContent: 'center' },
-  scroll: { flex: 1, paddingHorizontal: Spacing.base },
+  scroll: { flex: 1, paddingHorizontal: Spacing.lg },
 
   // Header
   header: {
@@ -411,68 +411,69 @@ const styles = StyleSheet.create({
   },
   headerAction: { minWidth: 40, alignItems: 'flex-end' },
   headerBtn: {
-    width: 44, height: 44,
+    width: 44, height: 44, borderRadius: 12,
     alignItems: 'center', justifyContent: 'center',
   },
   headerTitle: {
     flex: 1, textAlign: 'center',
-    fontSize: Typography.md, fontWeight: '700', color: Colors.text.primary,
+    fontSize: Typography.md, fontWeight: '600', color: Colors.text.primary,
   },
 
   // Sections
   sectionTitle: {
     fontSize: Typography.xs, fontWeight: '700', color: Colors.text.muted,
-    textTransform: 'uppercase', letterSpacing: 0.8,
-    marginTop: Spacing.xl, marginBottom: Spacing.sm,
+    textTransform: 'uppercase', letterSpacing: 0.5,
+    marginTop: Spacing.xl, marginBottom: Spacing.md,
   },
 
   // Champs
   fieldContainer: { marginBottom: Spacing.md },
   fieldLabel: {
     fontSize: Typography.sm, color: Colors.text.secondary,
-    marginBottom: Spacing.xs, fontWeight: '500',
+    marginBottom: 6, fontWeight: '600',
   },
   input: {
+    minHeight: 48,
     backgroundColor: Colors.bg.input,
     borderWidth: 1, borderColor: Colors.border.default,
-    borderRadius: Radius.md,
-    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm + 2,
+    borderRadius: 12,
+    paddingHorizontal: 14, paddingVertical: Spacing.sm + 2,
     color: Colors.text.primary, fontSize: Typography.base,
   },
   errorText: {
     fontSize: Typography.xs, color: Colors.severity.critical,
     marginTop: -Spacing.sm, marginBottom: Spacing.sm,
   },
-  fieldHint: { fontSize: Typography.xs, color: Colors.text.muted, marginTop: Spacing.xs },
+  fieldHint: { fontSize: Typography.sm, color: Colors.text.secondary, marginTop: Spacing.xs },
 
   // Segments
   segmentRow: { flexDirection: 'row', gap: Spacing.sm, flexWrap: 'wrap' },
   segmentBtn: {
-    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
-    borderRadius: Radius.md, borderWidth: 1,
-    borderColor: Colors.border.default, backgroundColor: Colors.bg.elevated,
+    paddingHorizontal: Spacing.base, minHeight: 40, justifyContent: 'center',
+    borderRadius: Radius.full, borderWidth: 1,
+    borderColor: Colors.border.default, backgroundColor: Colors.bg.card,
   },
-  segmentText: { fontSize: Typography.sm, color: Colors.text.secondary },
+  segmentText: { fontSize: Typography.sm, fontWeight: '600', color: Colors.text.secondary },
 
   // Device
   deviceRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
-  clearDeviceBtn: { padding: Spacing.xs },
+  clearDeviceBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
 
   // ✅ Save button: green, full width, at the bottom of the form (also at the top right)
   submitBtn: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
     gap: Spacing.sm, backgroundColor: Colors.primary,
-    padding: Spacing.md + 2, borderRadius: Radius.md,
+    minHeight: 52, borderRadius: 14,
     marginTop: Spacing['2xl'],
   },
-  submitBtnText: { color: '#fff', fontWeight: '700', fontSize: Typography.base },
+  submitBtnText: { color: Colors.onPrimary, fontWeight: '600', fontSize: Typography.base },
 
   // 🗑️ Delete button: discreet red, after the Save button
   deleteBtn: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
     gap: Spacing.sm,
     marginTop: Spacing.base, marginBottom: Spacing.base,
-    padding: Spacing.md, borderRadius: Radius.md,
+    minHeight: 48, borderRadius: 14,
     borderWidth: 1, borderColor: Colors.severity.critical + '50',
     backgroundColor: Colors.severity.critical + '10',
   },

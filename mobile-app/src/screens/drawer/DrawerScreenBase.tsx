@@ -78,7 +78,7 @@ export function ComingSoonPlaceholder({ feature }: { feature: string }) {
   return (
     <View style={styles.placeholder}>
       <View style={styles.placeholderIcon}>
-        <Ionicons name="time-outline" size={48} color={Colors.text.muted} />
+        <Ionicons name="time-outline" size={48} color={Colors.primary} />
       </View>
       <Text style={styles.placeholderTitle}>{feature}</Text>
       <Text style={styles.placeholderText}>
@@ -102,14 +102,14 @@ const styles = StyleSheet.create({
   iconBtn: {
     width: 44, height: 44,
     alignItems: 'center', justifyContent: 'center',
-    borderRadius: Radius.full,
+    borderRadius: Radius.md,
   },
   titleBlock: { flex: 1, paddingHorizontal: Spacing.xs },
   title: {
-    fontSize: Typography.md, fontWeight: '700', color: Colors.text.primary,
+    fontSize: Typography.lg, fontWeight: '700', color: Colors.text.primary, letterSpacing: -0.2,
   },
   subtitle: {
-    fontSize: Typography.xs, color: Colors.text.muted, marginTop: 1,
+    fontSize: Typography.sm, color: Colors.text.secondary, marginTop: 1,
   },
   rightAction: { marginRight: Spacing.xs },
   separator: {
@@ -124,13 +124,13 @@ const styles = StyleSheet.create({
   },
   placeholderIcon: {
     width: 88, height: 88, borderRadius: 44,
-    backgroundColor: Colors.bg.elevated,
+    backgroundColor: Colors.primaryMuted,
     alignItems: 'center', justifyContent: 'center', marginBottom: Spacing.sm,
   },
   placeholderTitle: {
     fontSize: Typography.lg, fontWeight: '700', color: Colors.text.primary, textAlign: 'center',
   },
   placeholderText: {
-    fontSize: Typography.base, color: Colors.text.muted, textAlign: 'center', lineHeight: 22,
+    fontSize: Typography.base, color: Colors.text.secondary, textAlign: 'center', lineHeight: 22,
   },
 });

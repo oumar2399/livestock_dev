@@ -106,7 +106,7 @@ function AnimalCard({ animal, telemetry, collar, healthSuffix, onPress }: Animal
       <View style={styles.cardBody}>
         <View style={styles.cardTop}>
           <Text style={styles.animalName} numberOfLines={1}>{animal.name}</Text>
-          <View style={[styles.statusBadge, { borderColor: statusColor }]}>
+          <View style={[styles.statusBadge, { borderColor: statusColor + '1A', backgroundColor: statusColor + '1A' }]}>
             <Text style={[styles.statusText, { color: statusColor }]}>
               Animal: {animalStatusLabel(animal.status)}
             </Text>
@@ -241,16 +241,16 @@ export default function AnimalsListScreen() {
               accessibilityRole="button"
               accessibilityLabel={searchOpen ? 'Close search' : 'Search animals'}
             >
-              <Ionicons name={searchOpen ? 'close' : 'search-outline'} size={20} color={Colors.primary} />
+              <Ionicons name={searchOpen ? 'close' : 'search-outline'} size={20} color={Colors.text.primary} />
             </TouchableOpacity>
             {canEditAnimals && (
               <TouchableOpacity
-                style={styles.headerBtn}
+                style={[styles.headerBtn, styles.headerBtnPrimary]}
                 onPress={() => navigation.navigate('AnimalForm')}
                 accessibilityRole="button"
                 accessibilityLabel="Add animal"
               >
-                <Ionicons name="add" size={22} color={Colors.primary} />
+                <Ionicons name="add" size={24} color={Colors.onPrimary} />
               </TouchableOpacity>
             )}
           </View>
@@ -292,7 +292,7 @@ export default function AnimalsListScreen() {
               key={f.value}
               style={[
                 styles.filterChip,
-                active && { backgroundColor: color + '22', borderColor: color },
+                active && { backgroundColor: color + '1A', borderColor: color },
               ]}
               onPress={() => setStatusFilter(f.value)}
             >
@@ -351,24 +351,25 @@ const styles = StyleSheet.create({
 
   headerActions: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
   headerBtn: {
-    width: 36, height: 36, borderRadius: Radius.full,
-    backgroundColor: Colors.primary + '20',
+    width: 44, height: 44, borderRadius: 14,
+    backgroundColor: Colors.bg.card,
     alignItems: 'center', justifyContent: 'center',
-    borderWidth: 1, borderColor: Colors.primary + '50',
+    borderWidth: 1, borderColor: Colors.border.default,
   },
-  headerBtnActive: { backgroundColor: Colors.primary + '40' },
+  headerBtnActive: { backgroundColor: Colors.primaryMuted, borderColor: Colors.primaryMuted },
+  headerBtnPrimary: { backgroundColor: Colors.primary, borderColor: Colors.primary },
   searchContainer: {
-    paddingHorizontal: Spacing.base,
-    marginBottom: Spacing.sm,
+    paddingHorizontal: Spacing.lg,
+    marginBottom: Spacing.md,
   },
   searchBar: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: Colors.bg.input,
-    borderRadius: Radius.lg,
-    paddingHorizontal: Spacing.md,
+    borderRadius: 14,
+    paddingHorizontal: 14,
     gap: Spacing.sm,
-    height: 44,
+    height: 46,
     borderWidth: 1,
     borderColor: Colors.border.default,
   },
@@ -379,43 +380,45 @@ const styles = StyleSheet.create({
   },
 
   // A horizontal ScrollView grows to fill the column unless told not to.
-  filterBar: { flexGrow: 0, flexShrink: 0, marginBottom: Spacing.sm },
+  filterBar: { flexGrow: 0, flexShrink: 0, marginBottom: Spacing.md },
   filtersScroll: {
-    paddingHorizontal: Spacing.base,
+    paddingHorizontal: Spacing.lg,
     gap: Spacing.sm,
   },
   filterChip: {
-    paddingHorizontal: Spacing.md,
-    paddingVertical: 5,
+    height: 36,
+    justifyContent: 'center',
+    paddingHorizontal: 14,
     borderRadius: Radius.full,
     borderWidth: 1,
     borderColor: Colors.border.default,
+    backgroundColor: Colors.bg.card,
   },
   filterText: {
     fontSize: Typography.sm,
     color: Colors.text.secondary,
-    fontWeight: '500',
+    fontWeight: '600',
   },
 
-  list: { paddingHorizontal: Spacing.base, paddingBottom: Spacing['2xl'] },
+  list: { paddingHorizontal: Spacing.lg, paddingBottom: Spacing['2xl'] },
   listEmpty: { flex: 1 },
-  separator: { height: 6 },
+  separator: { height: 10 },
 
   // Card
   card: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: Colors.bg.card,
-    borderRadius: Radius.lg,
-    paddingVertical: Spacing.sm,
-    paddingHorizontal: Spacing.md,
+    borderRadius: 16,
+    paddingVertical: Spacing.md,
+    paddingHorizontal: 14,
     borderWidth: 1,
     borderColor: Colors.border.default,
     gap: Spacing.md,
   },
   avatar: {
-    width: 40,
-    height: 40,
+    width: 44,
+    height: 44,
     borderRadius: Radius.full,
     alignItems: 'center',
     justifyContent: 'center',
@@ -436,21 +439,21 @@ const styles = StyleSheet.create({
   cardTop: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, marginBottom: 2 },
   animalName: {
     flex: 1,
-    fontSize: Typography.base,
-    fontWeight: '700',
+    fontSize: Typography.base + 1,
+    fontWeight: '600',
     color: Colors.text.primary,
   },
   collarRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   collarText: { fontSize: Typography.xs, fontWeight: '600' },
   statusBadge: {
-    paddingHorizontal: 7,
-    paddingVertical: 2,
-    borderRadius: Radius.sm,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: Radius.full,
     borderWidth: 1,
   },
-  statusText: { fontSize: 10, fontWeight: '600' },
+  statusText: { fontSize: Typography.xs, fontWeight: '600' },
   animalMeta: {
-    fontSize: Typography.xs,
+    fontSize: Typography.sm,
     color: Colors.text.secondary,
     marginBottom: 3,
   },
@@ -458,9 +461,9 @@ const styles = StyleSheet.create({
   behaviorTag: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 7,
+    paddingHorizontal: 8,
     paddingVertical: 2,
-    borderRadius: Radius.sm,
+    borderRadius: Radius.full,
     gap: 4,
   },
   behaviorDot: { width: 5, height: 5, borderRadius: 3 },
