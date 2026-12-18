@@ -1,0 +1,150 @@
+{
+  "kind": "verification of code, not a model evaluation",
+  "started": "2026-12-18T11:39:49+09:00",
+  "finished": "2026-12-18T11:42:25+09:00",
+  "command": "C:\\Users\\oumba\\Documents\\livestock-monitoring\\backend\\venv\\Scripts\\python.exe -m ml.checks.feature_equivalence",
+  "protocol": {
+    "path": "docs/ml/protocol_feature_equivalence.md",
+    "last_commit": "dbcd415e81f0e3e62f3f4b35d6d4732df0e02995",
+    "git_blob": "d66142ca27c0e899cbb076a7b7b46c7691bf497d",
+    "sha256": "82a255c3272a274377591380d1257ccdd1a4aa459136f8cd3262edc4d6c0be83",
+    "version": "original (no amendment)"
+  },
+  "firmware": {
+    "path": "m5stack/b4_protocol.py",
+    "last_commit": "a7e779005b8b3a910a77ac861be8bfd1c15d1c4d",
+    "git_blob": "17d07213ec59f61beb85dae91ff7e0fb1571d197",
+    "sha256": "d616deaf4313b4e2851d9b9265b8c4aa7bb107e52a3d54cc1e97f59c45adca9e"
+  },
+  "git": {
+    "commit": "dbcd415e81f0e3e62f3f4b35d6d4732df0e02995",
+    "dirty": false,
+    "changed_paths": []
+  },
+  "code_sha256": {
+    "checks/feature_equivalence.py": "3e0092d0fe49969180d9c5356740a42582e7023de8eb899b12b78ec713b93991",
+    "step2/windows.py": "233745e7dac07e91a7f2e4bb83b4ffc8d8d2d3e5157a6c30f95030ee538d110b",
+    "step2/harmonise.py": "68c16e41aea03abf4a1cee03b105e70460f4c1d3bc61c1fae4eeafd04737dda9",
+    "step2/segments.py": "b558006beceee7a95662c51de63782663ab00226229fdfc8628a431c45195ce6",
+    "step2/datasets.py": "1623b543a43d8e9e1f9f6ae2d6cba9983d8e4562fd20a61ec621adfb2b92ebbd",
+    "step2/ito_shared.py": "a21b4c3306a73104eec17950793f23626529bcd4fcc256290d4bc48a976eed7a",
+    "step2/external_datasets.py": "dda001be4c00ffabeddf868e2663be9fc30f31da4600ab7b6634e4e084c33636",
+    "step2/run.py": "ac27af96897e4be2e13e7372921594ef62d57c006d8e35ac59ce46eeadbdb614",
+    "step3/run.py": "1921198ac7e36106cfafaa88029ecde9f5e10e978e76f48a664aa0398c2d2485",
+    "step4/grid.py": "9bdb8ff2cd3a6918ed34da6406805f1e8013eefac3be702575094ab4d1e9ef69",
+    "step4/pipeline.py": "3841c2e7fe87fd6e5d7779399ffc80a8916c71e2858480955297dc8cbbc1de98",
+    "train_v2.py": "d443c825bee57d6f54cb1856eaba954434846975d551c07e51508e8caf682bba"
+  },
+  "data": {
+    "japanese_black": {
+      "files": 6,
+      "sha256": [
+        {
+          "dataset": "japanese_black",
+          "file": "cow1.csv",
+          "bytes": 16274857,
+          "sha256": "92cbb5a1691e16397358a1cefd3225c818843f7b6ecdfe97382afc2ea90e46e5"
+        },
+        {
+          "dataset": "japanese_black",
+          "file": "cow2.csv",
+          "bytes": 14230432,
+          "sha256": "4a7808e88939445fdb933928c3234cecab38cd2c2e08fa93832282f8abed83b7"
+        },
+        {
+          "dataset": "japanese_black",
+          "file": "cow3.csv",
+          "bytes": 14178907,
+          "sha256": "ec78f8e4574ac8e506273b3b7d5619fd8796ff0b0ab94900f867dc478d922036"
+        },
+        {
+          "dataset": "japanese_black",
+          "file": "cow4.csv",
+          "bytes": 11728280,
+          "sha256": "3f433b9ebb90aada5ca885898136bcdba2d0861ef9ee7bc53de71cea695c7ad4"
+        },
+        {
+          "dataset": "japanese_black",
+          "file": "cow5.csv",
+          "bytes": 7104203,
+          "sha256": "a4e6df9a5d2a0782397e1b9f298dea5ae8bbb594fee95d04e613dfae72ca9e9c"
+        },
+        {
+          "dataset": "japanese_black",
+          "file": "cow6.csv",
+          "bytes": 9536358,
+          "sha256": "55484465db6ab6ade47ae6862ff0bcaa8c174229bb5ab153d8577e5bbd42c306"
+        }
+      ]
+    },
+    "versluijs": {
+      "files": 1,
+      "sha256": [
+        {
+          "dataset": "versluijs",
+          "file": "versluijs/annotated_acc_data.txt",
+          "bytes": 771962870,
+          "sha256": "9c13376f5585fb1160a2e88d7dd71a78a06c4c06b15cf9dfae5c21545fa32be5"
+        }
+      ]
+    }
+  },
+  "settings": {
+    "datasets": [
+      "japanese_black",
+      "versluijs"
+    ],
+    "quantise": true,
+    "windows": "all valid device-grid windows (142-150 samples), no subset",
+    "seed": null,
+    "grid": {
+      "stretch": "samples of one animal-day (labelled or not), split at time steps > 1000 ms",
+      "slot": "floor((t_rel_ms - stretch start) / 100 + 0.5): nearest 100 ms slot, halves rounded up",
+      "window_slots": 150,
+      "window": "fixed, non-overlapping, from the first slot of the stretch, fully inside the stretch, whatever the behaviour",
+      "invalid": "two samples in one slot (collision, counted) or fewer than 142 samples",
+      "min_samples": 142,
+      "features": "windows.window_features on all samples present, every valid window",
+      "scored": "one class of the scheme covers >= 4/5 of the samples present (unused samples count in the denominator); not the step-2 rule",
+      "sequence": "consecutive valid windows of one stretch; ends at stretch end, animal-day end, and any invalid or missing window",
+      "schemes": {
+        "class_2": {
+          "moving": "active",
+          "grazing": "active",
+          "drinking": "active",
+          "resting": "resting"
+        },
+        "class_3": {
+          "moving": "moving",
+          "grazing": "grazing",
+          "drinking": "",
+          "resting": "resting"
+        }
+      }
+    },
+    "tolerance_before_g": 1e-09,
+    "tolerance_after_g": 0.000500000001,
+    "dummy_identity": [
+      1,
+      1577836800,
+      null,
+      255
+    ]
+  },
+  "result": {
+    "passed": true,
+    "per_window_file": "results_private/feature_equivalence_v1/per_window.csv.gz"
+  },
+  "limitations": [
+    "Verification of code, not a model evaluation: no model is trained, loaded or scored.",
+    "Python on the PC uses 64-bit floats; MicroPython on the ESP32 uses 32-bit floats, so on-device rounding may differ slightly. This check covers the algorithm, not the float precision of the board.",
+    "The firmware clip is not exercised: harmonised samples are already inside [-2.048, 2.032] g. It is covered by backend/tests/test_b4_protocol_clip.py.",
+    "Input is the Step 4 emulation of the device (Ito low-pass and point sampling), not raw device data.",
+    "Windows with 142-149 samples are encoded through Window._wire_values (encode requires 150); reported separately."
+  ],
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2"
+  }
+}
